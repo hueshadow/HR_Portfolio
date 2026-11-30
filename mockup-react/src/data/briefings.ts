@@ -33,6 +33,127 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-11-30",
+    title: "WorkBuddy 与 Skills 今日截止；Gemini 开源调研技能；补报 Cloudflare Search for Agents",
+    tldr: "窗口为 11/27 08:15 上海之后，含周末。今天两件到期：腾讯 WorkBuddy 上 Hy4 flash 限时免费到今晚 23:59（UTC+8）；Claude Team/Enterprise 若关闭了 Skills，从今天起 Desktop / Cowork / Code 页签里的 plugins 会被一并挡住，须先决定是否打开。另：Team 将在 12/1 默认打开统一 Claude（Chat 与 Cowork 合一），除非 Owner 事先选 Keep disabled；2/1/2027 退役分立体验（ZDR 组织不适用）。情报：Gemini 团队 11/27 在 google-gemini/demolab 开源实验性 deep-research skill（官方称 Gemini 4 盲测中超 90% 优于无技能），同库还有 gemini-frontend-design。补报 11/25 Cloudflare Search for Agents（上一窗未收）：打开开关即可在站点域名下向 agent 提供可发现的检索端点，返回 Markdown 片段而不是生成式答案。脑科学：Nature Neuroscience 11/27 报道小鼠避开威胁后进入 2–4 Hz 慢呼吸恢复态，海马尖波涟漪再激活参与其中；补报 11/26 Fezf2 在出生后被活动依赖地改派，用以规定 PV 抑制性输入。口味：MengTo 用 Astra 6.2 做赛博朋克 Three.js 驾驶游戏；Viktor 有可点选的环形夹克店和可拆可换材质的 3D 电商店；Alex 拆了 Cloudflare 这项能力，并提醒打开并不保证出现在 AI 回答里。访谈：晚点聊 191（今天，1:43:22）讲 COINS 与 BIS 算力新规；硅谷101 E262（11/29，1:48）谈 Claude/Lean 黎曼证明与人类理解；Dwarkesh（11/27，1:36）请 Kokotajlo 与 Erdil 讨论时间线。",
+    intel: [
+      {
+        title: "Google Gemini 团队开源实验性 deep-research 技能：把编程代理变成并行调研员",
+        why: "Philipp Schmid 于 11/27 21:51（上海，UTC+8）发帖介绍这项实验性技能，同线程的安装帖说明如何装上。PR #2 于 11/27 21:47（上海，UTC+8）合入，合并提交 6a5e364114af46a31afd64f833a41e3d83271da6，仓库为 google-gemini/demolab。安装命令是 npx skills add google-gemini/demolab --skill deep-research。技能要点来自官方帖和仓库：窄问题直接回答，或最多派出 2 个子代理；宽问题拆成 3–5 个不重叠角度，慢/高思考模型最多 2–3 个；每个子代理最多 8–12 步搜索或工具调用；核验一手文件和 PDF，不用搜索摘要；取消掉队的工人，最多再追问一轮；报告给出两句摘要和文内链接，冲突或缺失写入 Unresolved。作者称这段技能共 16 行。在数百次 Gemini 4 盲测中，有该技能的产出超过 90% 被判优于无技能，推文与 README 一致。同一仓库还有 gemini-frontend-design，README 写：相对无技能为 67%，相对流行第三方前端技能为 75%。许可证 Apache-2.0。仓库自我定位是实验演示库，不是官方支持产品。为什么重要：它可以直接装进 Antigravity、Claude Code、Cursor 等，是可复用的调研和前端技能，不是又一篇模型发版。",
+        sources: [
+          { label: "Philipp Schmid", url: "https://x.com/_philschmid/status/2126312943520243885" },
+          { label: "安装帖", url: "https://x.com/_philschmid/status/2126312946389377447" },
+          { label: "google-gemini/demolab", url: "https://github.com/google-gemini/demolab" },
+        ],
+        image: "/assets/flow/2026-11-30-intel-01-gemini-demolab.jpg",
+      },
+      {
+        title: "补报：Cloudflare 发布 Search for Agents，打开开关即可让 AI 代理检索你的网站",
+        why: "官方博客与 changelog 的日期都是 2026-11-25，落在上一轮窗口（11/25 08:15 上海，UTC+8）之后，但 11/27 早报没有收录，故补报。博客作者是 Celso Martinho、Gabriel Massadas、Nelson Duarte。在 Dashboard 里该域名 Overview 的 Quick Actions 打开后，Cloudflare 自动创建 AI Search 实例并开始索引，在站点自己的域名下暴露检索端点，示例为 https://example.com/.well-known/search?q= 。HTML 响应会写入 agent:instructions、agent:endpoint、agent:method、agent:documentation 等 meta；若同时开启 Markdown for Agents，相同信息会出现在 YAML front matter。支持 GET 与 HTTP QUERY，返回带相关度的 Markdown 正文片段，而不是 Cloudflare 生成的答案。官方写明向所有客户开放，含 Free（有限制），用量受 AI Search 定价与计划限制；仍受 bot management、AI Crawl Control、WAF 等域名设置约束。官方没有把「打开后就会被 ChatGPT 或 Claude 更多引用」写成承诺。为什么重要：站点可以在自己的域名下向 agent 提供一个可发现的检索端点，交出去的是带来源和相关度的片段，不是托管模型写好的答案。",
+        sources: [
+          { label: "Cloudflare Blog", url: "https://blog.cloudflare.com/search-for-agents/" },
+          { label: "Changelog", url: "https://developers.cloudflare.com/changelog/post/2026-11-25-search-for-agents/" },
+        ],
+        image: "/assets/flow/2026-11-30-intel-02-cloudflare-search-for-agents.jpg",
+      },
+      {
+        title: "Nature Neuroscience：小鼠避开威胁后会进入慢呼吸恢复态，海马再激活参与其中",
+        why: "刊登日 2026-11-27，开放获取。作者 Baptiste Mahéo、Sophie Bagur、Karim Benchenane 等。论文在雄性小鼠的双位置恐惧条件反射里观察到：动物躲到环境中安全的区域后，会出现一种 2–4 Hz 的慢呼吸静止状态，并在尖波涟漪（SWR）期间再激活与厌恶经历相关的海马活动。任务后的应激水平，由花在防御性僵直和这种恢复态上的时间平衡来预测，而不是电击次数。干扰海马 SWR 会减少该状态并升高应激；地西泮会促进该状态，同时抑制 SWR，从而把即时的生理缓解和海马依赖的过程分开。作者认为恢复可以是一种主动的脑–身状态，而不只是被动回到基线。为什么重要：这是本窗一条扎实的神经科学新结果，对威胁之后的恢复机制给出了可以干预的生理与海马证据。",
+        sources: [
+          { label: "Nature Neuroscience", url: "https://www.nature.com/articles/s41593-026-02519-2" },
+        ],
+        image: "/assets/flow/2026-11-30-intel-03-nature-neuro-recovery.jpg",
+      },
+      {
+        title: "补报：Nature Neuroscience 11/26，身份基因 Fezf2 在出生后被活动依赖地改派，用来规定抑制性输入",
+        why: "刊登日 2026-11-26，开放获取。它落在上一窗，但 11/27 早报没有收录，故补报。作者 Tim Kroon、Stella Sanalidou、Beatriz Rico 等。论文写：Fezf2 在胚胎期决定第 5 层皮层外投射锥体细胞的身份；出生后，它只在这类神经元里受活动调控。活动依赖的 FEZF2 通过细胞表面蛋白 Cadherin-22，控制 PV 阳性中间神经元在该锥体细胞上形成的抑制性突触数量。意义在于把细胞类型的身份程序和活动依赖的回路微调接到同一条基因上，解释不同类型的锥体细胞如何获得与自身活动相称的抑制。",
+        sources: [
+          { label: "Nature Neuroscience", url: "https://www.nature.com/articles/s41593-026-02515-6" },
+        ],
+        image: "/assets/flow/2026-11-30-intel-04-nature-neuro-fezf2.jpg",
+      },
+    ],
+    taste: [
+      {
+        title: "MengTo：赛博朋克 Three.js 驾驶游戏里，车和城市都是代码",
+        why: "11/29 13:00（上海，UTC+8）。他写：每辆车和整座城市都是代码；用 Astra 6.2 跑了 3 天，让驾驶游戏更写实；角色是唯一用 Tripo 3D 生成的 3D 模型。帖中列出 3 个技能：Characters、Cars、Worlds。帖里附有 55 秒演示视频。为什么匹配：这是可以丢给 Agent 的高质量网页 3D 和动效，而不是一次工具发版。",
+        sources: [
+          { label: "MengTo", url: "https://x.com/MengTo/status/2126904192682033293" },
+        ],
+        image: "/assets/flow/2026-11-30-taste-01-mengto-cyberpunk.jpg",
+      },
+      {
+        title: "Viktor Oddy：没有商品宫格的夹克店，选中的那件会出现在旁边模特身上",
+        why: "11/28 08:00（上海，UTC+8）。夹克在环上旋转，选中的那一件显示在旁边的模特身上。他写，这是可以点选浏览的真实网站，不是一条视频。公开帖只附了演示视频。为什么匹配：电影感、可交互的 Motion Site，也靠近 3D 衣橱和试穿这条口味。",
+        sources: [
+          { label: "Viktor Oddy", url: "https://x.com/viktoroddy/status/2126466135470338404" },
+        ],
+        image: "/assets/flow/2026-11-30-taste-02-viktor-jacket-store.jpg",
+      },
+      {
+        title: "Viktor Oddy：可旋转、随滚动拆开、可当场换材质的 3D 电商店",
+        why: "11/28 20:07（上海，UTC+8）。他写，这不是带旋转 GIF 的 Shopify 主题，而是一家能玩的店：可以旋转商品、随滚动拆开、当场改材质，并附上 15 分钟从零到完成的搭建录像。为什么匹配：这是 Claude 做出的可交互电商业落地，正是 Motion Sites 的种子。",
+        sources: [
+          { label: "Viktor Oddy", url: "https://x.com/viktoroddy/status/2126649060807610606" },
+        ],
+        image: "/assets/flow/2026-11-30-taste-03-viktor-3d-store.jpg",
+      },
+      {
+        title: "Alex Groberman：Cloudflare Search for Agents 让代理直接检索你的站点索引，但打开并不保证被 AI 引用",
+        why: "11/29 23:16（上海，UTC+8）。他用从业者的口吻拆开这项能力：打开之后，Cloudflare 为站点做可检索的索引，并在页面上告知兼容代理端点在哪里；代理可以用关键词或自然语言检索，得到带出处和相关度的 Markdown，而不是生成式答案。他也写明：这仍然早，还不知道主流 AI 平台会不会广泛采用；打开并不保证生意突然更多地出现在 AI 回答里；站点所有者应检查被索引的内容，因为检索端点就是为了让这些信息可以被公开检索；现有的 AI 爬虫控制和防火墙仍然有效。为什么匹配：这是 GEO 和 AI 搜索可见度的口味种子，而且是马上能看懂的操作说明，不是厂商通稿的复述。官方机制以本期情报第 2 条为准。",
+        sources: [
+          { label: "Alex Groberman", url: "https://x.com/alexgroberman/status/2127059162115063925" },
+        ],
+        image: "/assets/flow/2026-11-30-taste-04-alex-search-for-agents.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "晚点聊 191：详解 COINS 与 BIS 算力新规，遏制中国前沿科技的三连招",
+        why: "节目页日期是 2026-11-30，时长 1 小时 43 分 22 秒。主播程曼祺；嘉宾是汉坤律师事务所合伙人刘夏艺，以及 Argo Venture Partners 联合创始人熊伟铭。录于 11/22。节目讨论两份新规：美国财政部 10/22 发布的 COINS 实施细则，节目附录写明它仍是征求意见稿；美国投资机构受限的中国前沿领域从 3 个扩到 6 个，并在 AI 里纳入部分 AI Agent、Harness 和物理 AI。BIS 于 11/19 发布算力新规，收紧远程高端算力，要求新加坡、马来西亚、泰国、印尼和巴西的数据中心自查向中国等地区客户提供高端算力的情况，并收紧对台积电等境外代工的审查。COINS 细则仍是征求意见稿，不是已经生效的最终规则。没有找到 YouTube 直链；可以在视频平台搜索「晚点聊」加上标题。",
+        sources: [
+          { label: "晚点聊", url: "https://podcast.latepost.com/191" },
+        ],
+        image: "/assets/flow/2026-11-30-interview-01-latepost-191.jpg",
+      },
+      {
+        title: "硅谷101 E262：Claude 证明黎曼猜想背后，AI 数学、Lean 验证与人类理解",
+        why: "节目页日期是 2026-11-29，时长 1 小时 48 分。主播 Yiwen；嘉宾是斯坦福大学数学与计算机博士刘抒睿、圣母大学哲学系博士生 Yuanshan，以及 Google DeepMind 后训练核心团队研究员 Tian Lin。节目接续 11 月 Alpöge 与 Claude 合作、约 1700 万行 Lean 代码并经过社区核验的黎曼猜想相关工作，讨论形式化核验已经通过、但人类尚未理解论证时，还能否称为数学证明，以及数学家以后的角色。社区核验不等于 Clay 授奖，也不等于数学界最终接受；这一期是深访，不是新的授奖消息。没有找到 YouTube 直链；可以在 YouTube 或 Bilibili 搜索「硅谷101播客」加上标题。",
+        sources: [
+          { label: "硅谷101", url: "https://sv101.fireside.fm/276" },
+        ],
+        image: "/assets/flow/2026-11-30-interview-02-sv101-e262.jpg",
+      },
+      {
+        title: "Dwarkesh：Daniel Kokotajlo 与 Ege Erdil 讨论接下来该做什么",
+        why: "发布于 2026-11-27，时长 1 小时 36 分。Ege Erdil 是 Google DeepMind 研究员；Daniel Kokotajlo 是 AI Futures Project 的作者之一，写过 AI 2027 和 AI 2040。核心分歧是：Ege 把未来三年出现某种软件奇点、得到强于任何人类专家的 AI，大约放在 10–20%；Daniel 认为高于 50%。他们同意这个数值差距没有听上去那么大，即便是 20% 也需要认真的计划；并讨论对华的对抗姿态、默认善意能否保持，以及对 2027 的预测。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=TbKkN1cesTo" },
+          { label: "Dwarkesh", url: "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil" },
+        ],
+        image: "/assets/flow/2026-11-30-interview-03-dwarkesh-kokotajlo-erdil.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "今日 23:59（UTC+8）：WorkBuddy 上 Hy4 flash 限时免费结束",
+        why: "此前官方活动说明的窗口是 11/16–11/30 23:59（上海，UTC+8）。限免期内每日有额度，用尽后可消耗积分继续，繁忙时可能排队；Hy4 flash 本身是带视觉理解的语言模型，若任务是生成图片或视频，会切换到相应多模态模型并按正常规则扣积分。若还想在免费额度内再试，今天是最后一天。",
+      },
+      {
+        title: "今日：Claude Team/Enterprise 若关闭了 Skills，须决定是否打开，否则 Desktop 上的 plugins 会被挡住",
+        why: "官方帮助中心写：统一 Plugins 页从 2026-11-30 起逐步向 Team 推出，Enterprise 在随后数周；Free/Pro/Max/Ultra 已经可用。从 11/30 起，若组织关闭 Skills，Claude Desktop 里的 plugins 也会被挡住，与 Claude 网页和 Claude Code 的现有行为对齐。帮助中心并写，Leave Skills off 则 plugins 将从 11/30 起在 Claude Cowork 和 Code 页签停止工作。Skills 已开启则不必操作。若要保留 Desktop 上的 plugins：由 Owner 在 Organization settings > Library > Policy 打开 Cloud code execution and file creation（若未开），再打开 Skills（11/30 起将改名为 Plugins）。若组织使用 HIPAA 配置，BAA 仍不覆盖 connectors、plugins 或 skills。文档：https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page",
+      },
+      {
+        title: "12/1：Team 将默认打开统一 Claude（Chat 与 Cowork 合一），不想用须先选 Keep disabled",
+        why: "官方说明：12/1 默认打开，除非 Owner 在 Organization settings > Capabilities 先选 Keep disabled。若 Cloud code execution and file creation 未开，12/1 不会自动打开，之后一旦打开该设置就会启用。已经手动打开或关闭过的选择会被保留。2027-02-01 分立的 Chat/Cowork 体验退役，仍留在旧体验的用户会被自动迁移。这两档日期不适用于使用零数据留存（ZDR）的组织。官方建议尽早迁移，因为分立体验除模型上新外不再规划新功能。文档：https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization",
+      },
+      {
+        title: "提醒：12 月 ChatGPT 与 Codex 将共用额度；Ship 积分领取截止 2027-01-15",
+        why: "这两件此前已报，继续跟踪。Plus/Pro/Business 将从 12 月起让 ChatGPT 与 Codex 共用额度，Instant 对话不计入。Claude Ship 积分领取截止 2027-01-15。",
+      },
+    ],
+  },
+  {
     date: "2026-11-27",
     title: "Private Inference 小范围测试；补报 Claude 桌面安装与 Google 12 月核心更新预告",
     tldr: "窗口为 11/25 08:15 上海之后（11/26 周四未成报，本窗覆盖约两日）。Sam Altman 宣布 OpenAI 正与一小群客户测试 Private Inference（Private Intelligence 的一部分，产品页写明为 Alpha，用机密计算和可验证控制保护提示词在推理时的隐私）。官方帮助中心确认 Plus、Pro、Business 将从 12 月起让 ChatGPT 与 Codex 共用额度，Instant 对话不计入；TechCrunch 引述发言人称，最重度的一小部分用户可能会更早碰到上限。补报三件落在昨日窗口但未收录的事：Claude 工件可安装为 Mac/Windows 桌面应用；MCP 服务器可随工具分发 Skills，Tasks 与 Elicitation 已正式可用；Google 搜索状态页于 11/24 23:03 上海首次预先宣布 12 月核心更新，目前尚未上线。世界模型方面，UPenn 等提交 NFWM（arXiv 2611.33872）。口味：MengTo 开源了一段走不完的 Three.js 摩托骑行技能；Viktor 有相机店转环浏览和院子门廊镜头滚动两件新站；Loki 跟进核心更新预告与排名原则里的 utility。访谈：Latent Space 与即将加入 OpenAI 的 Thariq Shihipar 谈革命与文艺复兴（54 分钟）；补报 Dwarkesh《The strongest objections to RSI》（1 小时 5 分）。",
