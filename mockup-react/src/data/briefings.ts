@@ -33,6 +33,132 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-12-01",
+    title: "Anthropic 推迟预训练并试 14 天冷静期；OpenAI 主张超智能能力上限；格密码理论论文与 Claude Projects 公测",
+    tldr: "窗口为 11/30 08:15 上海之后。Anthropic CEO Dario Amodei 发布《We Must Pace the Frontier》第二部分：把下一代模型预训练至少推迟六周（从 11 月延到 1 月），并试验在前沿模型训成后 14 天内不把它用于提升下一代能力；同时提出立法五原则。同日稍后，OpenAI 的 Sam Altman 与 Greg Brockman 发文主张对超智能相对人类的聪明程度设可演进上限，并以困惑度作为共同能力阈值的近似标尺。今早 Anthropic 还公布四篇格密码理论论文：对 NIST 后量子标准 ML-KEM / ML-DSA 的新量子算法只在远大于实际的密钥尺寸上渐近更快，对现行参数仍远慢于已有攻击，不构成现实威胁，但降低了对结构化格的长期信心。Claude Projects 对 Team / Enterprise 开放公测，一条主对话拆成并行云线程；Team 将在 12/9 默认打开，Enterprise 需 Owner 手动打开。Google 为搜索服务历史新增可保留记录、退出用未来活动训练生成式 AI 的开关。脑科学：Nature Neuroscience 11/30 报道，小鼠脑内潜伏病毒感染会让小胶质细胞长期处于预备态，更能控制病毒，却以海马突触丢失和空间学习受损为代价。口味：Viktor 的整墙唱片架会抽出并播放；MengTo 用低价模型把镜头飞过 8 个 Three.js 世界；Alex 拆了一项 9 月研究，说明四个 AI 引擎引用的网站几乎对不上。访谈：Latent Space 请 Google Research 的 Viren Jain 谈果蝇连接组；张小珺对菲尔兹奖得主邓煜做了约 3 小时访谈。",
+    intel: [
+      {
+        title: "Anthropic 把下一代预训练至少推迟六周，并试验 14 天能力迭代冷静期",
+        why: "Dario Amodei 于 11/30 21:34（上海，UTC+8）发帖，并发布长文《We Must Pace the Frontier, Part 2》（https://darioamodei.com/post/we-must-pace-the-frontier-part-2）。他为前沿 AI 立法勾了五条原则：风险评估、测试与审计、派驻评估人员、防止完全递归自我改进的速度限制，以及放缓前沿推进节奏。作为单边示范，Anthropic 将下一代模型的预训练至少推迟六周，从 11 月延到 1 月，主要是为了提高模型权重的安全和 alignment 质量；文中写明这不是因为已经发生或可信地即将发生安全事故，若 1 月前对进展不满意还会再延长。同时作为实验，每训完一个推进前沿的模型后，前 14 天不把它用于提升未来模型能力的研究；安全、alignment 和防护工作不在此列，天数以后还可能加长。文中还写：近几个月已把数十名主要来自强化学习、预训练和推理团队的技术人员长期转到 alignment、安全、监控和防护，现在还要再转 100 人以上。为什么重要：这是实验室自己把训练日程和内部能力迭代踩了刹车，不是又一篇口头倡议。",
+        sources: [
+          { label: "Dario Amodei 长文", url: "https://darioamodei.com/post/we-must-pace-the-frontier-part-2" },
+          { label: "Dario 帖", url: "https://x.com/DarioAmodei/status/2127395811915145423" },
+        ],
+        image: "/assets/flow/2026-12-01-anthropic-pace.jpg",
+      },
+      {
+        title: "OpenAI 主张：对超智能相对人类的能力设可演进上限，并以困惑度作共同标尺",
+        why: "OpenAI 官方于 12/1 02:48（上海，UTC+8）发布《People must remain in control of the future》（https://openai.com/index/people-must-remain-in-control-of-the-future/），作者为 Sam Altman、Greg Brockman 和 OpenAI。文中提出两条原则：一是对超智能相对人类有多聪明设可随安全与对齐技术信心、以及人类自身能力提高而调整的上限；二是跨越连续能力阈值前，须证明已有足够防护。他们目前认为困惑度（文中称为最接近模型 IQ 的近似）再配合其他评估，最有希望成为基于能力阈值的共同标准，且越过第一道阈值的条件应聚焦可监测性。文中回顾 9 月曾暂停最强模型的训练和评估以做安全工作，并称为此付出了真实的竞争代价。同日是 ChatGPT 上线四周年，Sam 另帖说要对接下来四年「带更多保留」地前进。这是立场与标准倡议，不是新模型发布。",
+        sources: [
+          { label: "OpenAI 官方文章", url: "https://openai.com/index/people-must-remain-in-control-of-the-future/" },
+          { label: "OpenAI 官方帖", url: "https://x.com/OpenAI/status/2127474840118702200" },
+          { label: "Sam Altman 帖", url: "https://x.com/sama/status/2127475421830852976" },
+        ],
+        image: "/assets/flow/2026-12-01-openai-control.jpg",
+      },
+      {
+        title: "Anthropic 公布格密码四篇理论论文：对现行后量子标准尚无实际威胁，但降低对结构化格的长期信心",
+        why: "Anthropic 官方于 12/1 07:01（上海，UTC+8）发帖（https://x.com/AnthropicAI/status/2127538548119339339）。四篇论文放在 https://github.com/anthropics/formal-math/tree/main/lattices 。官方称结果由未发布的 Claude 模型发现，并曾以草稿形式分享给外部密码学家和美国政府。其中一篇给出一种量子算法，在理论上能比已知方法更快地求解支撑 NIST 后量子标准 ML-KEM 与 ML-DSA 的部分数学问题，但只适用于远大于实际使用的密钥尺寸；对真实世界密钥尺寸，该方法仍远慢于已有攻击。官方写明：对今天的安全系统没有实际后果，他们仍认为 ML-KEM 和 ML-DSA 是目前最强的公钥算法之一，但这降低了他们对两者所依赖的结构化格的长期信心；另外三篇则提高了对无结构格的信心。外部「密码学事件审阅组」同日声明（https://cirg.org/statements/1/ ，日期 11/30）也认为，该攻击对现行 NIST 参数的计算量是「星系级」的，并建议继续向后量子密码迁移、优先选应用能支持的最高安全等级、采用混合与可快速替换的方案，同时促请 NIST 等机构加快标准化更多不同数学基础的公钥体制。这不是「加密已被破解」。",
+        sources: [
+          { label: "Anthropic 官方帖", url: "https://x.com/AnthropicAI/status/2127538548119339339" },
+          { label: "论文仓库", url: "https://github.com/anthropics/formal-math/tree/main/lattices" },
+          { label: "CIRG 声明", url: "https://cirg.org/statements/1/" },
+        ],
+        image: "/assets/flow/2026-12-01-lattice-crypto.jpg",
+      },
+      {
+        title: "Claude Projects 对 Team / Enterprise 开放公测：一条主对话拆成并行线程，Team 默认 12/9 打开",
+        why: "Claude 官方账号于 12/1 05:08（上海，UTC+8）宣布，新版 Projects 已对 Team 和 Enterprise 计划开放公测。官方说明（https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise ）：每个新项目有一条名为 coordinator 的主对话，Claude 把工作拆成线程并行跑；云线程会带上项目的说明和记忆，关上电脑后仍能继续。旧的「文件夹式」项目改称 classic projects，仍可使用，升级可选。帮助中心（https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization ，今日更新）写明：它依赖组织已打开「Chat and Cowork unified」以及 Claude Code 云会话；合格的 Team 组织将在 2026-12-09 默认打开，除非 Owner 在此之前选 Keep disabled；Enterprise 在公测期间默认关闭，须由 Owner 打开 Project coordinator。HIPAA、零数据留存（含 Claude Code 的 ZDR）、客户管理密钥、部分自定义留存，以及经 Bedrock 等第三方使用的组织不可用。项目比单次对话更快消耗计划额度，计费按创建位置（Chat 标签下的 Cowork 或 Code 标签下的 Claude Code）计算，价格不变。",
+        sources: [
+          { label: "Claude 官方介绍", url: "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise" },
+          { label: "帮助中心", url: "https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization" },
+          { label: "Claude 官方帖", url: "https://x.com/claudeai/status/2127510153205608636" },
+        ],
+        image: "/assets/flow/2026-12-01-claude-projects.jpg",
+      },
+      {
+        title: "Google 为搜索服务历史新增开关：可保留记录，同时退出用未来活动训练生成式 AI",
+        why: "Google 官方博客日期为 11/30（https://blog.google/products-and-platforms/products/search/search-services-history-controls/ ）。新增一项更细的控制：可以继续打开 Search Services History，同时选择不让搜索服务里的未来活动用于训练生成式 AI 模型。覆盖范围包括 Google 搜索、地图和购物。官方写明该设置将在未来数月内向全球逐步推出。要查看和更改，需前往 Search Services History 页面。这不是核心算法更新，也不是已上线的 12 月核心更新——截至核验时，Google 搜索状态页仍写 12 月核心更新只是预告、尚未发布。",
+        sources: [
+          { label: "Google 官方博客", url: "https://blog.google/products-and-platforms/products/search/search-services-history-controls/" },
+          { label: "搜索状态页（12 月核心更新仍为预告）", url: "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X" },
+        ],
+        image: "/assets/flow/2026-12-01-google-history-optout.jpg",
+      },
+      {
+        title: "Nature Neuroscience：潜伏病毒让小鼠小胶质细胞保持戒备，却以海马突触和空间学习为代价",
+        why: "《自然-神经科学》于 11/30 发表开放获取论文（https://www.nature.com/articles/s41593-026-02508-5 ），作者包括 Andrea Mihalić、Berislav Lisnić、Ilija Brizić 等。研究用小鼠巨细胞病毒（MCMV）模拟脑内潜伏感染。他们发现，中枢潜伏期伴随着小胶质细胞的长期「预备」（priming），包括依赖干扰素-γ（IFNγ）的激活和广泛转录重编程，并扩增出一个与潜伏感染相关的小胶质细胞亚群。处于预备态的小胶质细胞能更好地控制潜伏感染，并在 IFNγ 依赖的方式下改善再激发时的回忆反应；但它们也会以不依赖 IFNγ 的方式，过度清除海马 CA1 区的树突棘，并与潜伏感染小鼠的空间学习受损有关。作者认为，在潜伏病毒感染中，小胶质细胞是神经病理的关键推动者。这是小鼠研究，不能直接外推到人类疱疹病毒。",
+        sources: [
+          { label: "Nature Neuroscience", url: "https://www.nature.com/articles/s41593-026-02508-5" },
+        ],
+        image: "/assets/flow/2026-12-01-natneuro-microglia.jpg",
+      },
+    ],
+    taste: [
+      {
+        title: "Viktor Oddy：整面墙都是唱片架，抽出专辑就会滑出、唱盘转动并开始播放",
+        why: "Viktor 于 11/30 21:41（上海，UTC+8）发布（https://x.com/viktoroddy/status/2127397530258563503 ），跟帖把完整 prompt 放在 https://motionsites.ai/?prompt=record-wall ，可丢进常用 AI agent 重做。作者写：整面墙是唱片架，抽出书脊，专辑会滑出，黑胶转起来并开始播放，而且不用上传文件。这是电影感、可交互的 Motion Site 成品，对上第一条口味种子。",
+        sources: [
+          { label: "Viktor 作品帖", url: "https://x.com/viktoroddy/status/2127397530258563503" },
+          { label: "可复制 prompt", url: "https://motionsites.ai/?prompt=record-wall" },
+        ],
+        image: "/assets/flow/2026-12-01-viktor-record-wall.jpg",
+      },
+      {
+        title: "MengTo：花 $0.68 用 Vivix W1.2 把一条镜头飞过自己的 8 个 Three.js 世界",
+        why: "Meng To 于 11/30 19:00（上海，UTC+8）发帖（https://x.com/MengTo/status/2127357072467710285 ）。他给每段视频只提供首尾帧，让 Vivix W1.2 发明中间的「传送门」转场，声称总花费 $0.68；并写该模型输出 2K（相对 MAGI-2 停在 1080p），按 Vivix 自己的测试约便宜 81%、快约 9 倍，定价为每秒 $0.015。他给出的 prompt 是一条 5 秒不剪辑的连续运镜，从世界 A 的首帧飞入屏幕/火/太阳/水，填满画面后接到世界 B 的尾帧。试玩链接：https://platform.vivix.ai/r/RZfJmE3L 。价格、速度和画质对比来自作者与厂商测试，不是独立评测。对上可交给 agent 的 3D/动效组件和成片这条线。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2127357072467710285" },
+          { label: "Vivix 试玩", url: "https://platform.vivix.ai/r/RZfJmE3L" },
+        ],
+        image: "/assets/flow/2026-12-01-mengto-vivix.jpg",
+      },
+      {
+        title: "Alex Groberman：四个 AI 引擎引用的网站几乎对不上，只看 ChatGPT 会漏掉大部分可见度",
+        why: "Alex 于 11/30 22:55（上海，UTC+8）发长帖（https://x.com/alexgroberman/status/2127416223512351154 ），拆的是 Prefer 在 2026 年 9 月 13 日做、9 月 19 日公布的研究（https://tryprefer.com/data/ai-answer-study/ ），不是本窗新采集的数据。Prefer 用同一组 80 道关于 AI 搜索 / GEO / AEO 的问题，分别问 ChatGPT、Perplexity、Gemini 和 Claude 各三次，得到 960 条回答、1,329 个被引用网站：其中 966 个（72.7%）只出现在某一个引擎，29 个（2.2%）被全部四个引用。各引擎平均每条回答引用源数量为：Perplexity 19.48、Gemini 8.64、Claude 4.58、ChatGPT 3.05。被引用最多的 25 个站点里，23 个出现在三个或四个引擎中，权威源跨平台更稳，碎片化主要发生在长尾。研究还写：113 条引用 YouTube 的回答全部来自 Gemini；Claude 的 240 条回答一次都没引用 Reddit。作者提醒：只在 ChatGPT 里检查品牌是否「出现在 AI 搜索里」，看到的可能是很不完整的图。题目限于这 80 道 AI 搜索相关问题，医疗、金融、电商或本地服务提示可能会完全不同。对上 GEO / AI 搜索可见度这条种子。",
+        sources: [
+          { label: "Alex 长帖", url: "https://x.com/alexgroberman/status/2127416223512351154" },
+          { label: "Prefer 9 月研究（原始数据）", url: "https://tryprefer.com/data/ai-answer-study/" },
+        ],
+        image: "/assets/flow/2026-12-01-alex-prefer-citations.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "Latent Space：Your Brain Is Not RAM——Google Research 的 Viren Jain 谈连接组不是大脑上传",
+        why: "11/30 上线，82 分钟。节目页：https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/ ；YouTube：https://www.youtube.com/watch?v=wxGF8K5Yk-0 。主持人 RJ Honicky 与 Brandon Anderson 请 Google Research 科学家 Viren Jain 讲清：病毒式传播的果蝇大脑图谱究竟画出了什么、为什么连接组还不是可预测行为的仿真，以及斑马鱼的活动、接线与行为数据如何用来检验神经模型。对齐脑科学与「世界/神经模型」这条线，不是工具发版或短切片。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=wxGF8K5Yk-0" },
+          { label: "Latent Space 节目页", url: "https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/" },
+        ],
+        image: "/assets/flow/2026-12-01-latent-space-viren.jpg",
+      },
+      {
+        title: "张小珺 159：对数学家邓煜的约 3 小时访谈——会是最后的「纯人类」菲尔兹奖得主吗",
+        why: "11/30 上线，节目标题即约 3 小时访谈。小宇宙：https://www.xiaoyuzhoufm.com/episode/6b0b07524f8498e1dc57b4d1 。嘉宾邓煜是 2026 年菲尔兹奖得主，访谈在芝加哥录制。节目里他谈到愿积极用 AI 做数学研究，但认为问题仍应来自人的好奇心；并计划研究「Math of AI」。简介写明：访谈结束后不久才有 Alpöge / Claude 与黎曼猜想的消息，邓煜的回应是「在出来人类可读版本前，我不会发表任何评论」——这不是对那项工作的新核验或授奖。没找到已核实的 YouTube 直链，可在 Bilibili 等视频平台搜「张小珺」加标题。",
+        sources: [
+          { label: "小宇宙", url: "https://www.xiaoyuzhoufm.com/episode/6b0b07524f8498e1dc57b4d1" },
+        ],
+        image: "/assets/flow/2026-12-01-xiaojun-deng-yu.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "今天：Team 默认打开统一 Claude（Chat 与 Cowork 合一），不想用须此前已选 Keep disabled",
+        why: "官方帮助中心写明：Team 计划的「Chat and Cowork unified」于 2026-12-01 默认打开，除非 Owner 事先选择 Keep disabled。它需要组织已打开 Cloud code execution 和 file creation；若未开云端代码执行，不会自动打开。零数据留存（ZDR）组织暂不适用。2027-02-01 将退役分立的 Chat/Cowork 体验。文档：https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization",
+      },
+      {
+        title: "Team 新版 Projects 将在 12/9 默认打开；Enterprise 需 Owner 手动打开",
+        why: "公测已开始。合格 Team 组织若不想用，须在 2026-12-09 前于 Organization settings > Projects 选择 Keep disabled。Enterprise 默认关闭，须 Owner 打开 Project coordinator。该功能依赖已打开的统一 Claude 以及 Claude Code 云会话；HIPAA、ZDR、CMEK、部分自定义留存和经第三方（如 Bedrock）使用的组织不可用。帮助中心：https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization",
+      },
+      {
+        title: "继续跟踪：12 月 ChatGPT 与 Codex 共用额度；Ship 积分领取截止 2027-01-15",
+        why: "这两件此前已报，继续跟踪。Plus/Pro/Business 将从 12 月起让 ChatGPT 与 Codex 共用额度，Instant 对话不计入。Claude Ship 积分领取截止 2027-01-15。另：Hy4 flash 在腾讯 WorkBuddy 的限免已于 11/30 23:59（UTC+8）结束；若 Team/Enterprise 此前关闭了 Skills，从 11/30 起 Claude Desktop 以及 Cowork/Code 页签里的 plugins 会被一并挡住。",
+      },
+    ],
+    note: "窗口从 11/30 08:15（UTC+8）之后起算。跳过 11/30 已报项；Google 12 月核心更新至核验时仍未上线；MengTo 公寓角落配乐是上轮已跳过线索的续帖；Loki 回沪感想与 LerSent 回复不算新作品；CapCut 在 ChatGPT 的美国插件、Antigravity 对已推出功能的访谈、OpenRouter 花费排名与基准榜议论未收。世界模型方面，GroundedDream（arXiv 2611.36926）标注提交于 11/27，落在上一窗，上轮已判断该窗无新高质量世界模型论文，本期不补。张小珺 158 与硅谷101 E260 仍属更早漏项，本期先推本窗新访谈。",
+  },
+  {
     date: "2026-11-30",
     title: "WorkBuddy 与 Skills 今日截止；Gemini 开源调研技能；补报 Cloudflare Search for Agents",
     tldr: "窗口为 11/27 08:15 上海之后，含周末。今天两件到期：腾讯 WorkBuddy 上 Hy4 flash 限时免费到今晚 23:59（UTC+8）；Claude Team/Enterprise 若关闭了 Skills，从今天起 Desktop / Cowork / Code 页签里的 plugins 会被一并挡住，须先决定是否打开。另：Team 将在 12/1 默认打开统一 Claude（Chat 与 Cowork 合一），除非 Owner 事先选 Keep disabled；2/1/2027 退役分立体验（ZDR 组织不适用）。情报：Gemini 团队 11/27 在 google-gemini/demolab 开源实验性 deep-research skill（官方称 Gemini 4 盲测中超 90% 优于无技能），同库还有 gemini-frontend-design。补报 11/25 Cloudflare Search for Agents（上一窗未收）：打开开关即可在站点域名下向 agent 提供可发现的检索端点，返回 Markdown 片段而不是生成式答案。脑科学：Nature Neuroscience 11/27 报道小鼠避开威胁后进入 2–4 Hz 慢呼吸恢复态，海马尖波涟漪再激活参与其中；补报 11/26 Fezf2 在出生后被活动依赖地改派，用以规定 PV 抑制性输入。口味：MengTo 用 Astra 6.2 做赛博朋克 Three.js 驾驶游戏；Viktor 有可点选的环形夹克店和可拆可换材质的 3D 电商店；Alex 拆了 Cloudflare 这项能力，并提醒打开并不保证出现在 AI 回答里。访谈：晚点聊 191（今天，1:43:22）讲 COINS 与 BIS 算力新规；硅谷101 E262（11/29，1:48）谈 Claude/Lean 黎曼证明与人类理解；Dwarkesh（11/27，1:36）请 Kokotajlo 与 Erdil 讨论时间线。",
