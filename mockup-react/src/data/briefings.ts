@@ -33,6 +33,148 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-12-04",
+    title: "Gemini 4 Live 上线；dots 进入 Plus 与欧洲；OpenAI 模型留在 Build；GSC 补上 AI 点击",
+    tldr: "窗口为 12/1 08:15 上海之后（12/2、12/3 工作日未成报，本期覆盖约三日）。Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate：首包音频约 0.39 秒，直播翻译覆盖 70 多种语言，已在 Gemini 应用、Search Live、AI Studio 与 Live API 铺开。ChatGPT 的 dots 主动助手现已包含在 Plus / Pro / Business，并开到欧洲经济区、英国和瑞士等地。OpenAI 与 SpaceX 达成新协议，包括 Astra 在内的模型继续留在 Build（原 Cursor），并将扩大 Astra 的开发者与企业开放范围。补报：12/1 Google 为 Search Console 生成式 AI 报告加上了点击和 CTR，这正是此前只有展示次数时缺的那一块。Claude Design 已并入 Claude，独立站将于 12/14 关闭。窗口内无新的 Nature Neuroscience 研究论文，实验室博客也无新的世界模型发布。口味：Viktor 的别墅飞入漫游与时装 drop 模板，MengTo 的以图生码落地页和开源村庄建造。访谈：Lex Fridman 对谈 Daniel Kokotajlo，Latent Space 请 Octant 的 Sri Kosuri 谈科学方法，晚点聊 192 谈 AI 数学冲击。",
+    intel: [
+      {
+        title: "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate：首包音频约 0.39 秒，实时翻译覆盖 70 多种语言",
+        why: "Google 官方博客日期为 12/2，DeepMind 官方帖时间为 12/3 01:14（上海，UTC+8）。Gemini 4 Live 把首包音频时延降到 0.39 秒，官方称比 Gemini 3.8 Live 快 3 倍以上（上一代超过 1 秒）；开发者可调 thinking level，高思考档在 Tau Voice v2 上为 79.6%（3.8 Live 为 65.1%）。Gemini 4 Live Translate 把开始翻译的等待从超过 3 秒降到 2 秒以内，覆盖 70 多种语言，并加强回声抑制。两者都在 Google AI Studio 和 Gemini Live API 推出，开发者可用 2000 多种预设音色；Gemini 4 Live 还提供 proactive video，以及面向 Gemini API Tier 3 项目的定制音色复制。Gemini 4 Live 已在 Gemini 应用和 Antigravity 可用，并在 Search Live 铺开；Live Translate 正在进入 Google Translate 应用和 Google Meet。智能眼镜可预购，12/10 上架；眼镜上的翻译先在美国和韩国推出。企业版 Gemini for business 尚为即将推出。每条音频流带有不可察觉的 SynthID 水印。这不是新的世界模型发布。",
+        sources: [
+          { label: "Google 官方博客", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" },
+          { label: "DeepMind 官方帖", url: "https://x.com/GoogleDeepMind/status/2128176059686248660" },
+        ],
+        image: "/assets/flow/2026-12-04-gemini-4-live.jpg",
+      },
+      {
+        title: "ChatGPT 的 dots 主动助手现已包含在 Plus / Pro / Business，并开到欧洲经济区、英国和瑞士",
+        why: "OpenAI 官方于 12/2 22:39（上海，UTC+8）发帖，同日博客《Bringing dots to more people in ChatGPT》。dots 现已在全球纳入 Plus、Pro、Business Standard 和 Business Premium，并在 ChatGPT Enterprise 上默认打开；同时把可用范围扩大到欧洲经济区、英国和瑞士。官方帖还写到冰岛、挪威和列支敦士登。dots 是可承担持续性任务的主动个人助手，今年 9 月首次推出，官方称此后换了更强的模型并提高了可靠性和遵从指令的能力。同日还为 Plus / Pro / Business 更新了移动端体验，可把常用功能钉在底栏。Sam Altman 于 12/3 06:03 转发说 Plus 和欧盟今天能用上。",
+        sources: [
+          { label: "OpenAI 官方文章", url: "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" },
+          { label: "OpenAI 官方帖", url: "https://x.com/OpenAI/status/2128136924430991456" },
+          { label: "Sam Altman 帖", url: "https://x.com/sama/status/2128248766792618217" },
+        ],
+        image: "/assets/flow/2026-12-04-openai-dots.jpg",
+      },
+      {
+        title: "OpenAI 与 SpaceX 达成新协议：包括 Astra 在内的模型继续留在 Build（原 Cursor）",
+        why: "OpenAI 官方于 12/3 07:49（上海，UTC+8）发帖，并在 8 月 28 日那篇《Our decision on Cursor following its acquisition by SpaceX》页上加了 12/2 更新：已与 SpaceX 达成新协议，OpenAI 模型继续在 Grok Build（原 Cursor）中可用，并将把 Astra 开放给更多开发者和企业。协议加强了对其模型与输出使用方式的保护。这是对此前打算到期关停的逆转；该页曾写拟于 11/12 切断，后又暂时延长。财务条款未披露。",
+        sources: [
+          { label: "OpenAI 官方更新", url: "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/" },
+          { label: "OpenAI 官方帖", url: "https://x.com/OpenAI/status/2128275305320399293" },
+        ],
+        image: "/assets/flow/2026-12-04-openai-build-cursor.jpg",
+      },
+      {
+        title: "Google Search Console 的生成式 AI 报告补上点击与 CTR，并可按主题看展示份额",
+        why: "这是补报：Google Search Central 博客日期为 2026-12-01（星期二），消费者博客同日，落在 12/1 早报窗口之后或未被收入。此前 GSC 的生成式 AI 表现报告只有展示次数，没有点击；从当天起，Search（含 AI Overviews 与 AI Mode）和 Discover 的报告都加上了点击和平均 CTR。官方写：这些 AI 功能每周为网站带来数十亿次点击；在每天都能获得这类展示的网站中，50% 来自这些功能的 CTR 高于整个 Search 的 CTR；来自 Search AI 功能的点击里，近三分之一进到用户过去一年里没有从 Search 访问过的网站。同时推出按语义归并的 query groups 和展示份额（超过 100 次展示的主题按 0–20% 到 80–100% 五档显示），先向一部分物业逐步开放。已验证的 YouTube、Instagram、TikTok、X 平台物业也可看生成式 AI 报告。物业组（property groups）同样在逐步开放。另将 Preferred Sources 与 Discover 的 Follows 合并为 Favorites，偏好会作用于 Top Stories、Search 的 AI 功能和 Discover。Search profiles 开始全球推出。报告不含 Search Labs 实验，也不含 Gemini 应用等非 Search 产品。截至 12/4 核验，Google 搜索状态页上的「12 月核心更新」仍只有 11/24 的预告，尚未写已发布，不要把两件事混为一谈。",
+        sources: [
+          { label: "Search Central 博客", url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights" },
+          { label: "Google 搜索博客", url: "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/" },
+          { label: "GSC 帮助文档", url: "https://support.google.com/webmasters/answer/16984139?hl=en" },
+        ],
+        image: "/assets/flow/2026-12-04-gsc-ai-clicks.jpg",
+      },
+      {
+        title: "Claude Design 已并入 Claude，独立站 claude.ai/design 将于 12/14 关闭",
+        why: "Anthropic 更新日志日期为 12/1，12/1 早报未收，作补报。Claude Design 现在作为 artifact 类型留在 Claude 里，Free / Pro / Max / Ultra / Team / Enterprise 都可用。独立站 https://claude.ai/design 将于 2026-12-14 关闭，在此之前仍可访问。要保留的项目，由其所有者选择 Move to Claude，或下载包含项目文件的 ZIP；两种方式都不包含聊天和评论。移动无法撤销，原项目会变成只读。Move to Claude 对付费计划分阶段推出；一旦该功能到达你的组织，已经移走的设计系统在独立站上会对所有人只读，若还在那边改，改动不会带过去。HIPAA 就绪组织须由 Owner 打开 Artifacts 和 Design 后才能迁移；为 Claude Code 开启了零数据留存（ZDR）的组织须由 Owner 打开 artifacts。移入的项目和设计系统不在 BAA 覆盖范围内，不要放入受保护健康信息；ZDR 也不覆盖 artifacts。Enterprise 上设计系统默认关闭。空的设计系统、以及从内置 starter theme 生成的设计系统不会被迁移。",
+        sources: [
+          { label: "Claude 更新说明", url: "https://claude.com/changelog/claude-design-has-moved-into-claude" },
+          { label: "帮助中心", url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude" },
+        ],
+        image: "/assets/flow/2026-12-04-claude-design.jpg",
+      },
+    ],
+    taste: [
+      {
+        title: "Viktor Oddy：在房地产网站上钉一个点，镜头飞到别墅并走进去",
+        why: "12/3 09:52（上海，UTC+8）。短片演示把选点和第一人称走入做成电影感落地页，对得上 Motion Sites / 可浏览的网页动效这条口味，不是工具发版。",
+        sources: [
+          { label: "Viktor 帖", url: "https://x.com/viktoroddy/status/2128306268154847503" },
+        ],
+        image: "/assets/flow/2026-12-04-viktor-villa.jpg",
+      },
+      {
+        title: "Viktor Oddy：把时装 drop 页做成可替换品牌和产品图的模板，prompt 已开源",
+        why: "12/2 08:54（上海，UTC+8）。整页是带 scroll-scrub 主视觉影片的街头服饰发售站；把 [BRAND] 换成自己的品牌并放入产品图，即可得到同一套站点。提示词是：Read https://github.com/Motionsites-AI/street-drop/blob/v1.0.0/PROMPT.md and follow it。可直接丢给 Claude / Codex / Fable。",
+        sources: [
+          { label: "Viktor 帖", url: "https://x.com/viktoroddy/status/2127929442224033916" },
+          { label: "开源 prompt", url: "https://github.com/Motionsites-AI/street-drop/blob/v1.0.0/PROMPT.md" },
+        ],
+        image: "/assets/flow/2026-12-04-viktor-street-drop.jpg",
+      },
+      {
+        title: "MengTo：用以图生码做反 slop 落地页，并给出 Seedream 分层和一套可复用约束",
+        why: "12/2 23:07（上海，UTC+8）。作者用 Seedream 5.0 Pro 出设计参考、用 Seedream 5.5 出前景/中景/背景的透明 PNG，再写成页面。他列出的约束包括：最小字号 11px、避开 Inter 和 Instrument Serif、加大区块间距、避免拥挤界面、hero 与页脚用超大标题、用 Iconify 的 Solar Linear 图标。相关 skill 其一是 Animated drawings / ink landscapes：https://github.com/MengTo/Skills/blob/main/agent-skills/web-design/animate-ink-landscapes/SKILL.md 。这是能立刻拿去改的个人方法，不是泛设计教程。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2128144151061639516" },
+          { label: "Ink landscapes skill", url: "https://github.com/MengTo/Skills/blob/main/agent-skills/web-design/animate-ink-landscapes/SKILL.md" },
+        ],
+        image: "/assets/flow/2026-12-04-mengto-image-to-code.jpg",
+      },
+      {
+        title: "MengTo：用 Astra 6.2 和 Tripo 3D 三天做出可玩的村庄建造，并把 skills 开源",
+        why: "12/1 16:00（上海，UTC+8），落在上一期早报之后。演示可打猎、种地、管资源和建城堡；角色用 Tripo 3D，音乐用 ElevenLabs，音效用 Earshot skill。作者写 skills 已开源，帖内列了 3D Structures、Glass UI 和 Build Animation。这是可看的 3D 交互成品，不是引擎发版新闻。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2127674297443623209" },
+        ],
+        image: "/assets/flow/2026-12-04-mengto-village.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "Lex Fridman #506：与 Daniel Kokotajlo 谈超智能威胁和人类文明的未来",
+        why: "12/2 06:43（上海，UTC+8）发布，时长 3:48:01。嘉宾是 AI Futures Project 执行董事、《AI 2027》/《AI 2040》作者。完整长对话，覆盖离开 OpenAI、就业、永久独裁风险、中美竞赛、2028 不可逆点、战争推演、意义危机与意识，不是工具复盘。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=69lmLakvDdE" },
+          { label: "节目页", url: "https://lexfridman.com/daniel-kokotajlo/" },
+        ],
+        image: "/assets/flow/2026-12-04-lex-kokotajlo.jpg",
+      },
+      {
+        title: "Latent Space：Octant 的 Sri Kosuri 谈为什么模型可能先学会科学方法，再真正理解生物学",
+        why: "12/3 10:15（上海，UTC+8）由播客 RSS 发出（站点列表写 Dec 2，以 RSS 为准），约 89 分钟。讨论模型能否在理解细胞生物学之前先学会选下一个实验、virtual cell 的 oracle 测试，以及内部仪器与盲测，是 AI-for-science 长访谈，不是产品发布会。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=lOqm7UGEbwo" },
+          { label: "节目页", url: "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/" },
+        ],
+        image: "/assets/flow/2026-12-04-latent-space-kosuri.jpg",
+      },
+      {
+        title: "晚点聊 192：直击 AI 数学冲击——瘫坐、投怀、反击，人类还剩什么？",
+        why: "12/3 06:15（上海，UTC+8）发布，时长 1:05:53。嘉宾王小康是加州大学尔湾分校数学博士，正在做 AI 数学创业 EulerVertex。围绕 Alpöge / Claude 黎曼猜想 Lean 证明之后的冲击、人类理解与评估瓶颈展开，是长访谈，不是短讯复盘。未找到已核对的 YouTube 直链。",
+        sources: [
+          { label: "晚点聊官网", url: "https://podcast.latepost.com/192" },
+          { label: "小宇宙", url: "https://www.xiaoyuzhoufm.com/episode/6b1098ed3138cd2ccad9b816" },
+        ],
+        image: "/assets/flow/2026-12-04-latepost-192.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "12/8 起：Free / Pro / Max / Ultra 的聊天和 Cowork 将从模型选择器里拿掉 Sonnet 4.6，请先改到 5.5",
+        why: "官方帮助中心写明：从 2026-12-08 起，Sonnet 4.6 不再出现在 Claude 聊天和 Cowork 的模型选择器里，范围包括 Desktop 和 Mobile 上的 Free / Pro / Max / Ultra。已有对话不会被删除，但继续时会开始迁到 Sonnet 5.5 或你的默认模型；并非每一条对话、任务或定时任务都会自动切换，建议在 12/8 前手动改到 5.5。Team / Enterprise（含这些计划上的 Claude Code）和 Claude Platform API 不受影响。https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector",
+      },
+      {
+        title: "12/17 起：Pro / Max / Ultra 的 Claude Code 模型列表也将去掉 Sonnet 4.6",
+        why: "同一篇帮助文档：在 Claude Code 里，Pro / Max / Ultra 仍可选用到 2026-12-17；之后列表里不再出现。已开始的 Sonnet 4.6 会话不一定会自动改，用 /model 切到 5.5。Team / Enterprise 与 API 不受影响。",
+      },
+      {
+        title: "12/14 前：把要保留的 Claude Design 项目移入 Claude，或下载 ZIP",
+        why: "独立站 claude.ai/design 将于 2026-12-14 关闭。聊天和评论不会迁移；移动无法撤销。帮助中心：https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude",
+      },
+      {
+        title: "Team 新版 Projects 仍将在 12/9 默认打开；Enterprise 需 Owner 手动打开",
+        why: "此前已报，继续跟踪。不想用的合格 Team 组织须在 2026-12-09 前选择 Keep disabled。https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization",
+      },
+      {
+        title: "继续跟踪：12 月 ChatGPT 与 Codex 共用额度；Ship 积分领取截止 2027-01-15；统一 Claude 分立体验 2027-02-01 退役",
+        why: "OpenAI 帮助中心（https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits）在核验时仍写 Starting in December，Plus / Pro / Business 将共用额度，Instant 对话不计入；一小部分用户可能提前看到变化。不要假定今天起已对所有人生效。Claude Ship 积分领取截止 2027-01-15。统一 Claude 的分立 Chat/Cowork 体验仍计划 2027-02-01 退役。",
+      },
+    ],
+    note: "窗口从 12/1 08:15（UTC+8）之后起算，因 12/2、12/3 工作日未成报。跳过 12/1 已报项。窗口内 Nature Neuroscience 无新的研究论文；实验室博客无新的 Genie / World Labs 世界模型发布。Google 12 月核心更新在官方状态页仍只是 11/24 预告。近失未收：Claude Apple Watch（changelog 12/1，官方帖 12/3）、MedGemma 2、CellGemma、AWS AI Factories 本地部署、Anthropic Terraform provider 公测、Claude Personal Finance 对美国 Pro/Max/Ultra 全量、业界后量子联合声明、Frontier for All 1 亿美元、OpenAI 对齐测量长文、Salesforce 合作扩展。",
+  },
+  {
     date: "2026-12-01",
     title: "Anthropic 推迟预训练并试 14 天冷静期；OpenAI 主张超智能能力上限；格密码理论论文与 Claude Projects 公测",
     tldr: "窗口为 11/30 08:15 上海之后。Anthropic CEO Dario Amodei 发布《We Must Pace the Frontier》第二部分：把下一代模型预训练至少推迟六周（从 11 月延到 1 月），并试验在前沿模型训成后 14 天内不把它用于提升下一代能力；同时提出立法五原则。同日稍后，OpenAI 的 Sam Altman 与 Greg Brockman 发文主张对超智能相对人类的聪明程度设可演进上限，并以困惑度作为共同能力阈值的近似标尺。今早 Anthropic 还公布四篇格密码理论论文：对 NIST 后量子标准 ML-KEM / ML-DSA 的新量子算法只在远大于实际的密钥尺寸上渐近更快，对现行参数仍远慢于已有攻击，不构成现实威胁，但降低了对结构化格的长期信心。Claude Projects 对 Team / Enterprise 开放公测，一条主对话拆成并行云线程；Team 将在 12/9 默认打开，Enterprise 需 Owner 手动打开。Google 为搜索服务历史新增可保留记录、退出用未来活动训练生成式 AI 的开关。脑科学：Nature Neuroscience 11/30 报道，小鼠脑内潜伏病毒感染会让小胶质细胞长期处于预备态，更能控制病毒，却以海马突触丢失和空间学习受损为代价。口味：Viktor 的整墙唱片架会抽出并播放；MengTo 用低价模型把镜头飞过 8 个 Three.js 世界；Alex 拆了一项 9 月研究，说明四个 AI 引擎引用的网站几乎对不上。访谈：Latent Space 请 Google Research 的 Viren Jain 谈果蝇连接组；张小珺对菲尔兹奖得主邓煜做了约 3 小时访谈。",
