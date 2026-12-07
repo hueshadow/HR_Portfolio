@@ -33,6 +33,147 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-12-07",
+    title: "OpenAI 与 Anthropic 联合披露密码学弱点；Kaplan 谈用损失给前沿定速；Qwen4-35B 开源；NatNeuro 给出 TDP-43 新机制",
+    tldr: "窗口为 12/4 08:15 上海之后（12/5 工作日未成报，本期覆盖周五下午至周一早晨）。OpenAI 与 Anthropic 在 12/5 联合声明：测试未发布模型时各自发现互联网部分密码学中本就存在的数学弱点，不影响 NIST 后量子标准，也不是对公众的即时威胁；两家把自身系统迁移提前到 2027 上半年，关键系统更早。Anthropic 首席科学家 Jared Kaplan 在 12/4 公开预训练损失曲线，回应 OpenAI 以困惑度给前沿定速的建议，并指出只限制预训练损失会漏掉强化学习带来的能力、也容易被博弈。阿里通义在 12/4 放出 Apache-2.0 的 Qwen4-35B-A3B，约 35B 总参数、每 token 激活约 3.8B，原生 100 万上下文。Nature Neuroscience 12/4 发表研究：打断 TDP-43 与翻译机器的相互作用，足以在小鼠中驱动类似 ALS/FTD 的进行性蛋白病。口味：Viktor 的香水叙事站和椰子果酱 3D 产品页，MengTo 在 ThreeUI 上的雨滴 Liquid Glass 英雄区，Loki 讲错投转化事件，Alex 拆 Yext 四引擎本地推荐研究。访谈：Latent Space 请回 Artificial Analysis 讲 Intelligence Index v5，以及与 alphaXiv 预览 NeurIPS 2026；补报 12/2 的 Brain Inspired 251。",
+    intel: [
+      {
+        title: "OpenAI 与 Anthropic 联合声明：未发布模型分别发现部分互联网密码学的既有数学弱点，不是即时威胁",
+        why: "双方官方文章日期均为 12/5。声明写：近几个月在测试未发布模型时，两家研究者各自发现了保护互联网的部分密码学弱点；弱点存在于底层数学，而且一直存在。这些发现不影响 NIST 的后量子标准，也不是对公众的即时威胁。两家已向美国政府报告，并与政府协商披露范围与时机；政府在 12/2 的公告中提到了这些发现。声明支持加快迁到后量子密码，并写明这些弱点与 Anthropic 近期的格密码论文无关。两家把自身系统的迁移从数年之后提前到 2027 上半年，关键系统更早完成。他们不公布方法或确切发现时间，并加强对商业与内部模型的防护，以避免被用来开发针对广泛使用密码学的新攻击。",
+        sources: [
+          { label: "OpenAI 联合声明", url: "https://openai.com/index/joint-statement-recent-advances-cryptography/" },
+          { label: "Anthropic 联合声明", url: "https://www.anthropic.com/news/joint-statement-cryptography" },
+        ],
+        image: "/assets/flow/2026-12-07-openai-anthropic-cryptography.jpg",
+      },
+      {
+        title: "Jared Kaplan 公开 Anthropic 预训练损失曲线：只用损失给前沿定速会漏掉强化学习，也可能倒逼实验室加码 RL",
+        why: "Anthropic 研究文日期为 12/4，作者是联合创始人兼首席科学家 Jared Kaplan。他回应 OpenAI 首席科学家 Jakub Pachocki 上月提出的、以预训练损失等指标给前沿定速的建议，并公开 Anthropic 的预训练损失曲线。文中说损失是很好的研究工具，但作为限制标准有三个缺陷：它几乎不反映强化学习阶段带来的能力（可用 Epoch Capabilities Index / 内部 AECI 看到差距）；它相对容易被博弈；若只限制预训练损失，实验室会被激励去扩大 RL，而这条路可能更危险。文中举例：Claude 3.5、3.6、3.7 Sonnet 的预训练损失接近，但内部 AECI 分别为 130、133 和 140。Kaplan 还写：今年发布的多数 Claude 模型（包括推动能力前沿的版本）训练算力低于 1e26 FLOPs。他建议把损失与训练后的综合能力指标、逃避监控的评测、以及 AI 加速 AI 研究的跟踪结合起来，并嵌入独立评估者。",
+        sources: [
+          { label: "Anthropic 研究文", url: "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" },
+        ],
+        image: "/assets/flow/2026-12-07-kaplan-pacing-frontier.jpg",
+      },
+      {
+        title: "Qwen4-35B-A3B 开源：Apache-2.0 多模态 MoE，约 35B 参数、每 token 激活约 3.8B，原生 100 万上下文",
+        why: "Hugging Face 官方博客日期为 12/4，模型卡同步上线。Qwen4-35B-A3B 由阿里通义团队发布，采用混合线性注意力（Gated DeltaNet）与稀疏注意力，256 个路由专家，每次选 8 个再加 1 个共享专家；主参数约 35B，每 token 激活约 3.8B，另有约 20.5B 的逐层 n-gram 嵌入（PLE），合计约 56B。原生支持文本、图像和视频输入，上下文窗口为 100 万 token，许可为 Apache-2.0。博客写明提供 BF16、FP8、OMLX 和 GGUF 量化权重，并在 transformers、llama.cpp、vLLM、SGLang、MLX 等拿到首日支持。官方 API 名称是 qwen4-35b-a3b。",
+        sources: [
+          { label: "Hugging Face 博客", url: "https://huggingface.co/blog/qwen4" },
+          { label: "模型卡", url: "https://huggingface.co/Qwen/Qwen4-35B-A3B" },
+        ],
+        image: "/assets/flow/2026-12-07-qwen4-35b-a3b.jpg",
+      },
+      {
+        title: "Nature Neuroscience：打断 TDP-43 与翻译机器的相互作用，足以驱动类似 ALS/FTD 的进行性蛋白病",
+        why: "论文页面标明 Published: 04 December 2026，开放获取。作者发现 ALS 和 FTD 患者脊髓组织、以及携带疾病相关突变的细胞中，TDP-43 与翻译相关蛋白的相互作用减弱。敲除内源 TDP-43 翻译相关蛋白结合基序（TBM）的小鼠（Tardbp ΔTBM/+）出现进行性认知和运动缺陷、神经元丢失和神经炎症；这些变化之前已出现细胞质错定位、过度磷酸化和聚集。突变小鼠和人类 iPSC 来源神经元还表现出与人类 TDP-43 蛋白病一致的转录组特征。结论是：破坏 TDP-43 与翻译机器的相互作用，足以驱动进行性 TDP-43 蛋白病。",
+        sources: [
+          { label: "Nature Neuroscience", url: "https://www.nature.com/articles/s41593-026-02516-5" },
+        ],
+        image: "/assets/flow/2026-12-07-natneuro-tdp43.jpg",
+      },
+    ],
+    taste: [
+      {
+        title: "Viktor Oddy：把香水从花瓣、蒸馏到装瓶的过程做成能滚动讲述的网站",
+        why: "12/5 02:03（上海，UTC+8）。短片按 Petal、Steam、Distil、Blend、Age、Bottle 展开，把品牌故事写成可观看的网页动效，对得上 Motion Sites / 电影感落地页这条口味，不是工具发版。帖内未另给独立站点链接。",
+        sources: [
+          { label: "Viktor 帖", url: "https://x.com/viktoroddy/status/2128913016255295916" },
+        ],
+        image: "/assets/flow/2026-12-07-viktor-perfume.jpg",
+      },
+      {
+        title: "Viktor Oddy：一条提示做出椰子果酱 3D 产品站，滚动时椰子转成罐子，咖椰缓慢倒入",
+        why: "12/6 19:20（上海，UTC+8）。作者写用一条 prompt 做出品牌产品页，并点出咖椰（kaya）倒入时又慢又金的质感。这是可看的 3D 产品叙事，贴近电影感网页动效，不是功能更新。帖内未另给独立站点或可复制 prompt 链接。",
+        sources: [
+          { label: "Viktor 帖", url: "https://x.com/viktoroddy/status/2129536464749007191" },
+        ],
+        image: "/assets/flow/2026-12-07-viktor-coconut-jam.jpg",
+      },
+      {
+        title: "MengTo：在 ThreeUI 上用 Astra 6.2 做会跟着鼠标扫描的 3D 英雄区，雨滴会在 Liquid Glass 按钮上积起再滴落",
+        why: "12/5 16:56（上海，UTC+8）。作品在 https://threeui.com/exuvia ，全部是代码，不是成片剪辑。作者把雨、雪、液态玻璃、扫描线和线条等 UI skills 开源在 https://github.com/MengTo/Skills#exuvia-interaction-skills ，可直接丢给 Agent 改。这同时对上可交互网页 3D 和可交给 Agent 的组件/技能两条线。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2129137723466539450" },
+          { label: "在线演示", url: "https://threeui.com/exuvia" },
+          { label: "开源 skills", url: "https://github.com/MengTo/Skills#exuvia-interaction-skills" },
+        ],
+        image: "/assets/flow/2026-12-07-mengto-exuvia.jpg",
+      },
+      {
+        title: "Loki Yan：澳洲客户把不该算转化的 Event 全部回传给 Google，月报好看，真实询盘却变差",
+        why: "12/4 17:42（上海，UTC+8）。作者写一个年投放过百万级的澳洲客户，前任把有的没的 Event 都当作转化事件喂回给 Google，每月 PPT 上 CAC 变低、线索变多，但进入企业内部的真实询盘质量下降，销售转化率也降低。他强调 CAC 高低要对照售价和 LTV，高客单价不要幻想用很低的获客成本持续拿到高质量客户。这是第一人称从业经验，不是厂商稿或泛 SEO 教程。",
+        sources: [
+          { label: "Loki 帖", url: "https://x.com/loki_yan_seo/status/2128787006054617594" },
+        ],
+        image: "/assets/flow/2026-12-07-loki-conversion-events.jpg",
+      },
+      {
+        title: "Alex Groberman 拆 Yext 研究：四个 AI 引擎对同一本地问题，只有 4% 选出同一家第一名",
+        why: "12/6 21:53（上海，UTC+8）。Yext Research 文章《Four AIs, one question, four different answers》分析 2026 年 2–8 月 491,972 个四家引擎都问过的本地查询—市场样本（Gemini、OpenAI、Perplexity、Anthropic；提示为 unbranded 的 top 10 [品类] near [街区]）。四个引擎选出同一家第一名的比例是 4%，四个第一名全不同的比例是 48%。在四家意见一致的少见例子里，胜出商家自己的网站出现在引用页中的比例为 91%。Alex 据此强调：只在一家引擎里拿到第一，并不等于其他引擎也会推荐你；先被纳入候选池，再谈评价和排名。研究官方页：https://www.yext.com/research/articles/four-ais-four-different-answers/",
+        sources: [
+          { label: "Alex 帖", url: "https://x.com/alexgroberman/status/2129575046377300330" },
+          { label: "Yext 研究", url: "https://www.yext.com/research/articles/four-ais-four-different-answers/" },
+        ],
+        image: "/assets/flow/2026-12-07-alex-yext-local-ai.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "Latent Space：Artificial Analysis 的 Micah Hill-Smith 与 George Cameron 谈 Intelligence Index v5 如何重建",
+        why: "站点标明 Dec 4，时长 124 分钟。这是对 Artificial Analysis 的回访，讨论 v5 把 60% 权重放在私有或留出答案的评测上，编码、科学、知识工作与综合能力各占一份，以及为什么更便宜的 token 反而可能让一次 agent 任务更贵、如何在公开示例的同时保住评分题、还有 AA-Briefcase 用约两小时、数百步去评一份投资委员会材料。是评测方法的长访谈，不是模型发版会。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=fJ9ikum0zaA" },
+          { label: "节目页", url: "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/" },
+        ],
+        image: "/assets/flow/2026-12-07-latent-space-aa-v5.jpg",
+      },
+      {
+        title: "Latent Space：与 alphaXiv 的 Rehaan Ahmad、Daniel Kim、Lino Le Van 预览 NeurIPS 2026 的 Top 100 论文",
+        why: "YouTube 于 12/6 上线，时长约 90 分钟。三人来自 alphaXiv，按论文而不是按产品发版回顾 2026 年的研究方向，适合当作会前长访谈，不是会议花絮或工具复盘。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=w-qJVSKI0zk" },
+          { label: "节目页", url: "https://latent.space/p/top_100_papers_of_2026_neurips_2026_preview_with_alphaxiv/" },
+        ],
+        image: "/assets/flow/2026-12-07-latent-space-neurips-2026.jpg",
+      },
+      {
+        title: "补报 Brain Inspired 251：大脑是不是计算机？Luiz Pessoa、Xaq Pitkow、Luis Favela 的现场讨论",
+        why: "12/2 录制并发布，时长 1:28:02，落在上一期早报窗口内但 12/4 未收，作补报。这是作者在 Center for the Neural Basis of Cognition（卡内基梅隆与匹兹堡大学）工作坊结尾、主要由观众提问推动的三人讨论：Xaq Pitkow 认为脑活动仍是计算（定义宽于严格图灵计算），Luiz Pessoa 与 Luis Favela 主张寻找别的框架来理解脑活动、认知与行为。对齐脑科学长访谈。未找到已核对的 YouTube 直链。",
+        sources: [
+          { label: "节目页", url: "https://braininspired.co/podcast/251/" },
+        ],
+        image: "/assets/flow/2026-12-07-brain-inspired-251.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "明天 12/8 起：Free / Pro / Max / Ultra 的聊天和 Cowork 将从模型选择器里拿掉 Sonnet 4.6，请先改到 5.5",
+        why: "官方帮助中心写明：从 2026-12-08 起，Sonnet 4.6 不再出现在 Claude 聊天和 Cowork 的模型选择器里，范围包括 Desktop 和 Mobile 上的 Free / Pro / Max / Ultra。已有对话不会被删除，但继续时会开始迁到 Sonnet 5.5 或你的默认模型；并非每一条对话、任务或定时任务都会自动切换，建议在 12/8 前手动改到 5.5。Team / Enterprise（含这些计划上的 Claude Code）和 Claude Platform API 不受影响。https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector",
+      },
+      {
+        title: "12/17 起：Pro / Max / Ultra 的 Claude Code 模型列表也将去掉 Sonnet 4.6",
+        why: "同一篇帮助文档：在 Claude Code 里，Pro / Max / Ultra 仍可选用到 2026-12-17；之后列表里不再出现。已开始的 Sonnet 4.6 会话不一定会自动改，用 /model 切到 5.5。Team / Enterprise 与 API 不受影响。",
+      },
+      {
+        title: "12/14 前：把要保留的 Claude Design 项目移入 Claude，或下载 ZIP",
+        why: "独立站 claude.ai/design 将于 2026-12-14 关闭。聊天和评论不会迁移；移动无法撤销。帮助中心：https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude",
+      },
+      {
+        title: "12/15 起：Google AI Studio 将无法再选择 gemini-4-argon，API 会自动转到 gemini-4-carbon 并按 Carbon 计价",
+        why: "Gemini API 更新说明写于 12/1：从 2026-12-15 起，AI Studio 不再提供 gemini-4-argon；打向该模型名的 API 请求会自动路由到 gemini-4-carbon，并按 Carbon 费率计费。两者 API schema 和速率限制相同，标准价为每百万输入 token $4.00、输出（含 thinking）$20.00。Carbon 在复杂任务上可能消耗更多 thinking token，从而提高单次费用和延迟，建议在 12/15 前检查 thinking_level、max_output_tokens 和客户端超时。https://aistudio.google.com/docs/changelog",
+      },
+      {
+        title: "Team 新版 Projects 仍将在 12/9 默认打开；Enterprise 需 Owner 手动打开",
+        why: "此前已报，继续跟踪。不想用的合格 Team 组织须在 2026-12-09 前选择 Keep disabled。https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization",
+      },
+      {
+        title: "继续跟踪：12 月 ChatGPT 与 Codex 共用额度；Ship 积分领取截止 2027-01-15；统一 Claude 分立体验 2027-02-01 退役",
+        why: "OpenAI 帮助中心（https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits）在 12/7 核验时仍写 Starting in December，Plus / Pro / Business 将共用额度，Instant 对话不计入；一小部分用户可能提前看到变化。不要假定今天起已对所有人生效。可在 Settings → Usage 查看合并后的剩余额度与重置时间。Claude Ship 积分领取截止 2027-01-15。统一 Claude 的分立 Chat/Cowork 体验仍计划 2027-02-01 退役。",
+      },
+    ],
+    note: "窗口从 12/4 08:15（UTC+8）之后起算，因 12/5 工作日未成报，含周末。跳过 12/4 已报项。实验室博客本窗无新的 Genie / World Labs 发布；Mundo（arXiv 2611.37932，11/27）与 12/3 前后若干世界模型预印本不在本窗，不补。Google 12 月核心更新在官方状态页（https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X）仍只有 11/24 07:03 PST 的预告，未写已开始。跳过：Microsoft 1 月的 AEO/GEO 零售指南（Alex 12/5 复盘，不是本周新发布）；Bing Webmaster AI Insights（Intents / Topics / Citation Share / Compare）官方介绍在 2026 年 6 月，不作为本周新产品；MengTo 村庄建造续帖（12/4 已报过初版）；CellGemma 等 12/4 已列为近失未收的项。近失未收：硅谷101 E263（12/1，55:38，杨传辉）、No Priors 12/3 Lumaril 期。",
+  },
+  {
     date: "2026-12-04",
     title: "Gemini 4 Live 上线；dots 进入 Plus 与欧洲；OpenAI 模型留在 Build；GSC 补上 AI 点击",
     tldr: "窗口为 12/1 08:15 上海之后（12/2、12/3 工作日未成报，本期覆盖约三日）。Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate：首包音频约 0.39 秒，直播翻译覆盖 70 多种语言，已在 Gemini 应用、Search Live、AI Studio 与 Live API 铺开。ChatGPT 的 dots 主动助手现已包含在 Plus / Pro / Business，并开到欧洲经济区、英国和瑞士等地。OpenAI 与 SpaceX 达成新协议，包括 Astra 在内的模型继续留在 Build（原 Cursor），并将扩大 Astra 的开发者与企业开放范围。补报：12/1 Google 为 Search Console 生成式 AI 报告加上了点击和 CTR，这正是此前只有展示次数时缺的那一块。Claude Design 已并入 Claude，独立站将于 12/14 关闭。窗口内无新的 Nature Neuroscience 研究论文，实验室博客也无新的世界模型发布。口味：Viktor 的别墅飞入漫游与时装 drop 模板，MengTo 的以图生码落地页和开源村庄建造。访谈：Lex Fridman 对谈 Daniel Kokotajlo，Latent Space 请 Octant 的 Sri Kosuri 谈科学方法，晚点聊 192 谈 AI 数学冲击。",
