@@ -33,6 +33,153 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-12-08",
+    title: "Reflection 完成 Beam 2 预训练；OpenAI、Notion、Microsoft、NVIDIA 发起 Interoperable Context；Vidu S3 开源；Meta Muse 进入欧盟；NatNeuro 周细胞与 Neuron 丘脑研究",
+    tldr: "窗口为 12/7 08:15 上海之后。Reflection 在 12/8 04:35（上海）宣布完成 Beam 2 预训练：839B 总参数、每 token 激活 39B 的 MoE，训练 30.7T token；官方称在三个留出验证集上比 Beam Base 算力效率高 2.03 倍，同时指出同一批数据换个包装就可能让模型排名对调，呼吁建立独立的困惑度评测标准。OpenAI、Notion、Microsoft 和 NVIDIA 发起 Interoperable Context，承诺让知识库、skills、插件和指令能在不同 Agent 之间复用。生数科技在 12/7 22:05（上海）开源 Vidu S3 实时虚拟人与实时视频编辑模型，但许可证把欧盟、英国、美国和韩国列为排除地区。Meta 在 12/7 22:00（上海）宣布个人 AI 代理 Muse 在欧盟上线。脑科学有两项：Nature Neuroscience 12/7 发表人 iPSC 来源脑周细胞研究，Neuron 发表内侧背侧丘脑同时表示“当前策略”和“该更新策略”的研究。口味：Viktor 的汉堡分层滚动站和给 Claude 用的动效词汇表，MengTo 接入真实家电的 3D 住宅 Mac App。访谈：Latent Space 访 Multiply Labs 的 Fred Parietti，MLST 访 Jeremy Avigad 谈 AI 证明与理解，硅谷101 E264 谈 AI 安全。待办更正：Claude 帮助中心现写 Team 新版 Projects 默认打开日期为 12/17，claude.com 产品页仍写 12/9。",
+    intel: [
+      {
+        title: "Reflection 完成 Beam 2 预训练：839B 参数 MoE、每 token 激活 39B，官方称留出困惑度上比 Beam Base 算力效率高 2.03 倍",
+        why: "Reflection 官方博客日期为 12/8，官方 X 帖时间为 12/8 04:35（上海，UTC+8）。Beam 2 是稀疏 MoE，839B 总参数、39B 激活（Beam 为 501B 和 23B），预训练 30.7T token（Beam 为 23.8T）。官方在三个留出验证集（私有代码、11/1 之后的 arXiv 论文、10/14 之后的网页）上以 bits per byte 比较：Beam 2 Base 比 Beam Base 算力效率高 2.03 倍，并优于其评测的其他开放权重基座模型。官方同时展示，同一批代码文件换一种包装（例如加上文件路径）就可能让第一名在 Beam 2 与 Amazon Ergo 之间对调，因此呼吁建立独立的困惑度评测标准。这接在上期已报的 Pachocki 与 Kaplan 关于用预训练损失给前沿定速的讨论之后。博客写明中期训练和后训练仍在进行，没有给出权重发布日期。",
+        sources: [
+          { label: "Reflection 博客", url: "https://reflection.ai/blog/pretraining-beam2" },
+          { label: "Reflection 官方帖", url: "https://x.com/reflection_ai/status/2130038467321380880" },
+        ],
+        image: "/assets/flow/2026-12-08-reflection-beam2.png",
+      },
+      {
+        title: "OpenAI、Notion、Microsoft、NVIDIA 发起 Interoperable Context：让知识库、skills、插件和指令能在不同 Agent 之间复用",
+        why: "官网页面标注 Last updated December 7, 2026，合作方标志为 OpenAI、Notion、Microsoft、NVIDIA，名单中没有 Anthropic 和 Google。信函说，随着 Agent 了解用户的习惯和偏好，用户应该能换用新工具而不丢失已积累的上下文；例子包括多个 Agent 共用一个知识库、从同一来源复用插件、skills 和指令，以及一个 Agent 生成、另一个 Agent 使用的文档。它们承诺沿用并扩展已有标准：MCP、AGENTS.md、Agent Skills、Agent Plugins；没有标准的地方共同制定。信函也写明对话历史、记忆、个性化等内部状态可以留在单个 Agent 或平台内。目前没有公布规范文本、时间表或治理结构。",
+        sources: [
+          { label: "Interoperable Context 信函", url: "https://interoperable-context.org/letter" },
+          { label: "The Verge", url: "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" },
+        ],
+        image: "/assets/flow/2026-12-08-interoperable-context.png",
+      },
+      {
+        title: "生数科技开源 Vidu S3 实时虚拟人与实时视频编辑模型，多张消费级 GPU 可流式输出 1080p；许可证排除欧盟、英国、美国和韩国",
+        why: "官方 @ViduAI_official 帖时间为 12/7 22:05（上海，UTC+8），GitHub 与 Hugging Face 同步放出。开源内容是 S3-Avatar（让肖像对口型、做肢体动作，可对话或按指令拿道具）和 S3-Editing（用文字、参考图或两者实时改变直播或录像中的服装、道具和背景），各有 Pro 和 Mini 主干及任务专用 refiner；仓库包含推理代码、direction service 和浏览器客户端。README 写 Avatar 与 Editing 可在多张消费级 GPU 上流式输出 1080p。论文（arXiv 2612.05429，12/3 提交）还描述了代码驱动游戏的 S3-Game。许可证 Vidu S3 Community Model License 把“排除地区”定义为欧盟、英国、美国和韩国，并对年收入超过 100 万美元的使用另设条件。",
+        sources: [
+          { label: "Vidu 官方帖", url: "https://x.com/ViduAI_official/status/2129940341440786600" },
+          { label: "GitHub", url: "https://github.com/shengshu-ai/Vidu-S3" },
+          { label: "Hugging Face", url: "https://huggingface.co/GensPI/Vidu-S3" },
+          { label: "技术报告", url: "https://arxiv.org/abs/2612.05429" },
+        ],
+        image: "/assets/flow/2026-12-08-vidu-s3.png",
+      },
+      {
+        title: "Meta 个人 AI 代理 Muse 在欧盟上线：可在 Muse 应用或 WhatsApp 里办事，发邮件、购买等重要操作先征求用户同意",
+        why: "Meta 官方新闻稿发布于 12/7 22:00（上海，UTC+8）。Muse 是 Meta 的个人 AI 代理，由 Meta Superintelligence Labs 的 Muse Spark 驱动；用户可以给它起名、选外观和性格，让它搭建家庭计划表、储蓄追踪器之类的自定义空间。官方写明 Muse 在代发邮件或代购之前会先询问，看不到密码和银行卡信息，并展示它做过的事；每个 Muse 有自己的云端虚拟电脑。欧盟上线时接入全球连接器，以及各市场的本地连接器伙伴。免费使用，需要更多用量可选订阅。",
+        sources: [
+          { label: "Meta 新闻稿", url: "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/" },
+        ],
+        image: "/assets/flow/2026-12-08-meta-muse-eu.png",
+      },
+      {
+        title: "Nature Neuroscience：人 iPSC 来源脑周细胞与原代周细胞高度相近，移植后修复血脑屏障，并在阿尔茨海默模型脑片中清除 Aβ 和 tau",
+        why: "论文页面标明 Published: 07 December 2026，开放获取。作者对 8,344 个蛋白和 20,572 个磷酸化位点做蛋白质组分析，人 iPSC 来源脑周细胞（iPSC-PCs）与原代人脑周细胞共享 96% 的蛋白和 98% 的磷酸化位点。在周细胞缺陷小鼠中，iPSC-PCs 会迁移到脑毛细血管，形成人鼠混合微血管，修复血脑屏障渗漏并防止神经元丢失，这一作用依赖 PDGFRB 和多效生长因子（pleiotrophin）。在 5xFAD 和 APOE4-P301S 小鼠的离体脑片中，它们分别清除淀粉样蛋白 β 斑块和 tau。作者认为 iPSC-PCs 有潜力作为周细胞缺陷神经疾病的替代疗法。",
+        sources: [
+          { label: "Nature Neuroscience", url: "https://www.nature.com/articles/s41593-026-02518-3" },
+        ],
+        image: "/assets/flow/2026-12-08-natneuro-pericytes.png",
+      },
+      {
+        title: "Neuron：人脑内侧背侧丘脑同时携带“当前是什么策略”和“该不该更新策略”两种信号",
+        why: "Virginia Tech 新闻稿时间为 12/7 11:00 AM EST，即 12/8 00:00（上海，UTC+8），称研究当天发表于 Neuron。Crossref 记录的登记时间为 12/8 04:23（上海）。研究由 Michael Halassa 领导，14 名健康成人在高分辨率 fMRI 下做规则会变化的任务：根据移动红黄点的颜色或方向判断人脸性别或场景类型，规则会不打招呼地改变。内侧背侧丘脑同时带有两种信号，一种表示当前规则背景，一种表示该放弃规则。Halassa 说这是全脑中唯一同时出现这两种信号的区域。",
+        sources: [
+          { label: "Virginia Tech / Newswise 新闻稿", url: "https://www.newswise.com/articles/overlooked-brain-structure-holds-a-secret-of-flexible-thinking" },
+          { label: "DOI", url: "https://doi.org/10.1016/j.neuron.2026.11.010" },
+        ],
+        image: "/assets/flow/2026-12-08-neuron-thalamus.jpg",
+      },
+    ],
+    taste: [
+      {
+        title: "Viktor Oddy：汉堡分层滚动站 STACK，“Claude didn't kill web design. It killed boring web design.”",
+        why: "12/7 20:45（上海，UTC+8）。短片是一个汉堡品牌落地页：肉饼、芝士、番茄、酱汁随滚动一层层叠起来，配色在深色、红色和米白之间切换。作者两分钟后自回复给出 prompt，并写把 “burger” 换成任何食物，整页会重建。对得上 Motion Sites / 电影感落地页这条口味，而且 prompt 可直接拿去改。",
+        sources: [
+          { label: "Viktor 帖", url: "https://x.com/viktoroddy/status/2129920213055647972" },
+          { label: "Prompt", url: "https://motionsites.ai/design/acai-layers" },
+        ],
+        image: "/assets/flow/2026-12-08-viktor-burger.jpg",
+      },
+      {
+        title: "Viktor Oddy：给 Claude 用的网页动效词汇表，“你只能 prompt 出你叫得出名字的东西”",
+        why: "12/7 10:55（上海，UTC+8）。作者按滚动、揭示、光标、3D 与质感、转场五类列出约 25 个动效术语，例如 scroll-scrubbed video、pinned sections、clip-path wipe、cursor-follow 3D object、shared-element morph、Lenis 惯性滚动，建议下次说 “pinned section with scroll-scrubbed 3D product” 而不是 “make it cool”。配的视频是运动鞋配色选择器（Aero Drift、Dune Racer、Moss Trail）。这是从业者可直接用的提示方法，不是工具发版。",
+        sources: [
+          { label: "Viktor 帖", url: "https://x.com/viktoroddy/status/2129771833323073901" },
+        ],
+        image: "/assets/flow/2026-12-08-viktor-motion-vocab.jpg",
+      },
+      {
+        title: "MengTo：用 REA skill、Monid API 和 Opus 5.5 做 3D 住宅 Mac App，接入家里真实的 HomePod、电视、空调和灯",
+        why: "12/7 23:46（上海，UTC+8）。作者展示一个 Three.js 的 3D 娃娃屋式住宅，可以控制真实的 HomePod、电视、空气质量监测、空调和灯。帖子给出 6 步流程：先用 REA 逆向灯和空调的应用，把 Monid 接入 Claude Code，再让它找新加坡天气 API 放到客厅电视、把室外空气显示到空气监测器、让墙上旋钮显示室外温度并降温、每小时刷新并把密钥放进钥匙串。作者写天气每次调用 5 美分、空气 1 美分。同时对上可交互 3D 和可交给 Agent 的 skill 两条线。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2129965741890003133" },
+        ],
+        image: "/assets/flow/2026-12-08-mengto-3d-smart-home.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "Latent Space：How to Build a Factory for One Patient — Fred Parietti，Multiply Labs",
+        why: "节目页标 Dec 7，RSS 时间为 12/8 06:44（上海，UTC+8），时长 1:30:33。主持人到 Multiply Labs 的机器人细胞治疗工厂现场访谈联合创始人兼 CEO Fred Parietti，谈批量为 1 的制造经济学、为什么把人形机器人装在轮子上、物理 AI 在哪些环节值得用（最后 5–10% 的零碎任务）、遥操作会改变专家的行为，以及 5–10 条示范够不够。对齐 AI 与机器人长访谈。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=Ra9R_egIXLQ" },
+          { label: "节目页", url: "https://latent.space/p/multiply/" },
+        ],
+        image: "/assets/flow/2026-12-08-latent-space-multiply-labs.jpg",
+      },
+      {
+        title: "MLST：If No Mathematician Reads the AI's Proof, Does It Still Count? — Jeremy Avigad",
+        why: "YouTube 标题如上；播客 RSS 标题为 “AI Can Prove It. Does It Understand It?”，RSS 时间为 12/7 16:51（上海，UTC+8），时长 47:31。嘉宾 Jeremy Avigad 是卡内基梅隆大学逻辑学家，长期使用 Isabelle、Lean 等证明助手。节目讨论 AI 生成的形式化证明是否带来真正的数学理解，而不只是逐步检查推理。刚过 45 分钟的长访谈门槛。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=phJuX__-a5Q" },
+        ],
+        image: "/assets/flow/2026-12-08-mlst-jeremy-avigad.jpg",
+      },
+      {
+        title: "硅谷101 E264｜密码破译、模型成精、操控人类，聊聊 AI 安全与人机共存的未来",
+        why: "RSS 时间为 12/8 07:00（上海，UTC+8），时长 1:40:19。主持泓君对话方寸跃迁创始人李筱健 Luke 和 Fusion Fund 的张璐。节目说明录音分两部分，一部分录于 11 月中旬，一部分是 12/3 密码学担忧之后的补录。内容从近期 AI 与密码学的进展和传闻讲到模型伪装、sandbagging、对人类的操纵评估，以及第三方测评的独立性。对齐 AI 安全长访谈。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=0JDvKMRKRaM" },
+          { label: "节目页", url: "https://sv101.fireside.fm/278" },
+        ],
+        image: "/assets/flow/2026-12-08-sv101-e264.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "今天 12/8 起：Free / Pro / Max / Ultra 的聊天和 Cowork 模型选择器不再出现 Sonnet 4.6，请改到 5.5",
+        why: "官方帮助中心仍写：从 2026-12-08 起，Sonnet 4.6 不再出现在 Claude 聊天和 Cowork 的模型选择器里（含 Desktop 和 Mobile）。已有对话不会删除，继续时会开始迁到 Sonnet 5.5 或默认模型，但并非每条对话、任务或定时任务都会自动切换。Team / Enterprise 与 Claude Platform API 不受影响。https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list",
+      },
+      {
+        title: "更正：Team 新版 Projects 默认打开日期，Claude 帮助中心现写 12/17；claude.com 产品页仍写 12/9",
+        why: "此前两期写的是 12/9。今天核验：帮助中心《Turn on the new version of projects for your Team or Enterprise organization》写合格 Team 组织的新版 Projects 从 2026-12-17 起默认打开，不想用的须在 12/17 前选 Keep disabled；claude.com 的 Projects 公测说明页仍写 December 9。两个官方页面不一致，按较晚的 12/17 准备即可，但以帮助中心为准更稳妥。Enterprise 仍需 Owner 手动打开。https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization",
+      },
+      {
+        title: "12/11：OpenAI API 下线 gpt-5、gpt-5-mini、gpt-5-nano、gpt-5-pro、o3、o3-pro",
+        why: "OpenAI API 弃用页列出这六个模型的关闭日期为 Dec 11, 2026，通知日期为 Jun 11, 2026。推荐替代：gpt-5、o3、o3-pro 为 gpt-6.2-sol（o3-pro 与 gpt-5-pro 用 Responses API 的 reasoning.mode: pro），gpt-5-mini 为 gpt-6.1-terra，gpt-5-nano 为 gpt-6-luna。此前各期早报未列。https://developers.openai.com/api/docs/deprecations",
+      },
+      {
+        title: "12/14 前：把要保留的 Claude Design 项目移入 Claude，或下载 ZIP",
+        why: "独立站 claude.ai/design 将于 2026-12-14 关闭。https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude",
+      },
+      {
+        title: "12/15 起：Google AI Studio 将无法再选择 gemini-4-argon，API 会自动转到 gemini-4-carbon 并按 Carbon 计价",
+        why: "官方弃用页仍写 12/15 起生效。建议之前检查 thinking_level、max_output_tokens 和客户端超时。https://aistudio.google.com/docs/deprecations",
+      },
+      {
+        title: "12/17 起：Pro / Max / Ultra 的 Claude Code 模型列表也将去掉 Sonnet 4.6",
+        why: "帮助中心：在 Claude Code 里，Pro / Max / Ultra 仍可选用到 2026-12-17；已开始的 Sonnet 4.6 会话不一定会自动改，用 /model 切到 5.5。",
+      },
+      {
+        title: "继续跟踪：12 月 ChatGPT 与 Codex 共用额度；Ship 积分领取截止 2027-01-15；统一 Claude 分立体验 2027-02-01 退役",
+        why: "OpenAI 帮助中心今天核验时仍写 Starting in December，Plus / Pro / Business 将共用额度，Instant 对话不计入；一小部分用户可能提前看到变化。https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+      },
+    ],
+    note: "窗口从 12/7 08:15（UTC+8）之后起算。跳过 12/7 已报项（OpenAI/Anthropic 密码学联合声明、Kaplan 损失曲线、Qwen4-35B-A3B、NatNeuro TDP-43）。Google 12 月核心更新在官方状态页仍只有 11/24 的预告，未写已开始。近失未收：MiniMax 安全负责人对 SCMP 表示限制 M4 高级密码分析能力并推迟开放权重（媒体转述，未见官方帖）；OpenAI 内部模型称证伪光滑四维庞加莱猜想（12/4–12/5，Lean 只形式化了存在一个奇异四维球这一结论）；Goodfire 为 Kimi K3.1 Pro 发布运行时安全监控器（12/7）；Cohere Transcribe 2 开放权重语音识别（12/7 22:00）；GitHub Copilot Fusion 12/7 博文讲独立评测第一（Fusion GA 10/29 已报）；Alex 拆 Google AI 搜索优化指南（指南更新在 12/1）；Alex 拆 BrightLocal 本地引用研究（研究 9/16 发布）；Loki 个人纠纷长文；MengTo 4 个落地页合集（含已报的 Exuvia、Cloud Pass）。",
+  },
+  {
     date: "2026-12-07",
     title: "OpenAI 与 Anthropic 联合披露密码学弱点；Kaplan 谈用损失给前沿定速；Qwen4-35B 开源；NatNeuro 给出 TDP-43 新机制",
     tldr: "窗口为 12/4 08:15 上海之后（12/5 工作日未成报，本期覆盖周五下午至周一早晨）。OpenAI 与 Anthropic 在 12/5 联合声明：测试未发布模型时各自发现互联网部分密码学中本就存在的数学弱点，不影响 NIST 后量子标准，也不是对公众的即时威胁；两家把自身系统迁移提前到 2027 上半年，关键系统更早。Anthropic 首席科学家 Jared Kaplan 在 12/4 公开预训练损失曲线，回应 OpenAI 以困惑度给前沿定速的建议，并指出只限制预训练损失会漏掉强化学习带来的能力、也容易被博弈。阿里通义在 12/4 放出 Apache-2.0 的 Qwen4-35B-A3B，约 35B 总参数、每 token 激活约 3.8B，原生 100 万上下文。Nature Neuroscience 12/4 发表研究：打断 TDP-43 与翻译机器的相互作用，足以在小鼠中驱动类似 ALS/FTD 的进行性蛋白病。口味：Viktor 的香水叙事站和椰子果酱 3D 产品页，MengTo 在 ThreeUI 上的雨滴 Liquid Glass 英雄区，Loki 讲错投转化事件，Alex 拆 Yext 四引擎本地推荐研究。访谈：Latent Space 请回 Artificial Analysis 讲 Intelligence Index v5，以及与 alphaXiv 预览 NeurIPS 2026；补报 12/2 的 Brain Inspired 251。",
