@@ -724,4 +724,13 @@ export const coverOverrides: Record<string, string> = {
   "2026-12-08::Viktor Oddy：给 Claude 用的网页动效词汇表，“你只能 prompt 出你叫得出名字的东西”": "/assets/flow-og/2026-12-08-viktor-motion-vocab.jpg",
   "2026-12-08::生数科技开源 Vidu S3 实时虚拟人与实时视频编辑模型，多张消费级 GPU 可流式输出 1080p；许可证排除欧盟、英国、美国和韩国": "/assets/flow-og/2026-12-08-vidu-s3.png",
   "2026-12-08::硅谷101 E264｜密码破译、模型成精、操控人类，聊聊 AI 安全与人机共存的未来": "/assets/flow-og/2026-12-08-sv101-e264.jpg",
+  "2026-12-09::Cognitive Revolution AI:AM：AI Agents at Work? — 嘉宾段 Raindrop 联合创始人兼 CTO Ben Hylak": "/assets/flow-og/2026-12-09-cogrev-aiam-agents-at-work.jpg",
+  "2026-12-09::Google DeepMind 发布 Nano Banana 3：点选即可隔离单个物体，把一张图拆成背景、物体和文字图层，支持透明背景和可编辑 SVG": "/assets/flow-og/2026-12-09-nano-banana-3.png",
+  "2026-12-09::Google 发布 2026 年 12 月垃圾内容更新：全球、所有语言，推出最多约一周；这不是 12 月核心更新": "/assets/flow-og/2026-12-09-google-spam-update.jpg",
+  "2026-12-09::Meta 发布 Muse Ember 1.1：官方称每任务成本约为 Ember 1.0 的一半，适合做子代理；12/15 前免费": "/assets/flow-og/2026-12-09-muse-ember-1-1.jpg",
+  "2026-12-09::Nature Neuroscience：内含子里的重复序列（RCI）表达与 ALS 更早发病、更快进展相关，SFPQ 而非 TDP-43 或 FUS 抑制含 R-loop 的这类转录本": "/assets/flow-og/2026-12-09-natneuro-rci-als.png",
+  "2026-12-09::Niantic Spatial 发布 Vega：面向物理 AI 的空间基础模型，按米制尺度重建场地并定位设备": "/assets/flow-og/2026-12-09-niantic-vega.jpg",
+  "2026-12-09::Viktor Oddy：Nocturne 冷萃罐滑动 hero，“This is what AI web design looks like now.”，prompt 在 MotionSites 公开": "/assets/flow-og/2026-12-09-viktor-cold-brew.jpg",
+  "2026-12-09::World Labs 发布 Atlas 技术报告：14B 参数的逐帧自回归扩散模型，把 3D 重建与生成统一成视角合成；2027 年初开源权重和代码": "/assets/flow-og/2026-12-09-worldlabs-atlas.jpg",
+  "2026-12-09::mrdoob：Codevember 2026 / 20 / Cocoon，程序化茧里的胶囊面光源、GPU 剔除的实例化苔藓、薄透镜景深和生成式声景": "/assets/flow-og/2026-12-09-mrdoob-cocoon.jpg",
 }

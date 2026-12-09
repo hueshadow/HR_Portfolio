@@ -33,6 +33,120 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-12-09",
+    title: "Nano Banana 3 发布；World Labs 公开 Atlas 技术报告并预告开源；Meta Muse Ember 1.1；Google 12 月垃圾更新开始；Niantic Spatial Vega；NatNeuro 内含子重复与 ALS",
+    tldr: "窗口为 12/8 08:15 上海之后。Google DeepMind 在 12/9 01:02（上海）发布图像模型 Nano Banana 3，主打逐物体编辑、拆图层、透明背景和可编辑 SVG。World Labs（已并入 AMD）在 12/9 02:02（上海）发布 Atlas 技术报告：14B 参数的逐帧自回归扩散模型，把 3D 重建与生成统一成视角合成，并称 2027 年初开源权重和代码。Meta 在 12/9 00:05（上海）发布 Muse Ember 1.1，官方称每任务成本约为 1.0 的一半，12/15 前免费。Google 在 12/8 16:29（上海）发布 12 月垃圾内容更新，全球、所有语言，推出最多约一周；12 月核心更新仍只有 11/24 的预告。Niantic Spatial 在 12/9 02:00（上海）发布面向物理 AI 的空间基础模型 Vega。脑科学：Nature Neuroscience 12/8 发表内含子重复序列表达与 ALS 发病和进展相关的研究（上期未收，补入）。口味：Viktor Oddy 的 Nocturne 冷萃罐滑动 hero（prompt 公开），mrdoob 的 Codevember Cocoon 程序化 Three.js 场景。访谈：Cognitive Revolution AI:AM 直播《AI Agents at Work?》，2:42:46，嘉宾段为 Raindrop 联合创始人兼 CTO Ben Hylak。",
+    intel: [
+      {
+        title: "Google DeepMind 发布 Nano Banana 3：点选即可隔离单个物体，把一张图拆成背景、物体和文字图层，支持透明背景和可编辑 SVG",
+        why: "Google 官方博客日期为 Dec 08, 2026，元数据时间 2026-12-08 17:00 UTC，即 12/9 01:00（上海，UTC+8）；DeepMind 官方 X 帖时间为 12/9 01:02（上海）。新能力包括：用点选、涂画或文字描述锁定物体的像素边界，只改这一处；把平面图拆成背景、物体、文字图层，并补全被遮住的部分；按 hex 色值改色、按字体名改文字；输出透明背景的贴纸和图标；在 API 或 Google Flow 里请求 SVG，得到可改写、可移动的文字和随场景变化的阴影、曲面标签、倒影。官方还称多轮编辑和角色、产品一致性更好，原生 1K、2K，可放大到 4K、8K。上线范围：Gemini 应用、Google 搜索、Gemini Notebook；Pro / Ultra 订阅可在 Google Pics 和 Docs、Slides、Drive 使用；创意侧接入 Google Flow，并开始接入 Adobe、Comfy、Figma Weave、Unreal Engine。生成或编辑的图都带 SynthID 水印和 C2PA 内容凭证。对做设计素材和品牌视觉的人，这是从“出一张图”转向“分层、可继续编辑”的一步。",
+        sources: [
+          { label: "Google 博客", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" },
+          { label: "DeepMind 官方帖", url: "https://x.com/GoogleDeepMind/status/2130347348953845824" },
+        ],
+        image: "/assets/flow/2026-12-09-nano-banana-3.png",
+      },
+      {
+        title: "World Labs 发布 Atlas 技术报告：14B 参数的逐帧自回归扩散模型，把 3D 重建与生成统一成视角合成；2027 年初开源权重和代码",
+        why: "World Labs 官方帖时间为 12/9 02:02（上海，UTC+8），李飞飞同日转发。博客写明 Atlas 在 9 月首次介绍，11 月通过网页应用和开发者 API 放出；这次公开的是讲清原理的技术报告，不是新模型。Atlas 逐帧做扩散，每一帧以前面所有已观测或已生成的帧为条件，因此能接受任意数量的输入视角：多视角稠密输入偏重建，单张图或文字偏生成。它把世界表示为一组带位姿的图像，每张可带相机、时间戳或两者，并提出相机编码 RICE 和解决单视角尺度歧义的 scale anchors。最终模型 14B 参数，原生上下文 128 个视角，分辨率 1280×720。官方称在新视角合成基准上几乎所有设置都超过以往方法；在深度数据上后训练得到的 Atlas-3D 还能输出深度图和高斯泼溅，并超过专门的重建模型。World Labs 已是 AMD 的一部分，双方称 2027 年初开源权重和代码。",
+        sources: [
+          { label: "World Labs 博客", url: "https://www.worldlabs.ai/blog/atlas-paper" },
+          { label: "World Labs 官方帖", url: "https://x.com/theworldlabs/status/2130362451237748764" },
+          { label: "李飞飞转发", url: "https://x.com/drfeifei/status/2130364010222797031" },
+        ],
+        image: "/assets/flow/2026-12-09-worldlabs-atlas.jpg",
+      },
+      {
+        title: "Meta 发布 Muse Ember 1.1：官方称每任务成本约为 Ember 1.0 的一半，适合做子代理；12/15 前免费",
+        why: "Meta AI 官方 X 帖时间为 12/9 00:05（上海，UTC+8），研究博客日期为 December 8, 2026。已在 Muse Code 和 Meta Model API 上线，API 名 muse-ember-1.1。官方写 12/15 前免费，之后为每百万输入 token 0.07 美元、每百万输出 token 0.35 美元，比 1.0 低 30%，长提示不加价。按 Artificial Analysis Intelligence Index v5.0.2 对每任务成本的图，Ember 1.1（max）得分 40.8、每任务 0.077 美元；Ember 1.0 的两个点为 34.2 / 0.116 美元和 36.1 / 0.136 美元。官方表格中 AutomationBench-AA 为 42.2（1.0 为 37.8），Terminal-Bench 4.1-AA 为 54.0（1.0 为 41.9）；FrontierCode 2.0.1-AA 为 29.7，仍低于 Claude Haiku 5.5 的 34.9。定位是让 Muse Wonder 这类大模型负责规划，Ember 承担反复执行的子任务。",
+        sources: [
+          { label: "Meta 研究博客", url: "https://research.meta.ai/blog/muse-ember-1-1" },
+          { label: "Meta AI 官方帖", url: "https://x.com/AIatMeta/status/2130332900449001661" },
+        ],
+        image: "/assets/flow/2026-12-09-muse-ember-1-1.jpg",
+      },
+      {
+        title: "Google 发布 2026 年 12 月垃圾内容更新：全球、所有语言，推出最多约一周；这不是 12 月核心更新",
+        why: "Google 搜索状态面板写明事件开始于 2026-12-08 00:29（美国太平洋时间），即 12/8 16:29（上海，UTC+8）：发布 12 月垃圾内容更新，适用于全球和所有语言，推出最多可能需要一周。Google Search Central 官方帖时间为 12/8 16:31（上海），说推出完成后会更新排名发布历史页。Loki Yan 在 12/8 16:49（上海）引用该帖提醒：“Remember, this is only the Spam Update, not the Core Update. Winter is coming.” 状态面板上 12 月核心更新仍只有 11/24 的预告，没有开始记录。对做 SEO / GEO 的站点，如果这几天排名波动，先区分是垃圾更新还是之后的核心更新。",
+        sources: [
+          { label: "Google 搜索状态面板", url: "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z" },
+          { label: "Google Search Central 帖", url: "https://x.com/googlesearchc/status/2130218814474428460" },
+          { label: "Loki Yan 帖", url: "https://x.com/loki_yan_seo/status/2130223151288381565" },
+        ],
+        image: "/assets/flow/2026-12-09-google-spam-update.jpg",
+      },
+      {
+        title: "Niantic Spatial 发布 Vega：面向物理 AI 的空间基础模型，按米制尺度重建场地并定位设备",
+        why: "官方博客元数据时间为 2026-12-08 18:00 UTC，即 12/9 02:00（上海，UTC+8）。Vega 的目标是让机器理解真实世界：按米制尺度重建客户场地，并精确定位其中的机器。官方自报：标准输入下重建比此前最佳方法快 15 倍，一分钟 360° 视频一分钟重建，25 英亩无人机测绘不到两分钟，大型水下场地在单张 GPU 上 2 分 47 秒；从场地扩展到城市快 500 倍以上，一个 150 亿高斯的旧金山泼溅在一个周末建成；几秒内为数百平方米建立视觉定位地图。结构上是混合专家，各子模块负责不同空间任务，官方设想它们共享每个地点的紧凑神经地图，一条街只需几 MB，可作为语言和世界模型读取的“哪里有什么”参照。应用包括现场巡检、GPS 失效时的定位，以及为具身智能做 real-to-sim。这些速度数字是官方自报。",
+        sources: [
+          { label: "Niantic Spatial 博客", url: "https://www.nianticspatial.com/blog/vega" },
+        ],
+        image: "/assets/flow/2026-12-09-niantic-vega.jpg",
+      },
+      {
+        title: "Nature Neuroscience：内含子里的重复序列（RCI）表达与 ALS 更早发病、更快进展相关，SFPQ 而非 TDP-43 或 FUS 抑制含 R-loop 的这类转录本",
+        why: "论文页标注 Published: 08 December 2026，元数据时间 2026-12-08 00:00 UTC，即 12/8 08:00（上海，UTC+8），开放获取；在上期窗口内但上期未收，本期补入。作者整合了 828 个人 iPSC 分化运动神经元和 1,256 份 ALS 患者与对照的死后脑和脊髓样本转录组。累积的内含子重复序列（repeat-containing introns, RCI）负担与更早出现症状相关，相对内含子输出与更快的疾病进展相关。ALS 中 RCI 富含形成 R-loop 的序列，尤其是六核苷酸重复处。RNA 结合蛋白 SFPQ（不是 TDP-43 或 FUS）在人运动神经元中抑制含 R-loop 的 RCI。作者还在散发性 ALS 患者外周血单个核细胞 RNA 测序中验证了与预后相关、受 SFPQ 调控的 RCI，并发现源自 RCI 的血浆微小 RNA 能按进展快慢区分患者。",
+        sources: [
+          { label: "Nature Neuroscience", url: "https://www.nature.com/articles/s41593-026-02524-5" },
+        ],
+        image: "/assets/flow/2026-12-09-natneuro-rci-als.png",
+      },
+    ],
+    taste: [
+      {
+        title: "Viktor Oddy：Nocturne 冷萃罐滑动 hero，“This is what AI web design looks like now.”，prompt 在 MotionSites 公开",
+        why: "12/8 12:32（上海，UTC+8），约 192 赞，7 秒视频。画面是深蓝夜色背景的 Nocturne 冷萃咖啡落地页：一罐挂着水珠的 Night Brew 罐和一杯加冰冷萃并排居中，下方大字 NIGHT BREW，两侧有轮播箭头和分页点，是可左右滑动的 hero。4 分钟后作者自回复：“Built from one prompt. Latte cup, floating strawberries, scroll animation, all of it.”，并给出 MotionSites 的 Cold Brew Can Slider 页面，标注为免费 hero prompt，可复制到 Claude Code、Cursor 等工具。对得上 Motion Sites / 电影感落地页这条口味，prompt 可直接拿去改。",
+        sources: [
+          { label: "Viktor 帖", url: "https://x.com/viktoroddy/status/2130158544574169267" },
+          { label: "Prompt", url: "https://motionsites.ai/design/cold-brew-can-slider" },
+        ],
+        image: "/assets/flow/2026-12-09-viktor-cold-brew.jpg",
+      },
+      {
+        title: "mrdoob：Codevember 2026 / 20 / Cocoon，程序化茧里的胶囊面光源、GPU 剔除的实例化苔藓、薄透镜景深和生成式声景",
+        why: "12/8 18:20（上海，UTC+8），Three.js 作者 mrdoob 的每日创作 Codevember 第 20 天，约 133 赞。画面是俯视的黑色水面上，一簇琥珀色半透明椭圆茧，内部几枚发出暖黄光，周围散布绿色苔藓和浅蓝小点。作者列出技术点：茧内的胶囊面光源（capsule area lights）、GPU 剔除的实例化苔藓、薄透镜景深、生成式声景，标签含 #threejs #hdr #claude。在线页面可直接打开看。对得上可看的网页 3D / 动效作品和用 Claude 做 Three.js 这条线。",
+        sources: [
+          { label: "mrdoob 帖", url: "https://x.com/mrdoob/status/2130246024526721324" },
+          { label: "在线作品", url: "https://mrdoob.github.io/codevember-2026/20/" },
+        ],
+        image: "/assets/flow/2026-12-09-mrdoob-cocoon.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "Cognitive Revolution AI:AM：AI Agents at Work? — 嘉宾段 Raindrop 联合创始人兼 CTO Ben Hylak",
+        why: "YouTube 直播回放，开始时间 12/9 01:00（上海，UTC+8），时长 2:42:46。主持人是 Prakash Narayanan 与 Nathan Labenz。前约 79 分钟是两位主持人的新闻讨论，包括近期 AI 数学结果的评论和 Anthropic 与传统行业的关系；约 79 分钟起进入嘉宾段，嘉宾是 Raindrop 联合创始人兼 CTO Ben Hylak，谈到约 122 分钟，约 43 分钟。Raindrop 帮开发者发现和排查 AI agent 的失败，客户包括 Vercel、Clay、Framer 等；讨论涉及上线后找错、在模拟环境里测试 agent 改动，以及一线看到的 agent 失对齐比例。封面还列出 Daniel Dines，但自动字幕中没有出现他的名字，未能确认他在本期出场。前半段是新闻打包，嘉宾段对齐 AI agent 可靠性。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=-mnSlsGtYtY" },
+        ],
+        image: "/assets/flow/2026-12-09-cogrev-aiam-agents-at-work.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "12/11：OpenAI API 下线 gpt-5、gpt-5-mini、gpt-5-nano、gpt-5-pro、o3、o3-pro（后天）",
+        why: "OpenAI API 弃用页仍列出这六个模型及快照的关闭日期为 Dec 11, 2026。推荐替代：gpt-5、o3 为 gpt-6.2-sol；gpt-5-pro、o3-pro 用 Responses API 的 reasoning.mode: pro 配合 gpt-6.2-sol；gpt-5-mini 为 gpt-6.1-terra；gpt-5-nano 为 gpt-6-luna。https://developers.openai.com/api/docs/deprecations",
+      },
+      {
+        title: "12/14 前：把要保留的 Claude Design 项目移入 Claude，或下载 ZIP",
+        why: "独立站 claude.ai/design 将于 2026-12-14 关闭，聊天和评论不会迁移。https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude",
+      },
+      {
+        title: "12/15：Google AI Studio 不能再选 gemini-4-argon；Meta Muse Ember 1.1 免费期结束",
+        why: "Google AI Studio 弃用页仍写 12/15 起无法再选 gemini-4-argon，API 自动转到 gemini-4-carbon 并按 Carbon 计价。Meta 官方写 Muse Ember 1.1 免费到 12/15，之后每百万输入 0.07 美元、每百万输出 0.35 美元。https://aistudio.google.com/docs/deprecations",
+      },
+      {
+        title: "12/17：Team 新版 Projects 默认打开（帮助中心）；Pro / Max / Ultra 的 Claude Code 去掉 Sonnet 4.6",
+        why: "Claude 帮助中心仍写合格 Team 组织的新版 Projects 从 2026-12-17 起默认打开，不想用须在 12/17 前选 Keep disabled；claude.com 产品页此前写 12/9，今天是 12/9，两个页面此前不一致，以帮助中心为准。Claude Code 方面，Pro / Max / Ultra 的 Sonnet 4.6 可用到 12/17。https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization",
+      },
+      {
+        title: "继续跟踪：Google 12 月垃圾更新推出中；12 月核心更新仍未开始；ChatGPT 与 Codex 共用额度；Ship 积分 2027-01-15；统一 Claude 分立体验 2027-02-01 退役",
+        why: "垃圾更新官方称最多约一周推出完成。核心更新在状态面板仍只有 11/24 的预告。",
+      },
+    ],
+    note: "窗口从 12/8 08:15（UTC+8）之后起算。跳过 12/8 已报项（Reflection Beam 2、Interoperable Context、Vidu S3、Meta Muse 欧盟、NatNeuro 周细胞、Neuron 丘脑；口味 Viktor 汉堡 STACK、动效词汇表、MengTo 3D 住宅 Mac App；访谈 Latent Space Multiply Labs、MLST Avigad、硅谷101 E264）。近失未收：OpenAI 与 Searchlight Cyber 用 Codex 和 Daybreak 追查 .NET Framework 漏洞 NemesIIS（CVE-2026-142748），Microsoft 12/8 发布补丁（安全漏洞类，不展开）；Anthropic 12/8 更新使用政策并扩大密码分析相关网络防护；NeurIPS 2026 主赛道最佳论文 Nemotron-Cascade；Generalist AI GEN-1.6 机器人模型称一天完成预训练；Neuralink 参与者用脑机接口控制机械臂；OpenRouter《State of AI, 2026》；Amazon Ergo 开放权重模型（re:Invent 发布，X 上持续讨论）；MengTo 12/8 重发赛博朋克日本港口驾驶游戏（11/30 已报同类）；Latent Space 与 Jan Čurn 的 24 分钟闪电节目（低于 45 分钟门槛）；LerSent 12/7 按钮动画编辑器（上期看过未收）。X 公开读取接口本轮出现限流，口味种子账号改用公开镜像核对。",
+  },
+  {
     date: "2026-12-08",
     title: "Reflection 完成 Beam 2 预训练；OpenAI、Notion、Microsoft、NVIDIA 发起 Interoperable Context；Vidu S3 开源；Meta Muse 进入欧盟；NatNeuro 周细胞与 Neuron 丘脑研究",
     tldr: "窗口为 12/7 08:15 上海之后。Reflection 在 12/8 04:35（上海）宣布完成 Beam 2 预训练：839B 总参数、每 token 激活 39B 的 MoE，训练 30.7T token；官方称在三个留出验证集上比 Beam Base 算力效率高 2.03 倍，同时指出同一批数据换个包装就可能让模型排名对调，呼吁建立独立的困惑度评测标准。OpenAI、Notion、Microsoft 和 NVIDIA 发起 Interoperable Context，承诺让知识库、skills、插件和指令能在不同 Agent 之间复用。生数科技在 12/7 22:05（上海）开源 Vidu S3 实时虚拟人与实时视频编辑模型，但许可证把欧盟、英国、美国和韩国列为排除地区。Meta 在 12/7 22:00（上海）宣布个人 AI 代理 Muse 在欧盟上线。脑科学有两项：Nature Neuroscience 12/7 发表人 iPSC 来源脑周细胞研究，Neuron 发表内侧背侧丘脑同时表示“当前策略”和“该更新策略”的研究。口味：Viktor 的汉堡分层滚动站和给 Claude 用的动效词汇表，MengTo 接入真实家电的 3D 住宅 Mac App。访谈：Latent Space 访 Multiply Labs 的 Fred Parietti，MLST 访 Jeremy Avigad 谈 AI 证明与理解，硅谷101 E264 谈 AI 安全。待办更正：Claude 帮助中心现写 Team 新版 Projects 默认打开日期为 12/17，claude.com 产品页仍写 12/9。",
