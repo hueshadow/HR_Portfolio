@@ -733,4 +733,13 @@ export const coverOverrides: Record<string, string> = {
   "2026-12-09::Viktor Oddy：Nocturne 冷萃罐滑动 hero，“This is what AI web design looks like now.”，prompt 在 MotionSites 公开": "/assets/flow-og/2026-12-09-viktor-cold-brew.jpg",
   "2026-12-09::World Labs 发布 Atlas 技术报告：14B 参数的逐帧自回归扩散模型，把 3D 重建与生成统一成视角合成；2027 年初开源权重和代码": "/assets/flow-og/2026-12-09-worldlabs-atlas.jpg",
   "2026-12-09::mrdoob：Codevember 2026 / 20 / Cocoon，程序化茧里的胶囊面光源、GPU 剔除的实例化苔藓、薄透镜景深和生成式声景": "/assets/flow-og/2026-12-09-mrdoob-cocoon.jpg",
+  "2026-12-10::Alex Groberman 转述 FLUX 3.1 Video：一张服装照片加一段走路视频，给模特换上这套衣服且不改步态": "/assets/flow-og/2026-12-10-alex-flux-outfit.jpg",
+  "2026-12-10::Anthropic Alignment Science：预训练数据会带来自发失对齐、后门和错误信念，建议过滤高风险预训练数据": "/assets/flow-og/2026-12-10-anthropic-pretraining-misalignment.png",
+  "2026-12-10::Google 把生成式 AI 表现数据和平台资源接入 Search Console API：可用 scope=generativeAi 拉取点击、展示和 CTR": "/assets/flow-og/2026-12-10-gsc-ai-api.png",
+  "2026-12-10::IFM 发布 FastPAN2：把 29B 世界模型 PAN 2 蒸馏到 8 步，单卡 20 秒模拟从约 825 秒降到 41.5 秒": "/assets/flow-og/2026-12-10-fastpan2.jpg",
+  "2026-12-10::LerSent：用 Nano Banana 3 拆图层，做出有 2.5D 视差的宝可梦卡片": "/assets/flow-og/2026-12-10-lersent-pokemon.jpg",
+  "2026-12-10::Meta FAIR 发布 Universal Brain Model：一个模型覆盖 EEG、MEG、颅内电、fMRI 和 fNIRS，在 NeuralBench 每种设备上排第一": "/assets/flow-og/2026-12-10-meta-universal-brain.jpg",
+  "2026-12-10::Nature Neuroscience：小鼠皮层–丘脑–基底节网络的全脑输入输出连接，分成五个并行模块": "/assets/flow-og/2026-12-10-natneuro-ctbg.png",
+  "2026-12-10::Viktor Oddy：Croissant Story，Nano Banana 3 做分层素材，一条 MotionSites prompt 在 Claude Code 里做成可滚动的电影感站点": "/assets/flow-og/2026-12-10-viktor-croissant.jpg",
+  "2026-12-10::mrdoob：Codevember 2026 / 21 / Bolt，程序化几何、SDF 追踪的反射和环境光遮蔽，声音由各部件的振动合成": "/assets/flow-og/2026-12-10-mrdoob-bolt.jpg",
 }
