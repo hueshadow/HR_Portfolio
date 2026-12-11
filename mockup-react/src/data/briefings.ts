@@ -33,6 +33,149 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-12-11",
+    title: "Claude Duet 结束研究预览、面向 150 多个国家开放；Google Analytics 接入 Search Console 生成式 AI 指标；Google 更新搜索质量评分指南；AlphaFold Kinome；OpenAI GPT-6.2 Astra 从冷冻电镜数据重建分子结构；Science 前额叶单个神经元追踪最优解",
+    tldr: "窗口为 12/10 08:15 上海之后。Anthropic 的 Claude Duet 于 12/11 02:17（上海）宣布结束研究预览，取消候补名单，面向 150 多个国家的 Pro、Max、Ultra 和 Team 订阅开放，EEA、英国和瑞士暂不支持；Team 计划 12/17 打开。Google Analytics 现在能显示 Search Console 的生成式 AI 指标（AI Mode、AI Overviews），Barry Schwartz 的帖时间为 12/11 04:11（上海），需要先把 Search Console 资源关联到 Google Analytics。Google 在 12/10 更新搜索质量评分指南，15 个月来首次，Google 称是小幅更新，新增 7 页，涉及多段式查询、过时内容和轻微误导内容。Google DeepMind 在 12/10 22:01（上海）发布 AlphaFold Kinome，预测激酶如何开关蛋白，并在 AlphaFold Database 公开六个物种的 1.5 亿多条预测。OpenAI 在 12/11 04:49（上海）介绍 GPT-6.2 Astra 自己写软件，把原始冷冻电镜影像分析成蛋白质 3D 密度图，通常需要数周的分析在部分数据集上几小时完成，并与 Ligo Biosciences 发布 100 个任务的 CryoAnalysisBench。Science 12/10 发表匹兹堡大学研究：猕猴解背包问题时，背外侧前额叶单个神经元会追踪并更新当前能达到的最优结果。口味：Viktor Oddy 开源 MotionSites 的 Claude skill；Viktor 的 Cherry Chocolate hero；MengTo 用 Astra 6.2 在 Three.js 里做代码动画短片 What the Hand Remembers 并开源 8 个技能；Alex Groberman 拆 Chewy 财报里 AI 搜索流量增长 790%。访谈：No Priors 访 Cognition CEO Scott Wu，48:32；a16z 的 Lisha Li 访 Tacit Labs CEO Nicole Fitzgerald，49:01。",
+    intel: [
+      {
+        title: "Claude Duet 结束研究预览：取消候补名单，面向 150 多个国家的 Pro、Max、Ultra 和 Team 开放；Team 于 12/17 打开",
+        why: "Claude 官方账号 @claudeai 的帖时间为 12/11 02:17（上海，UTC+8），约 1.9 万赞。Claude 更新日志日期 Dec 10, 2026。Duet 是一个主动型工作代理：会查看已连接的邮箱、日历等工具，不用等你开口就接手任务，有自己的云端电脑和浏览器。官方文章写默认运行 Claude Opus 5.5，每天早上发一份简短摘要。这次结束研究预览后没有候补名单，可在 iOS、Android、Mac 和网页使用；EEA、英国和瑞士暂不支持，官方说正在推进。Team 计划在 2026-12-17 打开，Owner 可以提前打开或保持关闭；Enterprise 可申请私有测试。官方说相比研究预览，它完成的工作更多、打断更少，在邮件、日历和文档相关工作开始前征求同意的次数少了约三分之一。它会在发送邮件或购买等重要操作前征求确认，但执行已安排的任务时不一定先问。",
+        sources: [
+          { label: "Claude 更新日志", url: "https://claude.com/changelog/claude-duet-out-of-research-preview" },
+          { label: "Claude 官方文章", url: "https://claude.com/resources/articles/claude-duet-waitlist-lifted" },
+          { label: "@claudeai 帖", url: "https://x.com/claudeai/status/2131090969177334183" },
+        ],
+        image: "/assets/flow/2026-12-11-claude-duet.jpg",
+      },
+      {
+        title: "Google Analytics 接入 Search Console 生成式 AI 指标：关联后可按页面、国家和设备看 AI Overviews 与 AI Mode 的展示、点击和 CTR",
+        why: "Search Engine Roundtable 文章时间为 Dec 10, 2026 - 3:10 pm；Barry Schwartz 在 X 上的帖时间为 12/11 04:11（上海，UTC+8）。Google 的说法是：“You can now see how your website performs in generative AI features in Google Search (AI Overviews and AI Mode), directly in Google Analytics.” 新的 Generative AI pages 报告按页面给出展示、点击和点击率，可按国家和设备拆分；要先把 Search Console 资源关联到 Google Analytics，报告会出现在 Search Console 集合里，和已有的 Search Console 报告并列。指标定义与 Search Console 的生成式 AI 表现报告一致。作者说自己还没看到，可能仍在逐步推出。接在昨天已报的 Search Console API 开放生成式 AI 数据之后，做 GEO 的站点可以把 AI 搜索的展示和点击放进现有的 Analytics 看板。",
+        sources: [
+          { label: "Search Engine Roundtable", url: "https://www.seroundtable.com/google-analytics-search-console-generative-ai-metrics-42740.html" },
+          { label: "Barry Schwartz 帖", url: "https://x.com/rustybrick/status/2131119592466506026" },
+        ],
+        image: "/assets/flow/2026-12-11-ga-genai.jpg",
+      },
+      {
+        title: "Google 更新搜索质量评分指南：15 个月来首次，官方称小幅更新，新增 7 页，涉及多段式查询、过时内容和轻微误导内容",
+        why: "Search Engine Roundtable 文章时间为 Dec 10, 2026 - 12:00 pm；Barry Schwartz 的 X 帖时间为 12/11 01:00（上海，UTC+8）。Google 告诉他这是“minor update”，新增 7 页，澄清查询解读，并补充多段式查询的指引，同时说“This update makes no change to our rating guidance.” 新版日期为 December 10, 2026，共 189 页，取代 2025 年 9 月 11 日的 182 页版本。文档更新记录写：澄清查询解读和意图，新增多段式查询的 Needs Met 评分指引，简化部分 Needs Met 章节；新增关于过时内容和轻微误导内容的页面质量指引。报道还提到，明确标为历史信息且仍符合页面原用途的旧内容，仍可获得 High 或 Highest；但把过时的医疗建议当作当前医学共识呈现，可能应得 Low。评分指南不直接等于排名算法，但能看出 Google 希望评分员如何判断内容。",
+        sources: [
+          { label: "Search Engine Roundtable", url: "https://www.seroundtable.com/google-search-quality-raters-guidelines-updated-42734.html" },
+          { label: "Barry Schwartz 帖", url: "https://x.com/rustybrick/status/2131071636346376587" },
+        ],
+        image: "/assets/flow/2026-12-11-qrg-update.jpg",
+      },
+      {
+        title: "Google DeepMind 发布 AlphaFold Kinome：基于 AlphaFold 3 预测激酶如何开关蛋白，公开六个物种的 1.5 亿多条信号传导预测",
+        why: "Google DeepMind 官方帖时间为 12/10 22:01（上海，UTC+8），博客日期 December 10, 2026；Demis Hassabis 同日 23:43（上海）转发。激酶通过给目标蛋白加上磷酸基团来开关它们，传递细胞信号。官方说，跨物种已知的蛋白质磷酸化位点中，超过 95% 仍不知道由哪个激酶负责。AlphaFold Kinome 把激酶、全长目标蛋白和必要的辅助因子放在三维空间里一起建模，并给每个瞬时相互作用打置信分。DeepMind 与 EMBL-EBI 在 AlphaFold Database 发布人类和五个模式生物、超过 1.5 亿条激酶信号预测，并提供用于 Google Antigravity 的 AlphaFold Kinome Science Skill。Hassabis 称这让“虚拟细胞”的长期目标更近一步。",
+        sources: [
+          { label: "Google DeepMind 博客", url: "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" },
+          { label: "Google DeepMind 帖", url: "https://x.com/GoogleDeepMind/status/2131026645905551768" },
+        ],
+        image: "/assets/flow/2026-12-11-alphafold-kinome.jpg",
+      },
+      {
+        title: "OpenAI：GPT-6.2 Astra 自己写软件，把原始冷冻电镜影像分析成蛋白质 3D 密度图；同时发布 100 个任务的 CryoAnalysisBench",
+        why: "OpenAI 博客日期 December 10, 2026，官方帖时间为 12/11 04:49（上海，UTC+8）。OpenAI 说 GPT-6.2 Astra 能从原始显微镜影像重建密度图，也能根据给定的密度图和蛋白序列搭建原子模型；它没有依赖 RELION 或 Coot 这类专用软件，而是自己开发计算方法、写代码，并用中间结果指导下一步。它处理了数千段原始影像，做运动校正、颗粒挑选和分类，以及密度和原子模型的精修。通常需要数周的分析，在部分数据集上几小时完成。官方称其表现接近或达到专家水平。CryoAnalysisBench 由 OpenAI 与 Ligo Biosciences 共建，含 100 个任务，覆盖密度图重建、原子模型搭建和局部分辨率提升，用专家做出的结构来评估输出。",
+        sources: [
+          { label: "OpenAI 博客", url: "https://openai.com/index/reconstructing-molecular-structures-with-ai" },
+          { label: "OpenAI 帖", url: "https://x.com/OpenAI/status/2131129311134650805" },
+        ],
+        image: "/assets/flow/2026-12-11-openai-cryoem.jpg",
+      },
+      {
+        title: "Science：猕猴解背包问题时，背外侧前额叶的单个神经元追踪并更新当前能达到的最优结果",
+        why: "The Transmitter 报道日期 10 December 2026，写明研究当天发表于 Science；匹兹堡大学新闻稿日期 December 10, 2026。DOI 为 10.1126/science.aeh5125。William Stauffer 团队在两只恒河猴的背外侧前额叶记录了 202 个神经元，猴子在触屏上挑选物品放进虚拟背包，每件物品对应一定量果汁，目标是在不超过重量上限的前提下拿到最多果汁。一组神经元追踪当前对最优结果的估计，另一组在这个估计变好时作出反应。匹兹堡大学的稿件说，前额叶神经活动随任务复杂度变化。这是猕猴电生理研究，不是人类结论。",
+        sources: [
+          { label: "The Transmitter", url: "https://www.thetransmitter.org/cognitive-neuroscience/single-neurons-bear-markers-of-complex-thought/" },
+          { label: "Medical Xpress / 匹兹堡大学", url: "https://medicalxpress.com/news/2026-12-individual-neurons-track-options-real.html" },
+          { label: "Science DOI", url: "https://doi.org/10.1126/science.aeh5125" },
+        ],
+        image: "/assets/flow/2026-12-11-science-pfc-knapsack.jpg",
+      },
+    ],
+    taste: [
+      {
+        title: "Viktor Oddy 开源 MotionSites 的 Claude skill：从 16 个精选成品设计出发，配 76 段免费 hero 背景视频和 55 条以上技法配方，做完截图自查",
+        why: "12/10 09:15（上海，UTC+8），约 773 赞、1006 收藏。Viktor 写：“AI builds cinematic websites once you give it taste”，并说这些是上线的网站，0 figma、0 after effects、0 hand-written animation，正在开源背后的 skill。仓库 Motionsites-AI/claude-skill 的说明：这个 skill 从一个真实的成品设计出发，Claude 选出最符合需求的 MotionSites 设计，换成你的文案、颜色和素材，搭建后再看截图修正偏差。内容包括 16 个精选设计、76 段免费 hero 背景视频的素材架、55 条以上带可用代码的技法配方（无缝视频循环、liquid glass、逐词模糊标题、鼠标拖动视频、纵深轮播、滚动叙事、Three.js 等），以及带具体数值的品味规则和一轮截图检查。对得上可复用 prompt、不用 Figma 的电影感网页这条口味。",
+        sources: [
+          { label: "Viktor 帖", url: "https://x.com/viktoroddy/status/2130833720492052824" },
+          { label: "GitHub 仓库", url: "https://github.com/Motionsites-AI/claude-skill" },
+        ],
+        image: "/assets/flow/2026-12-11-viktor-motionsites-skill.jpg",
+      },
+      {
+        title: "Viktor Oddy：Cherry Chocolate，Nano Banana 3 出视觉，一条 MotionSites prompt 在 Claude Code 里做成完整滚动站",
+        why: "12/11 08:09（上海，UTC+8）Viktor 发视频：“I'm never opening Figma again”，说 Nano Banana 3 一条 prompt 做出了这个效果；08:13 回复里说这是真实网站，不是视频，并给出免费的代码和 prompt，链到 motionsites.ai/design/cherry-chocolate。截图是深色界面里的 MORELO HOUSE 巧克力品牌页，衬线大字 SHAVED MILK CHOCOLATE，一块牛奶巧克力悬浮在画面中央，下方有店铺模板缩略图。MotionSites 页面把它标为免费 hero section prompt，可用于 Lovable、Bolt、Cursor 和 Claude Code。刚发布，互动还很少，但作品本身可看、prompt 可拿。",
+        sources: [
+          { label: "Viktor 视频帖", url: "https://x.com/viktoroddy/status/2131179597614260307" },
+          { label: "Viktor 回复", url: "https://x.com/viktoroddy/status/2131180521438973974" },
+          { label: "Prompt", url: "https://motionsites.ai/design/cherry-chocolate" },
+        ],
+        image: "/assets/flow/2026-12-11-viktor-cherry-chocolate.jpg",
+      },
+      {
+        title: "MengTo：What the Hand Remembers，用 Astra 6.2 在 Three.js 里做的代码动画短片，Codex 后台跑了 7 天，开源背后的 8 个技能",
+        why: "12/10 20:14（上海，UTC+8），约 439 赞、357 收藏。MengTo 说想看看 Astra 6.2 在 three.js 里能推到什么程度：每个镜头都用代码做动画，他让 Codex 在后台跑了 7 天，用了很多打分 prompt，并开源了这部片子背后的 8 个技能。GitHub MengTo/Skills 的更新记录把这项列为 “Dec 4 · What the Hand Remembers”：让一只手握住道具，安排第一人称镜头运动，并让一次剪辑穿过反射，链接到 Eight procedural filmmaking skills。回复里他说 3D 全部从零生成，参考图来自 Seedream 5.0 Pro 等图像生成，Tripo 3D 素材从零生成，token 成本接近 1 万（作者自述）。对得上能交给 Agent 的网页 3D / motion 组件和技能这条口味。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2130999483194564891" },
+          { label: "GitHub 技能", url: "https://github.com/MengTo/Skills#what-the-hand-remembers" },
+        ],
+        image: "/assets/flow/2026-12-11-mengto-hand-remembers.jpg",
+      },
+      {
+        title: "Alex Groberman 拆 Chewy 财报：AI 搜索带来的流量增长 790%，CEO 称 AEO 转化优于 SEO，但基数很小",
+        why: "12/11 00:32（上海，UTC+8），约 57 赞。Alex 写 Chewy 披露其 AI 搜索流量增长 790%，CEO 称来自 AI 搜索的流量转化好于传统 SEO，同时传统 SEO 流量也在增长。他引用的数字来自 Chewy Q3 2026 财报电话会：传统 SEO 流量增长中个位数，AI 引荐流量增长 790%，SEO 与 AEO 合计增长十几个百分点。CEO Sumit Singh 的原话是 “AEO converts better than SEO”，但也提醒现在还很早，AI 引荐流量从很小的基数增长，需要更多数据才能量化转化差异。Alex 转述的解释是：用户经 AI 平台到达网站前，可能已经在一次对话里完成了大部分研究和筛选。同一作者 12/10 21:32（上海）还拆了 IDHL 的数据：150 万个 AI 搜索相关会话中，AI 搜索会话同比增长 392%，交易增长 553%，收入增长 312%，ChatGPT 约占其中 AI 搜索流量的 91%。两条都带有他自家 SEO Stuff 的推广，数字来自公司披露和第三方数据集，不是独立核验。",
+        sources: [
+          { label: "Alex Chewy 帖", url: "https://x.com/alexgroberman/status/2131064407748964614" },
+          { label: "Alex IDHL 帖", url: "https://x.com/alexgroberman/status/2131019240669069356" },
+        ],
+        image: "/assets/flow/2026-12-11-alex-chewy-ai-search.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "No Priors：How Devin Hit $1.3B in 2 Years — Cognition CEO Scott Wu",
+        why: "YouTube 发布时间 12/10 19:00（上海，UTC+8），时长 48:32。Scott Wu 与 Elad Gil、Sarah Guo 对谈：Devin 作为早期 AI 编码代理的起点，AI 会不会消灭软件工程岗位，花旗如何用 Devin 减少外包支出，为什么 Cognition 不绑定单一模型，AI 与网络安全，以及递归自我改进如何改变下一代模型的构建方式。属于 AI 从业者的长对谈。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=NDv2pe5dN9w" },
+        ],
+        image: "/assets/flow/2026-12-11-nopriors-scott-wu.jpg",
+      },
+      {
+        title: "a16z：Why AI Labs Could Become Drug Companies — Tacit Labs 联合创始人兼 CEO Nicole Fitzgerald",
+        why: "YouTube 发布时间 12/10 23:30（上海，UTC+8），时长 49:01。a16z 的 Lisha Li 与 Nicole Fitzgerald 讨论为什么科学可能是继语言、编程和数学之后模型能力的下一个前沿；她认为缺的不只是更好的生物学模型，还有记录科学家如何工作的数据：设计实验、调和带噪声的证据、决定下一步。话题还包括 Tacit 与 OpenAI 合作的 LifeSciBench、更长程的科研代理，以及她提出的 “zero-person biotech”。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=MlasZDbo5YQ" },
+        ],
+        image: "/assets/flow/2026-12-11-a16z-tacit-nicole-fitzgerald.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "今天 12/11：OpenAI API 下线 gpt-5、gpt-5-mini、gpt-5-nano、gpt-5-pro、o3、o3-pro",
+        why: "OpenAI API 弃用页今天仍把这六个模型及快照列为 Deprecated，关闭日期 Dec 11, 2026。推荐替代：gpt-5、o3 为 gpt-6.2-sol；gpt-5-pro、o3-pro 用 Responses API 的 gpt-6.2-sol 并设 reasoning.mode: pro；gpt-5-mini 为 gpt-6.1-terra；gpt-5-nano 为 gpt-6-luna。若有调用这些模型的脚本，今天需要确认已切换。https://developers.openai.com/api/docs/deprecations",
+      },
+      {
+        title: "Claude Duet 在 Team 计划于 12/17 打开",
+        why: "更新日志写 Team 计划在 December 17, 2026 打开 Duet，Owner 可以提前打开或保持关闭。",
+      },
+      {
+        title: "12/14 前：把要保留的 Claude Design 项目移入 Claude，或下载 ZIP",
+        why: "此前记录独立站 claude.ai/design 将于 2026-12-14 关闭，聊天和评论不会迁移。本轮未重新打开该帮助页。",
+      },
+      {
+        title: "12/15：Google AI Studio 不能再选 gemini-4-argon；Meta Muse Ember 1.1 免费期结束",
+        why: "此前记录：12/15 起 AI Studio 无法再选 gemini-4-argon，API 自动转到 gemini-4-carbon 并按 Carbon 计价；Muse Ember 1.1 免费到 12/15。本轮未重新核对这两页。",
+      },
+      {
+        title: "Google 12 月核心更新仍未开始",
+        why: "今天查看状态面板，12 月核心更新仍只有 24 Nov 2026 的 Information 预告；12 月垃圾内容更新已结束。https://status.search.google.com/summary",
+      },
+    ],
+    note: "窗口从 12/10 08:15（UTC+8）之后起算。跳过 12/10 已报项（Search Console API 生成式 AI 数据、FastPAN2、Anthropic 预训练数据与失对齐、Meta Universal Brain Model、NatNeuro 皮层–丘脑–基底节；口味 Viktor Croissant Story、mrdoob Bolt、LerSent 宝可梦卡、Alex 转述 FLUX 3.1 Video 换装）。世界模型：地平线 HWM-0 由 IT之家在 12/9 23:20 报道，落在上一窗，上期未收，本期不补；本窗没有核到新的世界模型发布。Google DeepMind 的 Gemini Transcribe 1 / Live 1（12/11 01:10 上海）和 Anthropic 近 50 万人访谈研究（12/11 01:25 上海）本窗有发布，但与设计、世界模型、脑科学的关系较弱，未列入。访谈：Latent Space 12/11 05:50（上海）的 Lovable 特别节目 36:25，低于 45 分钟；Cognitive Revolution 12/11 06:05（上海）的 AI:AM 拼盘 2:11:37，是多段嘉宾片段合集，不是一场完整对谈，未列；Dwarkesh 最新是 1 分钟左右的短片；Lex 最新仍是 #506；硅谷101 最新 E264、晚点聊最新 192、十字路口最新 12/3、Brain Inspired 最新 251、MLST 最新 12/7，均已报或早于本窗。Loki Yan 本窗没有原创帖。XAMTO_AI 账号在 X 上查不到。",
+  },
+  {
     date: "2026-12-10",
     title: "Search Console API 开放生成式 AI 表现数据；IFM 发布 FastPAN2；Anthropic 称预训练数据会带来失对齐；Meta 发布 Universal Brain Model；NatNeuro 皮层–丘脑–基底节连接",
     tldr: "窗口为 12/9 08:15 上海之后。Google 在 Search Central 博客（日期 December 9, 2026）宣布 Search Console API 可用 scope=generativeAi 拉取生成式 AI 功能的点击、展示和 CTR，并把 Instagram、TikTok、X、YouTube 的平台资源接入 API 与 BigQuery 导出；Daniel Waisberg 的 X 帖时间为 12/9 21:48（上海）。Institute of Foundation Models 在 12/10 01:00（上海）发布 FastPAN2：把 29B 的 PAN 2 世界模型蒸馏到 8 步，单卡上 20 秒模拟从约 825 秒降到 41.5 秒，8 张 B300 上 9 秒生成 20 秒视频。Anthropic Alignment Science 博客日期 December 9, 2026，官方帖 12/10 06:24（上海）：预训练数据会带来自发失对齐、后门和错误信念，建议过滤高风险预训练数据。Meta FAIR 的 Jean-Rémi King 在 12/9 19:10（上海）发布 Universal Brain Model，用 113,000 小时、526 项研究、超过 35,000 人的五种脑记录训练，在 NeuralBench 每种设备上都排第一。Nature Neuroscience 12/9 发表小鼠皮层–丘脑–基底节网络的输入输出连接，分出五个并行模块。口味：Viktor Oddy 用 Nano Banana 3 分层图加一条 MotionSites prompt 做成 Croissant Story 滚动站；mrdoob Codevember 第 21 天 Bolt；LerSent 用 Nano Banana 3 拆图层做 2.5D 视差宝可梦卡；Alex Groberman 转述 FLUX 3.1 Video 用一张服装图给走路视频换装。访谈：看单里本窗口没有新的 45 分钟以上长访谈。",
