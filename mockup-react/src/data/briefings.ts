@@ -33,6 +33,137 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-12-14",
+    title: "OpenAI 发布 GPT-6.3 Astra，首次直接理解音频和视频；OpenAI 公开 12 篇数学手稿，声称证明扩展黎曼猜想、abc 与 Schanuel 猜想；Meta 发布长期个人代理评测 PSIVal；密码学研究者联名要求放开模型限制",
+    tldr: "窗口为 12/11 08:15 上海之后，含周末。OpenAI 于 12/12 03:11（上海）发布新旗舰 GPT-6.3 Astra：首次能直接理解视频和音频的运动与声音，Codex 与 Responses API 新增可连续工作数小时、有时超过一天的 persistent mode；855 个网站 prompt 的对比中，评审在近五分之四的比较里更偏好 6.3 做的网站。OpenAI 在 12/13 01:28（上海）向 openai/math 仓库加入 12 篇由内部模型写出的数学手稿，声称证明扩展黎曼猜想（特例即黎曼猜想）、abc 猜想和 Schanuel 猜想；MIT 的 Andrew Sutherland 与滑铁卢的 Michael Rubinstein 核验了扩展黎曼猜想的 Lean 形式化，检查全部通过，但两处都写明：Lean 陈述是否就是论文所声称的内容，是另一个问题，这些检查没有回答。Meta 于 12/12 02:06（上海）发布 PSIVal，衡量个人 AI 代理在长期目标上能否持续创造价值，37 个场景中最强模型也只通过约四分之一。密码学研究人员 12/11 发表联名声明，要求 Anthropic 和 OpenAI 收回对用前沿模型研究常用密码学安全性的新限制。待办：今天 12/14 是 Claude Design 独立站关闭日，要保留的项目须移入 Claude 或下载 ZIP。口味：Viktor Oddy 的 Protein Shake 滚动叙事站；MengTo 的 ThreeUI Cinder Flight 与 Room 07 复古未来 3D 房间；@genevieve__h 可换饰品的分层交互页；MengTo 从水墨平面图折起的 Quiet Kyoto 3D 落地页。访谈：十字路口对话 AI 安全创业者戴嘉润，63:33；a16z 的 Benedict Evans 与 Steven Sinofsky 谈今年 AI 的两处变化，55:41。",
+    intel: [
+      {
+        title: "OpenAI 发布 GPT-6.3 Astra：新旗舰模型，首次直接理解音频和视频，Codex 新增可连续工作数小时的 persistent mode",
+        why: "OpenAI 官方帖时间为 12/12 03:11（上海，UTC+8），新闻 RSS 时间为 12/12 03:00（上海）。官方页称它是 “our new flagship model for your hardest work”，并写 “for the first time, Astra can perceive motion and sound directly”，能理解语音、音频和动作如何配合，捕捉转录或静帧会漏掉的细节。设计相关：官方说内部设计师和早期测试者认为它的前端设计在风格上更有创意、更贴合响应式；在 855 个网站 prompt 的对比中，评审 “in nearly four out of five comparisons” 更偏好 GPT-6.3 Astra 做的网站，而不是 GPT-6.2 Astra。Terminal-Bench 4.1 得分 67.3%，官方称高于 Gemini 4 Neon 和 Claude Fable 5.2，单任务成本为 Fable 的十分之一。persistent mode 在 Codex 和 Responses API 推出，官方说它可以独立工作数小时，有时超过一天；每题给到最多 24 小时时，一组困难数学研究题得分从 max effort 的 67.3% 升到 78.5%。从今天起向 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu、Enterprise 推出，API 名为 gpt-6.3-astra，价格与 6.2 相同（每百万 token 输入 $8、输出 $40）；Plus、Pro、Business 的 6.3 用量提高到 6.2 的 3 倍。",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/introducing-gpt-6-3-astra" },
+          { label: "OpenAI 帖", url: "https://x.com/OpenAI/status/2131466959531442389" },
+          { label: "API 更新日志", url: "https://developers.openai.com/api/docs/changelog" },
+        ],
+        image: "/assets/flow/2026-12-14-gpt-6-3-astra.jpg",
+      },
+      {
+        title: "OpenAI 向 openai/math 仓库加入 12 篇数学手稿，声称证明扩展黎曼猜想、abc 猜想和 Schanuel 猜想；外部数学家核验部分 Lean 形式化",
+        why: "GitHub 合并提交 0a7d702 的时间为 12/13 01:28（上海，UTC+8）；OpenAI 研究员 @danintheory 在 12/13 01:29（上海）发帖 “We made a transcendent update to our math repo.”。仓库 history.md 日期 December 12, 2026，写 “We have added a total of twelve new manuscripts.”。扩展黎曼猜想一条写：“For every number field, the nontrivial zeros of its Dedekind zeta function lie on the critical line. The case of the rational numbers gives the Riemann hypothesis.” 同一页注明，12/7 Anthropic 的 Levent Alpöge 宣布他和同事用 Claude 在部分同类问题上得到了结果。README 写这些手稿由一个未具名的 OpenAI 内部模型产出，最好当作原始研究数据来看。外部核验：MIT 的 Andrew Sutherland 页面显示扩展黎曼猜想 “Current state: all pass”；abc 的 4 个 challenge 中 3 个全部通过，MinimalFourTermException 在 Comparator 上失败；Schanuel 的 9 个 challenge 都通过，但页面整体仍标 running。滑铁卢大学的 Michael Rubinstein 对扩展黎曼猜想的独立检查写 “Complete: all checks passed”。这些页面都写明，检查的是 OpenAI challenge 文件里的陈述，“whether they say what the papers claim is a separate question, not settled by these checks.” 也就是说，Lean 证明通过不等于论文结论已被数学界确认。",
+        sources: [
+          { label: "openai/math history.md", url: "https://github.com/openai/math/blob/main/history.md" },
+          { label: "@danintheory 帖", url: "https://x.com/danintheory/status/2131803672946630736" },
+          { label: "MIT Sutherland：扩展黎曼猜想核验", url: "https://math.mit.edu/~drew/erh/" },
+          { label: "Rubinstein：扩展黎曼猜想 Lean 检查", url: "https://mrubinst.github.io/openai-erh-lean-check/" },
+        ],
+        image: "/assets/flow/2026-12-14-openai-math.jpg",
+      },
+      {
+        title: "Meta 发布 PSIVal：衡量个人 AI 代理能否在数周到数月的长期目标上持续创造价值，最强模型也只通过约四分之一",
+        why: "Meta AI 官方帖时间为 12/12 02:06（上海，UTC+8），博客日期 December 11, 2026。官方写：“Today, we're introducing PSIVal, our North Star for evaluating personal superintelligence and Muse.” 与只看一次回答对不对的评测不同，PSIVal 看代理能否随时间帮一个人达成目标。官方说：“On our suite of 37 scenarios, even our strongest model barely passes one run in four.” 页面列出的通过率：Muse Wonder Full（max）27.6%，每次运行成本 $23；Muse Wonder（max）17.8%；Muse Spark 1.3（max）16.8%；Muse Ember 1.1（max）10.9%。官方称这是模拟数月乃至数年人类生活的第一步。页面注明它不描述当前 Muse 的功能。",
+        sources: [
+          { label: "Meta AI 博客", url: "https://research.meta.ai/blog/psival" },
+          { label: "@AIatMeta 帖", url: "https://x.com/AIatMeta/status/2131450635992412449" },
+        ],
+        image: "/assets/flow/2026-12-14-meta-psival.jpg",
+      },
+      {
+        title: "密码学研究人员联名声明：要求 Anthropic 和 OpenAI 放开用前沿模型研究常用密码学安全性的限制",
+        why: "声明页日期 December 11, 2026，没有具体时刻；Hacker News 在 12/11 21:13（上海，UTC+8）收录。声明写：“In response, these companies announced new restrictions on the use of their models to investigate the security of widely used cryptography.” 并呼吁：“We call on Anthropic and OpenAI to change course by providing the cryptography community with access to state-of-the-art models under narrow safeguards against misuse.” 这是对两家公司 12/5 关于 AI 发现密码学弱点的联合声明（12/7 早报已报）及其后使用限制的直接回应，关系到安全研究者还能不能用最强模型做密码分析。",
+        sources: [
+          { label: "cryptography-letter.ai", url: "https://cryptography-letter.ai" },
+        ],
+        image: "/assets/flow/2026-12-14-cryptography-letter.jpg",
+      },
+    ],
+    taste: [
+      {
+        title: "Viktor Oddy：Protein Shake，GPT 6.3 Astra 加 Nano Banana 3 做的巧克力蛋白燕麦饮滚动叙事站，放出源码和 prompt",
+        why: "12/14 00:38（上海，UTC+8），约 390 赞、413 收藏。Viktor 写：“GPT 6.3 Astra + Nano Banana 3 = $15K cinematic websites / Designers, it's over.”（价格为作者自述）00:39 的自回复说：“Not a mockup, not a video edit. This site is live.”，并给出源码和原 prompt 的链接。MotionSites 页面把 Protein Shake 描述为巧克力蛋白燕麦饮的滚动故事：原料混成奶昔，纸盒从水花里冲出来；封面图是 oat chum 品牌的暖橙色页面，燕麦、可可块和巧克力落入搅拌机。对得上 Viktor 的电影感网页、可复用 prompt、MotionSites landing 这条口味。",
+        sources: [
+          { label: "Viktor 帖", url: "https://x.com/viktoroddy/status/2132153174626877697" },
+          { label: "Viktor 自回复", url: "https://x.com/viktoroddy/status/2132153556132331645" },
+          { label: "MotionSites：Protein Shake", url: "https://motionsites.ai/design/protein-shake" },
+        ],
+        image: "/assets/flow/2026-12-14-viktor-protein-shake.jpg",
+      },
+      {
+        title: "MengTo：Cinder Flight，用 Astra 6.3 做的 Three.js 写实 3D 人物场景，会跟随鼠标，手指有动画、会眨眼，黑雨落在人物和 UI 上",
+        why: "12/12 23:21（上海，UTC+8），约 204 赞、147 收藏，12/14 07:31（上海）他又转发了一次。MengTo 写：“Astra 6.3 is by far the best model I've used.”，并用它做了一个会响应鼠标的写实 3D 人物 Three.js 场景：手指有动画，眼睛会眨，黑雨落在人物和界面上。作品挂在 ThreeUI 的 Cinder Flight 落地页，背后的 5 个技能开源在 GitHub MengTo/Skills。对得上 ThreeUI / Three.js 可交给 Agent 的网页 3D 与 motion 这条口味。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2131771385957773449" },
+          { label: "ThreeUI：Cinder Flight", url: "https://threeui.com/cinder-flight" },
+          { label: "GitHub 技能", url: "https://github.com/MengTo/Skills#cinder-flight-landing-page-skills" },
+        ],
+        image: "/assets/flow/2026-12-14-mengto-cinder-flight.jpg",
+      },
+      {
+        title: "MengTo：Room 07，用 Astra 6.3 做的复古未来风 3D 房间，mengto.com 新首页，可翻书看技能、坐到笔记本前看项目，房间里藏着谜题",
+        why: "12/12 16:11（上海，UTC+8），约 483 赞、384 收藏。MengTo 写今天发布 mengto.com，一个用 Astra 6.3 做的复古未来 3D 房间：打开书可以看他的技能和塑造他童年的游戏卡带，坐到笔记本前看项目，房间里留了线索，解开谜题有惊喜。他同时开源了做 Room 07 用到的 5 个 Three.js 技能。是一个可走进去逛的个人作品集空间，属于可看的网页 3D 成品。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2131663119051350087" },
+          { label: "mengto.com", url: "https://mengto.com" },
+          { label: "GitHub 技能", url: "https://github.com/MengTo/Skills" },
+        ],
+        image: "/assets/flow/2026-12-14-mengto-room-07.jpg",
+      },
+      {
+        title: "@genevieve__h：Phantom 分层交互页，可换饰品，20 件分在 5 个区域，共 3,125 种组合，带日夜模式，放出完整 prompt",
+        why: "12/11 23:17（上海，UTC+8），约 980 赞、1,336 收藏。作者写这一版可以换饰品：20 件分在 5 个互斥区域，共 3,125 种组合，有日夜模式，共用 82 张生成图，含 Neon token 的总成本约 6 美元（作者自述），并说在下方放出完整 prompt。界面左侧是按部位分组的饰品图标栏，中间是模特侧脸。对得上 LerSent 的换装配饰与可复用 prompt 两条口味。",
+        sources: [
+          { label: "@genevieve__h 帖", url: "https://x.com/genevieve__h/status/2131408068235677817" },
+        ],
+        image: "/assets/flow/2026-12-14-genevieve-phantom-accessories.jpg",
+      },
+      {
+        title: "MengTo：Quiet Kyoto tea-loft，Gemini Neon 把水墨平面图折成立体的京都茶室，滚动时切换不同房间",
+        why: "12/11 14:56（上海，UTC+8），约 567 赞、751 收藏。MengTo 写：“Gemini Neon made this floorplan to 3d landing page.” 页面从一张水墨平面图开始，折起成立体的京都茶室，随滚动切换到不同房间。他附了用到的 3 个技能：平面图开场、水墨笔刷标题、3D 滚动导览。截图是暖色木质茶室，垂着绿植和纸灯笼。属于可看的网页 3D 滚动叙事成品。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2131281987843608832" },
+          { label: "平面图开场技能", url: "https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-floorplan-intro" },
+        ],
+        image: "/assets/flow/2026-12-14-mengto-quiet-kyoto.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "十字路口：OpenAI 与 Anthropic 罕见联手预警之后：AI 安全是一门好生意吗？｜对话戴嘉润",
+        why: "YouTube 发布时间 12/14 00:00（上海，UTC+8），时长 63:33。嘉宾戴嘉润是 AI 安全公司白泽驭智创始人兼 CEO、复旦大学副研究员、复旦白泽战队创始成员。节目从 OpenAI 与 Anthropic 联合预警 AI 发现现代密码学弱点说起，请他从一线攻防研究员和创业者两个角度谈 AI 时代的网络安全危机与商业机会。简介提到白泽驭智 10 月底成立，团队的安全评测基准 Agent Security Bench（WebExploitBench）先后被 Google（Gemini 4 Neon）和微软（MAI Cyber 2 Flash）的模型发布评估采用。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=LbZrm7Xe9oo" },
+        ],
+        image: "/assets/flow/2026-12-14-koji-dai-jiarun.jpg",
+      },
+      {
+        title: "a16z：The Two Things That Changed in AI This Year — Benedict Evans 与 Steven Sinofsky",
+        why: "YouTube 发布时间 12/11 23:30（上海，UTC+8），时长 55:41。Erik Torenberg 在 Evans 发布新的 AI Questions 演讲后与两人对话：为什么 AI 模型进步很快，但多数人仍只是偶尔使用，采用广而不深；基础模型会不会变成不赚钱的通用基础设施；给每个人一个聊天机器人不等于改变公司的工作方式。还谈到 agentic coding、AI 资本开支、就业、变革管理，以及从自动化现有流程转向发明新的工作方式。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=RN0RgOeBXNE" },
+        ],
+        image: "/assets/flow/2026-12-14-a16z-evans-sinofsky.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "今天 12/14：Claude Design 独立站关闭日，要保留的项目移入 Claude 或下载 ZIP",
+        why: "帮助中心原文：“The standalone Claude Design site (claude.ai/design) will close on December 14, 2026, and you can still access it until that date.”，页面标 Updated this week。更新日志写 “Before December 14, 2026, download anything that can't move.”，以及项目所有者须在 12 月 14 日前下载为 ZIP；聊天和评论不会迁移。今天直接访问 claude.ai/design 返回验证页，无法确认此刻是否已关闭，今天仍应尽快处理。https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude",
+      },
+      {
+        title: "明天 12/15：Google AI Studio 不能再选 gemini-4-argon；Lyria RealTime 关闭；Meta Muse Ember 1.1 免费期结束",
+        why: "弃用页原文：“Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates.” Lyria RealTime（lyria-realtime-exp）同日关闭，且不自动转接。Muse Ember 1.1 页面写 “Free through December 15”，之后每百万输入 token $0.07、输出 $0.35。https://aistudio.google.com/docs/deprecations",
+      },
+      {
+        title: "12/17：Claude Duet 在 Team 打开；Team 新版 Projects 默认打开；Pro/Max/Ultra 的 Claude Code 去掉 Sonnet 4.6",
+        why: "Duet 更新日志写 Team 计划 12/17 打开，Owner 可提前打开或保持关闭。Projects 帮助中心写符合条件的 Team 组织从 12/17 起默认打开新版，除非 Owner 在此之前点 Keep disabled。Sonnet 4.6 帮助中心写 12/17 起不再出现在 Claude Code 的模型列表中。",
+      },
+      {
+        title: "Google 12 月核心更新仍未开始",
+        why: "今天查看状态面板，December 2026 core update 仍只有 24 Nov 2026 的预告，事件详情唯一一条更新是预先宣布，尚未开始。https://status.search.google.com/summary",
+      },
+    ],
+    note: "窗口从 12/11 08:15（上海，UTC+8）之后起算，12/12、12/13 为周末未成报。跳过 12/11 已报项（Claude Duet 结束研究预览、GA 接入 GSC 生成式 AI 指标、搜索质量评分指南、AlphaFold Kinome、GPT-6.2 Astra 冷冻电镜、Science 前额叶背包）。世界模型：本窗没有核到新模型或新论文；World Labs 12/12 01:27（上海）在 Atlas 网页应用上线 Darkroom 与 Splat Lens 两个工具功能，不是新模型，未列。脑科学：Nature Neuroscience、Neuron、Science、Cell 本窗没有新论文；Nature Communications 12/13 有成年小鼠恢复 Shank2 表达后社交能力恢复、新生儿场景网络等论文，分量一般，未列。近失：Anthropic 风险报告更新（自动化 AI 研发风险由 low 改为 uncertain）与 12/10 已报的预训练数据与失对齐主题重叠；DeepMind CANOS 电网模型与本线关系弱。ChatGPT/Codex 共用额度帮助中心仍写 Starting in December，没有找到已生效的官方确认。口味：Amto / Open Design 本窗没有可看的新成品；Loki Yan 本窗没有原创经验帖；LerSent 本窗没有 3D 衣橱或试衣作品；Alex Groberman 本窗的 GEO 帖多为自家服务推广，未列。访谈：Latent Space 12/14 06:14（上海）的 Jessy Huang 一期 32:54，不足 45 分钟；张小珺 Junyuan Qi 一期 4 小时 31 分，12/11 08:00（上海）发布，早于窗口起点 15 分钟；Dwarkesh、MLST 本窗只有短片。Reddit 本轮无法读取。",
+  },
+  {
     date: "2026-12-11",
     title: "Claude Duet 结束研究预览、面向 150 多个国家开放；Google Analytics 接入 Search Console 生成式 AI 指标；Google 更新搜索质量评分指南；AlphaFold Kinome；OpenAI GPT-6.2 Astra 从冷冻电镜数据重建分子结构；Science 前额叶单个神经元追踪最优解",
     tldr: "窗口为 12/10 08:15 上海之后。Anthropic 的 Claude Duet 于 12/11 02:17（上海）宣布结束研究预览，取消候补名单，面向 150 多个国家的 Pro、Max、Ultra 和 Team 订阅开放，EEA、英国和瑞士暂不支持；Team 计划 12/17 打开。Google Analytics 现在能显示 Search Console 的生成式 AI 指标（AI Mode、AI Overviews），Barry Schwartz 的帖时间为 12/11 04:11（上海），需要先把 Search Console 资源关联到 Google Analytics。Google 在 12/10 更新搜索质量评分指南，15 个月来首次，Google 称是小幅更新，新增 7 页，涉及多段式查询、过时内容和轻微误导内容。Google DeepMind 在 12/10 22:01（上海）发布 AlphaFold Kinome，预测激酶如何开关蛋白，并在 AlphaFold Database 公开六个物种的 1.5 亿多条预测。OpenAI 在 12/11 04:49（上海）介绍 GPT-6.2 Astra 自己写软件，把原始冷冻电镜影像分析成蛋白质 3D 密度图，通常需要数周的分析在部分数据集上几小时完成，并与 Ligo Biosciences 发布 100 个任务的 CryoAnalysisBench。Science 12/10 发表匹兹堡大学研究：猕猴解背包问题时，背外侧前额叶单个神经元会追踪并更新当前能达到的最优结果。口味：Viktor Oddy 开源 MotionSites 的 Claude skill；Viktor 的 Cherry Chocolate hero；MengTo 用 Astra 6.2 在 Three.js 里做代码动画短片 What the Hand Remembers 并开源 8 个技能；Alex Groberman 拆 Chewy 财报里 AI 搜索流量增长 790%。访谈：No Priors 访 Cognition CEO Scott Wu，48:32；a16z 的 Lisha Li 访 Tacit Labs CEO Nicole Fitzgerald，49:01。",
