@@ -33,6 +33,129 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-12-15",
+    title: "OpenAI 发布 Skydive，用语音或文字实时操作电脑；DeepSeek 更新并开源 V4.1-Flash-1214；Google 推出新 Gemini agent 并升级 Gemini Live；Meta 发布代码证明研究 Code Proof For Everybody；Nature Neuroscience 小脑抑制性神经元的电耦合",
+    tldr: "窗口为 12/14 08:15 上海之后。OpenAI 于 12/15 02:00（上海）发布 Skydive：在 ChatGPT macOS 桌面应用里用语音或文字让 AI 操作电脑，官方称比现有 computer use 快 10 倍以上；同日 Google 于 01:00（上海）推出新 Gemini agent，并把 Gemini Live 升级为能边聊边办事的代理。DeepSeek 于 12/14 20:28（上海）发布并开源 DeepSeek-V4.1-Flash-1214，重点提升长程代理和 computer use，调用方式与价格不变。Meta 于 12/15 05:45（上海）发布 Code Proof For Everybody，用 Lean 里的 Hoare 逻辑让 AI 证明代码对所有输入都满足安全性质，并放出 code-proof 技能。Nature Neuroscience 12/14 发表 Reza Shadmehr 等的研究：小脑抑制性神经元之间的电耦合让它们更容易在 1 毫秒内同步放电。待办：今天 12/15 起 AI Studio 不能再选 gemini-4-argon，Lyria RealTime 关闭，Muse Ember 1.1 免费期结束。口味：Viktor Oddy 的 Smash Burger 暗色 hero；MengTo 用 Astra 6.3 在 Blender 里跑 30 小时做出的 Elden Ring 主题乐园；@ptb_games 的 Three.js 实时角色短片；Vision Pro 上 4DGS 人物实时换装的 Splat Couture。访谈：a16z 访 Reid Hoffman，59:49；Cognitive Revolution AM:AM 与安全专家 Daniel Miessler，2:50:07。",
+    intel: [
+      {
+        title: "OpenAI 发布 Skydive：在 ChatGPT macOS 桌面应用里用语音或文字实时操作电脑，官方称比现有 computer use 快 10 倍以上",
+        why: "OpenAI 新闻 RSS 时间为 12/15 02:00（上海，UTC+8）；@OpenAI 首发帖时间为 12/15 03:24（上海）。官方写 Skydive 是 “a new interface for your computer that turns words into actions”，速度 “over 10× faster than ChatGPT’s existing computer use capabilities”。测响应时间时，Default 档比同一模型在现有 ChatGPT computer use 中快 17 倍，Fastest 档快 26 倍；在 OSWorld 2.1 上每个任务约 2 分钟，之前约 11 分钟，准确率相近。它可以在屏幕上叠加文字、圈画和标注，例如圈出照片编辑工具里该点的位置，这和设计软件的上手教学直接相关。今天起向 macOS 桌面应用里 EEA、英国、瑞士以外的 Pro 用户和全球 Business Premium 用户推出；用量从现有 ChatGPT 与 Codex 额度中扣，Pro 100 每周约 5 小时。",
+        sources: [
+          { label: "OpenAI", url: "https://openai.com/index/meet-skydive/" },
+          { label: "@OpenAI 帖", url: "https://x.com/OpenAI/status/2132557293476823050" },
+        ],
+        image: "/assets/flow/2026-12-15-openai-skydive.jpg",
+      },
+      {
+        title: "DeepSeek 发布并开源 DeepSeek-V4.1-Flash-1214：强化长程代理与 computer use，并行工具调用缩短任务耗时，调用方式与价格不变",
+        why: "@deepseek_ai 首发帖时间为 12/14 20:28（上海，UTC+8），约 4.2 万赞；Hugging Face 发布提交时间为 12/14 19:39（上海）。更新日志日期 2026-12-14，写明网页、App 与 API 已同步换成新模型，“API 调用方式与价格保持不变，仍使用 deepseek-flash”。官方给出的分数：Terminal Bench 4.1 61.1，OSWorld V2.1 83.3（无网子集）。官方说在总输出长度相近时，并行工具调用显著减少等待工具返回的次数；computer use 方面，配合 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架可在后台操作电脑。设计相关：官方称它能用很少的提示和参考，“recreate complex, dynamic scenes from videos in 3D”。官方也承认与领先闭源模型仍有差距。",
+        sources: [
+          { label: "DeepSeek 发布页", url: "https://api-docs.deepseek.com/news/news261214/" },
+          { label: "@deepseek_ai 帖", url: "https://x.com/deepseek_ai/status/2132452693746864478" },
+          { label: "Hugging Face 权重", url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" },
+        ],
+        image: "/assets/flow/2026-12-15-deepseek-v41-flash-1214.jpg",
+      },
+      {
+        title: "Google 推出新 Gemini agent，并把 Gemini Live 升级为能边聊边办事、挂断后继续完成任务的代理",
+        why: "Google 官方博客 RSS 时间为 12/15 01:00（上海，UTC+8），两篇博客日期均为 2026-12-14。Gemini agent 在一个连续对话里处理日程、起草 Gmail 回复、网上比价、给商家打电话，并提供早间简报；先在美国、加拿大、澳大利亚和韩国开放，在 Gemini 应用里选 Agent 标签即可试用，免费。Gemini Live 现在能在你说话的同时并行处理多个任务，支持共享摄像头或屏幕，挂断或锁屏后继续执行，完成后发通知；在 Android 和 iOS 全球推出，支持 70 多种语言，免费。官方称过去六个月 Gemini Live 日活翻倍，语音回复快了 30% 以上。",
+        sources: [
+          { label: "Google 博客：Gemini agent", url: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" },
+          { label: "Google 博客：Gemini Live", url: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/" },
+        ],
+        image: "/assets/flow/2026-12-15-gemini-agent-live.jpg",
+      },
+      {
+        title: "Meta 发布 Code Proof For Everybody：在 Lean 中嵌入 Hoare 逻辑，用 AI 证明代码对所有输入都满足安全性质，并放出 code-proof 技能",
+        why: "@AIatMeta 帖时间为 12/15 05:45（上海，UTC+8），博客日期 December 14, 2026。官方认为 AI 找漏洞的能力在提高，找逻辑证明的能力也在提高，而证明能确立某个形式化的安全性质对代码的每个输入都成立。文章介绍 Leanified Hoare Logic（LHL）和三种用法：Cert 基于 CompCert 的 C 语义，验证了多个已公开 CVE 的补丁；Flight 用 LLM 为程序现场生成语义，再用编译器一致性测试检验，应用于 Meta 内部一个约 6.2 万行 C++ 服务切片，过程中发现多个 bug，其中一些是高严重度；Breeze 把程序直接映射到 LHL 语言，同时生成候选规格，用于代理反复迭代生成的项目，并给出三个并发 CVE 的例子。同时发布 code-proof 代理技能和 muta-assist 工具。",
+        sources: [
+          { label: "Meta AI 博客", url: "https://research.meta.ai/blog/code-proof-for-everybody" },
+          { label: "@AIatMeta 帖", url: "https://x.com/AIatMeta/status/2132592826097807736" },
+        ],
+        image: "/assets/flow/2026-12-15-meta-code-proof.jpg",
+      },
+      {
+        title: "Nature Neuroscience：小脑抑制性神经元之间的电耦合，让它们更容易在 1 毫秒内同步放电，从而提高下游浦肯野细胞放电时序的精度",
+        why: "期刊页标 Published: 14 December 2026，只给日期；Crossref 记录创建于 12/14 18:03（上海，UTC+8），在窗口内。作者为 Mohammad Amin Fakharian、Elijah A. Taeckens、Alexander N. Vasserman、Alden M. Shoup、Reza Shadmehr（约翰斯·霍普金斯）。摘要：小脑分子层中间神经元（MLI）通过化学突触抑制浦肯野细胞，彼此之间却通过电突触相互兴奋；两个 MLI 放电率升高时，相隔 1 毫秒以内的放电不成比例地增多，相隔 2–4 毫秒的放电被抑制。1 毫秒内的成对放电在浦肯野细胞上叠加，产生深度抑制后接去抑制反弹，提高其下一次放电的时间精度；相隔 2–4 毫秒则部分抵消。",
+        sources: [
+          { label: "Nature Neuroscience", url: "https://www.nature.com/articles/s41593-026-02521-8" },
+        ],
+        image: "/assets/flow/2026-12-15-natneuro-cerebellum-spike.jpg",
+      },
+    ],
+    taste: [
+      {
+        title: "Viktor Oddy：Smash Burger 暗色 hero，Astra 6.3 做的 “SMASH IT HOT.” 页面；同日另发 Fable 5.2 加 Nano Banana 3 的 Ember & Bun 汉堡模板",
+        why: "12/14 09:59（上海，UTC+8），约 80 赞、48 收藏，Viktor 写 “thank you GPT-6.3 Astra / no figma. no framer. no designer.”；10:00 的自回复给出 MotionSites 的 burger-stack 链接，称可免费拿代码和 prompt。23:21（上海）他又发 “Fable 5.2 + Nano Banana 3 = $20K cinematic websites”，约 98 赞、75 收藏，23:24 的自回复同样指向 burger-stack 模板。MotionSites 页面标题为 Emberbun，描述为深色、大胆的汉堡站。截图是暗色背景上悬空的肉饼落入冒热气的铁板。对得上 Viktor 的电影感网页 hero、可复用 prompt、MotionSites 这条口味。",
+        sources: [
+          { label: "Viktor 帖（09:59）", url: "https://x.com/viktoroddy/status/2132294320556572749" },
+          { label: "Viktor 自回复（10:00）", url: "https://x.com/viktoroddy/status/2132294508209689067" },
+          { label: "Viktor 帖（23:21）", url: "https://x.com/viktoroddy/status/2132496177962918394" },
+          { label: "MotionSites：Emberbun", url: "https://motionsites.ai/design/burger-stack" },
+        ],
+        image: "/assets/flow/2026-12-15-viktor-burger-smash.jpg",
+      },
+      {
+        title: "MengTo：Elden Ring 主题乐园，让 Astra 6.3 在 Blender 里以 persistent mode 跑 30 小时，生成全部角色、3D 场景并用 Tripo3D 绑骨",
+        why: "12/14 14:55（上海，UTC+8），约 973 赞、468 收藏，12/15 07:38（上海）他又转发了一次。MengTo 写：“It's insane what Astra 6.3 can do with Blender in 30 hours in persistent mode.”，他要了一个 Elden Ring 主题乐园，模型生成了所有角色和 3D 场景，并用 Tripo3D 绑骨；回复里说只有一个角色和龙是 Tripo3D 生成的，其余由 Astra 完成。视频封面是石砌城门、金色树徽旗帜和排队入园的人群。属于可看的 AI 生成 3D 场景成品；注意它是 Blender 场景，不是 Three.js 网页组件。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2132368758350225447" },
+        ],
+        image: "/assets/flow/2026-12-15-mengto-elden-ring-park.jpg",
+      },
+      {
+        title: "@ptb_games：写给 Three.js 的赞歌，Astra 6.3 做场景与服装、Tripo 做 3D 模型，实时角色特写带面部表情和虹彩材质，在浏览器里实时渲染",
+        why: "12/14 22:41（上海，UTC+8），约 13 赞。作者写这是 “my anthem to @threejs”，是和 Astra 6.3 连续几天实验的结果，细节、面部表情、动画、灯光和材质都在一起，“it's all rendered in real time in your browser”；3D 模型来自 Tripo，场景和服装由 Astra 6.3 完成，音乐由 Gemini 生成，标签含 #Characember 与 #WebGPU。截图是戴虹彩头巾、脸上有几何图案的角色特写，以及黄昏湿漉漉的街巷。对得上 Three.js 网页 3D 与 motion 这条口味。",
+        sources: [
+          { label: "@ptb_games 帖", url: "https://x.com/ptb_games/status/2132486018511065135" },
+        ],
+        image: "/assets/flow/2026-12-15-ptb-threejs-anthem.jpg",
+      },
+      {
+        title: "@1t00000：Splat Couture，在 Apple Vision Pro 上给会动的 4D 高斯泼溅人物实时换装，可换颜色和面料，帽子、毛线帽可戴可摘",
+        why: "12/14 19:47（上海，UTC+8），约 18 赞。作者写已在 Apple Vision Pro 上测试：在会动的 4D Gaussian Splatting（4DGS）人物上，用 3D 网格服装实时换装，衣服颜色可随意更换，帽子、毛线帽等 3D 网格配饰可实时戴上或摘下，并认为以 4DGS 人物为底可以做出逼真的虚拟试衣。视频里是 Vision Pro 的空间界面，面板上有 Splat Couture、Hide Dress、Change Color / Fabric、Headwear 等选项，人物在日式住宅后院里走动换装。对得上 LerSent 的 3D 数字衣橱与虚拟试衣这条口味。",
+        sources: [
+          { label: "@1t00000 帖", url: "https://x.com/1t00000/status/2132442390535540741" },
+        ],
+        image: "/assets/flow/2026-12-15-splat-couture-4dgs.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "a16z：Reid Hoffman on How AI Will Reach the Rest of the Economy — 嘉宾 Reid Hoffman",
+        why: "YouTube 发布时间 12/14 23:30（上海，UTC+8），时长 59:49。Erik Torenberg 与 Josh Elman 和 Reid Hoffman 回顾过去一年 AI 的变化：coding agent 爆发，但 agent 工作流在经济其他部分的采用更慢；Hoffman 认为转型会不均匀地到来，而不是一次完成。还谈到 AI 原生公司为什么要重做整个流程而不是把新工具叠在旧流程上，创始人如何重新考虑实验、资本和持久性，以及消费级 AI、大学、中国、公众信任；简介最后一段是 AI 陪伴与人类朋友。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=-UcrbIE1Mu0" },
+        ],
+        image: "/assets/flow/2026-12-15-a16z-reid-hoffman.jpg",
+      },
+      {
+        title: "Cognitive Revolution AM:AM：Astra 6.3, Model 7, Dario's Media Tour & Bitter Lesson Engineering with Daniel Miessler — 嘉宾段安全专家 Daniel Miessler",
+        why: "YouTube 发布时间 12/15 04:04（上海，UTC+8），时长 2:50:07。这是 Cognitive Revolution 的早间节目：前半段主持人聊本周 AI 新闻，嘉宾段是安全专家、Unsupervised Learning 创始人 Daniel Miessler。据 BigGo Finance 12/14 的报道，Miessler 认为 AI 加速的攻击还在早期，防守方大约要到 2027 年中后期才占上风；他还讲了 “bitter lesson engineering”：别再告诉 AI 怎么做，而是说清楚想要什么结果，剩下的约束是能否准确表达自己想要什么，他称之为 “bitter wall”。YouTube 页面没有节目简介，以上嘉宾段内容来自该报道。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=jO0sTacvrLc" },
+          { label: "BigGo Finance 报道", url: "https://finance.biggo.com/news/3e42804b36868efc" },
+        ],
+        image: "/assets/flow/2026-12-15-cogrev-miessler.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "今天 12/15：Google AI Studio 不能再选 gemini-4-argon；Lyria RealTime 关闭；Meta Muse Ember 1.1 免费期结束",
+        why: "弃用页原文：“Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates.” lyria-realtime-exp 同日关闭，不自动转接，Live Music API 的 BidiGenerateMusic 端点和 SDK 的 live.music.connect 同时退役。Muse Ember 1.1 页面仍写 “Free through December 15”，之后每百万输入 token $0.07、输出 $0.35。https://ai.google.dev/gemini-api/docs/deprecations",
+      },
+      {
+        title: "12/17：Claude Duet 在 Team 打开；Team 新版 Projects 默认打开；Pro/Max/Ultra 的 Claude Code 去掉 Sonnet 4.6",
+        why: "Duet 更新日志仍写 “On Team plans, it turns on December 17, 2026”，Owner 可提前打开或保持关闭。Projects 帮助中心写符合条件的 Team 组织从 12/17 起默认打开新版，除非 Owner 在此之前点 Keep disabled。Sonnet 4.6 帮助中心写 12/17 起不再出现在 Pro、Max、Ultra 的 Claude Code 模型列表中。",
+      },
+      {
+        title: "继续跟踪：Google 12 月核心更新仍未开始；Claude Ship 积分领取截止 2027-01-15；统一 Claude 分立体验 2027-02-01 退役",
+        why: "今天查看 Google 搜索状态面板，December 2026 core update 仍只有 24 Nov 2026 的预告，唯一一条更新是预先宣布，尚未开始。https://status.search.google.com/summary",
+      },
+    ],
+    note: "窗口从 12/14 08:15（上海，UTC+8）之后起算。世界模型：本窗没有核到新模型或新论文；arXiv 接口最新的世界模型论文提交于 12/12，arXiv 新列表停在 12/14（周一）一期。脑科学：Neuron 12/14 在线发表人类 MGE 类器官生成小清蛋白快速放电中间神经元、揭示 SLC6A1 相关迁移缺陷（Crossref 记录创建于 12/14 23:39 上海），Cell 页面返回验证页，只核到预印本摘要，未列；Nature Neuroscience 同日还有一篇关于裸盖菇素持久效果的 News & Views。近失：OpenAI 12/14 20:00（上海）发表对齐负责人 Kai Chen 的《Preserving human understanding in the age of superintelligence》，属立场文章，未列。openai/math 仓库自 12/13 01:28（上海）后没有新提交。口味：Amto / Open Design 本窗没有新版本，最新 release 仍是 12/9 的 0.27.4；Loki Yan 本窗没有原创经验帖；LerSent 本窗只有一条用 Astra 6.3 复刻流体球的帖子，不是衣橱或试衣作品；Alex Groberman 本窗两条 GEO 帖都带自家 SEO Stuff 推广，其中引用 Prefer 研究的一条 11/8 已报过；kookaking 本窗发了一篇讲“仕組み化”的长文和一条字体帖，与 ThreeUI 无关。访谈：Dwarkesh 12/15 02:18（上海）新片 1:25，a16z 两条 48 秒短片，均不收；MLST 本窗只有短片。Reddit 本轮返回 403，无法读取。",
+  },
+  {
     date: "2026-12-14",
     title: "OpenAI 发布 GPT-6.3 Astra，首次直接理解音频和视频；OpenAI 公开 12 篇数学手稿，声称证明扩展黎曼猜想、abc 与 Schanuel 猜想；Meta 发布长期个人代理评测 PSIVal；密码学研究者联名要求放开模型限制",
     tldr: "窗口为 12/11 08:15 上海之后，含周末。OpenAI 于 12/12 03:11（上海）发布新旗舰 GPT-6.3 Astra：首次能直接理解视频和音频的运动与声音，Codex 与 Responses API 新增可连续工作数小时、有时超过一天的 persistent mode；855 个网站 prompt 的对比中，评审在近五分之四的比较里更偏好 6.3 做的网站。OpenAI 在 12/13 01:28（上海）向 openai/math 仓库加入 12 篇由内部模型写出的数学手稿，声称证明扩展黎曼猜想（特例即黎曼猜想）、abc 猜想和 Schanuel 猜想；MIT 的 Andrew Sutherland 与滑铁卢的 Michael Rubinstein 核验了扩展黎曼猜想的 Lean 形式化，检查全部通过，但两处都写明：Lean 陈述是否就是论文所声称的内容，是另一个问题，这些检查没有回答。Meta 于 12/12 02:06（上海）发布 PSIVal，衡量个人 AI 代理在长期目标上能否持续创造价值，37 个场景中最强模型也只通过约四分之一。密码学研究人员 12/11 发表联名声明，要求 Anthropic 和 OpenAI 收回对用前沿模型研究常用密码学安全性的新限制。待办：今天 12/14 是 Claude Design 独立站关闭日，要保留的项目须移入 Claude 或下载 ZIP。口味：Viktor Oddy 的 Protein Shake 滚动叙事站；MengTo 的 ThreeUI Cinder Flight 与 Room 07 复古未来 3D 房间；@genevieve__h 可换饰品的分层交互页；MengTo 从水墨平面图折起的 Quiet Kyoto 3D 落地页。访谈：十字路口对话 AI 安全创业者戴嘉润，63:33；a16z 的 Benedict Evans 与 Steven Sinofsky 谈今年 AI 的两处变化，55:41。",
