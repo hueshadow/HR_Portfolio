@@ -33,6 +33,120 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    date: "2026-12-16",
+    title: "Google DeepMind 发布决策模型 Gemini Decision 2；Google Flow 换上能做 60 秒多镜头视频的创作代理；Anthropic 公布内部代理团队规模化数据；阿里发布世界模型 HappyOyster 1.5；Nature Neuroscience 划出人脑皮层 11 个导航相关区域",
+    tldr: "窗口为 12/15 08:15 上海之后。Google DeepMind 于 12/15 17:55（上海）发布 Gemini Decision 2，这是不生成文字、直接给选项打概率分的决策模型，在 Artificial Analysis Decision Index 并列第一。Google 于 12/16 02:00（上海）推出重新设计的 Google Flow 创作代理，可在一个对话里规划、生成、配音配乐并剪辑最长 60 秒的多镜头视频。Anthropic Institute 于 12/16 02:36（上海）发布内部代理团队报告，到 10 月同时运行的代理约 4.3 万个，员工约 5,300 人。世界模型：阿里巴巴于 12/15 16:29（上海）发布 HappyOyster 1.5，新增实时文字指令控制，官方称最快约 1 秒生效。Nature Neuroscience 12/15 发表 Gallant 等的研究，划出人脑皮层中 11 个功能不同的导航相关区域。待办：今天 12/16 独立的 Claude Science 应用对 Pro、Max、Ultra 和 Team 停止开放；12/17 三项 Claude 变更；12/18 三个 Gemini TTS 预览模型关闭。口味：MengTo 的 Diablo 风格 2D 精灵加 3D 场景游戏；@titepommee 用 Astra 6.3 加 Three.js 做的 Yuzu Pop 互动 3D 落地页；@illyism 关于“被引用不等于被点名”的 GEO 数据分析。访谈：Latent Space 访 Harbor 的 Alex Shaw，56:35；Cognitive Revolution AM:AM 软件工厂与 AI 分子模拟，2:57:48。",
+    intel: [
+      {
+        title: "Google DeepMind 发布 Gemini Decision 2：不生成文字、直接给选项打概率分的决策模型，在 Artificial Analysis Decision Index 并列第一",
+        why: "DeepMind 官方博客 RSS 时间为 12/15 17:55（上海，UTC+8），Google 官方博客 RSS 为 12/16 05:00（上海），HN 首页 12/16 06:07（上海）收录。官方写它 “frontier on the Artificial Analysis Decision Index, up 13 points”，得分 79，并列第一；支持文本、图像、音频、视频和 PDF，端到端延迟 120–170 毫秒；价格与上一代相同，每百万输入 token $0.10，输出不计费。与逐字生成文字的模型不同，决策模型接收输入和固定问题，一步返回各选项的概率分，一次请求可对同一输入回答数百个是/否、选择题或评分题。自上月推出 Gemini Decisions API 以来已处理超过 300 亿次决策。现已在 Google AI Studio 可用，Gemini for business 为公开预览。官方列举的用途包括让代理在点击前核对屏幕状态、直接给视频帧打分、决定何时调用工具或改用更强的推理模型。",
+        sources: [
+          { label: "Google 博客", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" },
+          { label: "DeepMind 博客", url: "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/" },
+        ],
+        image: "/assets/flow/2026-12-16-gemini-decision-2.jpg",
+      },
+      {
+        title: "Google Flow 换上新的创作代理：在一个对话里规划、生成、配音配乐并剪辑最长 60 秒的多镜头视频",
+        why: "Google 官方博客 RSS 时间为 12/16 02:00（上海，UTC+8），博客日期 Dec 15, 2026。官方称新代理可以列出分镜（含参考图、故事线、影片风格），上传参考图和精确的品牌 logo，用 Lyria 生成旁白和背景音乐并让剪辑点对齐音频；能把上传的 logo 做成动效、放置不变形的品牌标识，或做动态文字、图表类解说画面；可只改某一帧、标题卡文字或旁白时间而不重做整片，成片可导出 16:9、9:16、1:1。今天起对符合条件的 Google AI Ultra 订阅者在桌面网页版开放抢先体验，2027 年初再扩大范围；预览期间代理规划和代码执行不额外收费，生成图片和视频仍按 Flow 积分计，可在设置里切回旧版 Flow。",
+        sources: [
+          { label: "Google 博客", url: "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/" },
+        ],
+        image: "/assets/flow/2026-12-16-google-flow-agent.jpg",
+      },
+      {
+        title: "Anthropic Institute 发布《Evidence from scaling agents at Anthropic》：代理数量已远超员工，代理团队越大完成任务越快",
+        why: "@AnthropicAI 帖时间为 12/16 02:36（上海，UTC+8），报告日期 Dec 15, 2026。报告写到 2026 年 10 月，Anthropic 最常用的内部代理平台同时约有 4.3 万个代理在运行，员工约 5,300 人；约四分之三的代理在 10 个以上成员的团队里工作。3 月到 10 月，相当于一个人一周以上工作量的任务，从代理产出的 4% 升到约 70%；没有明确说明的工作从 5% 升到 41%。报告用“团队规模因子”衡量更大的代理团队能让任务完成得快多少。@AnthropicAI 帖称，自 2025 年底以来 Anthropic 内部代理工作时长增加约 500 倍，中位数研究员同时使用多达 10 个代理，38% 的代理在 100 个以上成员的团队里工作，99% 的公开内部消息由代理发出或发给代理。报告还讨论了代理团队对科学发现的潜在影响及安全风险。",
+        sources: [
+          { label: "Anthropic Institute", url: "https://www.anthropic.com/institute/scaling-agents" },
+          { label: "@AnthropicAI 帖", url: "https://x.com/AnthropicAI/status/2132907661876142081" },
+        ],
+        image: "/assets/flow/2026-12-16-anthropic-agent-teams.jpg",
+      },
+      {
+        title: "世界模型：阿里巴巴发布 HappyOyster 1.5，实时生成可探索的视频世界，新增实时文字指令控制，官方称最快约 1 秒生效",
+        why: "@HappyOysterAI 首发帖时间为 12/15 16:29（上海，UTC+8），约 7,950 赞、1,780 收藏；17:30（上海）发布升级说明图；@AlibabaGroup 18:38（上海）转发确认已上线。官方图写三项升级：一是更长时长下更好的画面与动作，“3+ minutes of real-time video. Up to 720p”，动作更自然、与首帧风格更一致；二是实时文字控制与动态规划，“Direct characters, transform scenes. See your instructions take effect in as little as 1 second.”；三是改进的空间记忆与物理模拟，“3D-enhanced spatiotemporal memory keeps scenes and characters more consistent as the camera turns back.” 量子位报道称支持文本、图像和语音输入，音画同步生成。同窗论文：HiDream 的技术报告 HiDream Video（arXiv 2612.22396，12/14 提交）提出面向可交互世界的 HiDream-A1，由编程代理构建可执行环境并维护持久世界状态；JiT-World（arXiv 2612.22951）让编程代理按需搭 3D 包围盒和 NPC 程序，再由流式视频模型生成画面。",
+        sources: [
+          { label: "@HappyOysterAI 首发帖", url: "https://x.com/HappyOysterAI/status/2132754863788597630" },
+          { label: "@HappyOysterAI 升级说明", url: "https://x.com/HappyOysterAI/status/2132770138084770035" },
+          { label: "arXiv：HiDream Video", url: "https://arxiv.org/abs/2612.22396" },
+        ],
+        image: "/assets/flow/2026-12-16-happyoyster-1-5.jpg",
+      },
+      {
+        title: "Nature Neuroscience：用自然导航任务和编码模型，划出人脑皮层中 11 个功能不同的导航相关区域",
+        why: "期刊页标 Published: 15 December 2026，只给日期；Crossref 记录创建于 12/15 18:04（上海，UTC+8），在窗口内。作者为 Tianjiao Zhang、Emily X. Meschke、Jack L. Gallant，开放获取。摘要指出，以往研究提示导航相关信息广泛分布在人脑皮层，但导航网络的解剖与功能组织仍不清楚。研究用 fMRI 记录受试者在虚拟现实中完成自然导航任务时的脑活动，用 banded ridge 回归拟合高维体素编码模型（38 个特征空间、28,134 个特征），找到 11 个功能不同的皮层区域：5 个在前额叶、3 个在顶叶，另有 3 个是视觉皮层中已知的区域。每个区域表征一种独特的导航特征组合，并沿广泛分布的功能梯度组织。",
+        sources: [
+          { label: "Nature Neuroscience", url: "https://www.nature.com/articles/s41593-026-02528-1" },
+        ],
+        image: "/assets/flow/2026-12-16-natneuro-navigation.jpg",
+      },
+    ],
+    taste: [
+      {
+        title: "MengTo：Diablo 风格老派游戏，把 2D 精灵和 3D 场景混在一起，由 Astra 6.3 做出",
+        why: "12/15 15:27（上海，UTC+8），约 1,743 赞、881 收藏，12/16 01:08（上海）他又转发了一次。MengTo 写：“I wanted to mix 2D sprites and 3D scenes in an old school Diablo-inspired game. Here's the result that Astra 6.3 made.” 视频封面是俯视的暗色中世纪城镇，有灯光、烟雾和底部技能栏。属于可看的 AI 生成 3D 游戏场景成品；帖子没有说明是否为 Three.js 网页组件。",
+        sources: [
+          { label: "MengTo 帖", url: "https://x.com/MengTo/status/2132739210604171482" },
+        ],
+        image: "/assets/flow/2026-12-16-mengto-diablo-2d-3d.jpg",
+      },
+      {
+        title: "@titepommee：Yuzu Pop 互动 3D 落地页，用 GPT-6.3 Astra 加 Three.js、一句 prompt 做出，可倾斜易拉罐、拨弄水珠、摇晃浏览器让汽水喷出",
+        why: "12/16 00:12（上海，UTC+8），约 77 赞、68 收藏。作者写：“I built this interactive 3D landing page with GPT-6.3 Astra and Three.js, and it all started with one simple prompt.”，页面里可以倾斜易拉罐、拨弄水珠，甚至摇晃浏览器，像摇一罐汽水直到它喷出来。视频封面是黄色 YUZU POP! 易拉罐和橙子切片，浏览器窗口里还有口味切换。对得上 Three.js 网页 3D 与 motion 这条口味。",
+        sources: [
+          { label: "@titepommee 帖", url: "https://x.com/titepommee/status/2132871345281126519" },
+        ],
+        image: "/assets/flow/2026-12-16-titepommee-soda-3d.jpg",
+      },
+      {
+        title: "@illyism：分析 77.3 万条 AI 回答，70.9% 被引用的品牌在回答正文里完全没被提到，并给出让品牌被点名的页面改法",
+        why: "12/15 17:41（上海，UTC+8），约 38 赞、84 收藏。这是一篇 X Article，标题为 “We analyzed 773k AI answers: 70.9% of cited brands never get named (how to fix it)”。数据覆盖 ChatGPT、Perplexity、Google AI Overviews、Gemini、Copilot 等，含 620 万条原始引用，去重后为 4,534 个查询。文章称只有 7.7% 的被引用品牌在正文中获得可点击链接；Perplexity 的“幽灵引用”比例最高，为 82.7%，ChatGPT 为 71.9%。文章称域名权重主要影响能否被检索到：DR 0–29 升到 DR 85–100，只让品牌可见度增加 3.8 个百分点；而在 <title> 里写品牌名，在同一条回答内增加 13.2 个百分点。透明的 /pricing 页（+55.3 个百分点）、官方产品或文档页（+25.0）和免费计算器或工具（+14.3）更容易让 AI 在正文里点名。对得上 Alex Groberman 的 GEO / AI 搜索可见度线；作者是从业者，文章使用自家 aiseotracker 的数据。",
+        sources: [
+          { label: "@illyism 帖", url: "https://x.com/illyism/status/2132772958083162421" },
+        ],
+        image: "/assets/flow/2026-12-16-illyism-ghost-citations.jpg",
+      },
+    ],
+    interviews: [
+      {
+        title: "Latent Space：How Harbor Became the Standard for AI Agent Evals — 嘉宾 Alex Shaw（Manifest 联合创始人）",
+        why: "YouTube 发布时间 12/16 05:45（上海，UTC+8），时长 56:35。Terminal-Bench 团队联合创始人 Alex Shaw 再次做客，从 Harbor 如何成为代理评测的标准讲起，拆解一个 Harbor 任务从代理工作的沙箱到判定是否通过的验证器。简介列出的话题包括：从 SWE-bench 的单次模型调用和 diff 到 Terminal-Bench 的整台电脑；如何并行运行数百个隔离试验；当评测里的用户是另一个模型时有什么变化；在 Harbor Hub 现场演示一个数学任务；如何发现代理钻“检查钻空子”环节的空子；把“这不好”变成下一个代理可用的评分标准；Xiangning Lin 估算单个高质量评测任务成本约 3,000–10,000 美元。录制之后，Manifest 宣布 6,000 万美元种子轮并向所有人开放 Harbor Hub。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=RCHv_id4yJU" },
+        ],
+        image: "/assets/flow/2026-12-16-latentspace-harbor.jpg",
+      },
+      {
+        title: "Cognitive Revolution AM:AM：Software Factories and AI Molecular Simulation — 嘉宾段 Zach Lloyd 与 Tim Duignan",
+        why: "YouTube 发布时间 12/16 04:54（上海，UTC+8），时长 2:57:48，为直播回放。这是 Cognitive Revolution 的早间长节目，标题显示嘉宾段为软件工厂（Zach Lloyd）和 AI 分子模拟（Tim Duignan）。YouTube 页面和频道 RSS 都没有节目简介，嘉宾段细节未逐一核对。",
+        sources: [
+          { label: "YouTube", url: "https://www.youtube.com/watch?v=i8eKA2al4zI" },
+        ],
+        image: "/assets/flow/2026-12-16-cogrev-amam-software-factories.jpg",
+      },
+    ],
+    todos: [
+      {
+        title: "今天 12/16：独立的 Claude Science 应用对 Pro、Max、Ultra 和 Team 停止开放（Enterprise 到 2027-01-08）",
+        why: "Claude 官方文章写：“standalone Claude Science app will be available until December 16, 2026, on Pro, Max, Ultra, and Team plans, and until January 8, 2027, on Enterprise plans.” Claude Science 已并入 Claude 网页版和桌面版。应用里的项目、对话和文件不会被删除，但保存在安装应用的电脑或服务器上，需要在用过该应用的电脑上打开 claude.ai/move-claude-science 迁移；连过实验室机器或集群的需要重新设置。https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
+      },
+      {
+        title: "12/17：Claude Duet 在 Team 打开；Team 新版 Projects 默认打开；Pro/Max/Ultra 的 Claude Code 去掉 Sonnet 4.6",
+        why: "今天复核：Duet 更新日志仍写 “On Team plans, it turns on December 17, 2026”，Owner 可提前打开或保持关闭。Projects 帮助中心写符合条件的 Team 组织从 12/17 起默认打开新版，除非 Owner 或 Primary Owner 在此之前保持关闭。Sonnet 4.6 帮助中心写 12/17 之前仍可在 Claude Code 模型列表中选择 Sonnet 4.6，从 12/17 起不再出现；Team 和 Enterprise 不受影响。",
+      },
+      {
+        title: "12/18：Gemini API 三个 TTS 预览模型关闭",
+        why: "Gemini API 弃用页列出 gemini-3.1-flash-tts-preview、gemini-2.5-flash-preview-tts、gemini-2.5-pro-preview-tts 的关闭日期均为 December 18, 2026，建议替换为 gemini-3.8-flash-tts 或 gemini-3.8-flash-lite-tts。https://ai.google.dev/gemini-api/docs/deprecations",
+      },
+      {
+        title: "继续跟踪：Google 12 月核心更新仍未开始；Claude Ship 积分领取截止 2027-01-15；统一 Claude 分立体验 2027-02-01 退役",
+        why: "今天查看 Google 搜索状态面板，December 2026 core update 仍只有 24 Nov 2026 的预告（Information），尚未开始。https://status.search.google.com/summary 。Claude Ship 页面仍写 “Claim by January 15, 2027”；统一 Claude 帮助中心仍写 “February 1, 2027: The separate chat and Cowork experience ends.”",
+      },
+    ],
+    note: "窗口从 12/15 08:15（上海，UTC+8）之后起算。跳过 12/15 已报项。近失：OpenAI 12/16 02:00（上海）发布安全研究《Dynamic Weird Machine Programming》，讨论 AI 让原本难以稳定利用的漏洞变得可被可靠利用，涉及漏洞利用方法，只记标题不展开；Anthropic 12/16 07:43（上海）发布经济指数报告《Undercurrents》，AI 暴露度最高的四分之一行业劳动生产率年增速比其他行业多加快 6 个百分点，未见对失业和工资的明显影响；Google 12/16 02:00（上海）发布 Lyria 4 音乐模型；Claude 12/16 03:07（上海）宣布 Claude Science 并入 Claude。脑科学：Neuron 12/15 23:56（上海，Crossref）新增一篇关于 long COVID 神经炎症负担的文章，Cell 页面返回 403，未能核对类型与内容，未列。口味：Viktor Oddy 本窗只有一条用 Claude 设计 iOS 主屏小组件的帖子（12/16 02:05 上海），不是电影感网页 hero；Amto / Open Design 没有新版本，最新 release 仍是 12/9 的 0.27.4，仓库最新提交为 12/13，@OpenDesignHQ 本窗只发接入 DeepSeek-V4.1-Flash-1214 的折扣预告；Loki Yan 本窗只有回复，没有原创经验帖；LerSent 本窗原创帖是 PixVerse V7 的 60 秒视频，带推广链接，不是衣橱或试衣作品；Alex Groberman 本窗两条帖子仍围绕 “Good SEO is good GEO” 并带自家 SEO Stuff 推广，该主题 11/2 已报。访谈备选：a16z 12/15 23:30（上海）Sixth Street CEO Alan Waxman 谈 AI 基建资本强度，52:37；Cognitive Revolution 12/16 00:00（上海）Rillet 的 Stephen Hedlund 谈代理式 ERP，1:16:36。Dwarkesh 12/16 04:15（上海）新片 1:38，a16z 12/16 01:00（上海）34 秒短片，MLST 只有短片，均不收；Lex Fridman、No Priors、Brain Inspired 与中文四个频道本窗没有新长访谈。Reddit 本轮返回 403，无法读取。",
+  },
+  {
     date: "2026-12-15",
     title: "OpenAI 发布 Skydive，用语音或文字实时操作电脑；DeepSeek 更新并开源 V4.1-Flash-1214；Google 推出新 Gemini agent 并升级 Gemini Live；Meta 发布代码证明研究 Code Proof For Everybody；Nature Neuroscience 小脑抑制性神经元的电耦合",
     tldr: "窗口为 12/14 08:15 上海之后。OpenAI 于 12/15 02:00（上海）发布 Skydive：在 ChatGPT macOS 桌面应用里用语音或文字让 AI 操作电脑，官方称比现有 computer use 快 10 倍以上；同日 Google 于 01:00（上海）推出新 Gemini agent，并把 Gemini Live 升级为能边聊边办事的代理。DeepSeek 于 12/14 20:28（上海）发布并开源 DeepSeek-V4.1-Flash-1214，重点提升长程代理和 computer use，调用方式与价格不变。Meta 于 12/15 05:45（上海）发布 Code Proof For Everybody，用 Lean 里的 Hoare 逻辑让 AI 证明代码对所有输入都满足安全性质，并放出 code-proof 技能。Nature Neuroscience 12/14 发表 Reza Shadmehr 等的研究：小脑抑制性神经元之间的电耦合让它们更容易在 1 毫秒内同步放电。待办：今天 12/15 起 AI Studio 不能再选 gemini-4-argon，Lyria RealTime 关闭，Muse Ember 1.1 免费期结束。口味：Viktor Oddy 的 Smash Burger 暗色 hero；MengTo 用 Astra 6.3 在 Blender 里跑 30 小时做出的 Elden Ring 主题乐园；@ptb_games 的 Three.js 实时角色短片；Vision Pro 上 4DGS 人物实时换装的 Splat Couture。访谈：a16z 访 Reid Hoffman，59:49；Cognitive Revolution AM:AM 与安全专家 Daniel Miessler，2:50:07。",
