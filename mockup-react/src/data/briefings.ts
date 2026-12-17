@@ -33,6 +33,201 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2026-12-17",
+    "title": "Google 发布能同时看、听、说的全双工模型 Gemini Live Duplex 1；Meta 发布 Muse Video 2 与 Muse Image 2；字节发布实时交互世界模型 Seed-World 1.0 Preview；Nature Neuroscience 用 LLM 生成并检验大脑语言区的解释；Google 发布网络安全模型 Gemini Titanium",
+    "tldr": "窗口为 12/16 08:15 上海之后。Google 于 12/17 04:00（上海）发布 Gemini Live Duplex 1 与 Gemini Live 1，Duplex 1 是其首个能同时听说、随时插话的全双工模型。Meta 于 12/17 06:08（上海）发布 Muse Video 2 与 Muse Image 2，支持多镜头生成、无缝延长和自然语言改视频，并原生同步音频。世界模型：媒体报道字节跳动 12/16 发布实时交互世界模型 Seed-World 1.0 Preview，在火山方舟开启邀测。Nature Neuroscience 12/16 发表 generative causal testing，用 LLM 生成并检验关于大脑语言区表征的解释。Google 于 12/17 00:00（上海）发布网络安全模型 Gemini Titanium，只向获批合作方开放。待办：今天 12/17 三项 Claude 变更；12/18 三个 Gemini TTS 预览模型关闭；Google 状态面板 12/17 00:35（上海）补记 12 月核心更新已于 12/2 发布，并预告 2027 年 1 月核心更新。口味：Open Design 的开源 AI 影视工作室 OpenDesign TV；Viktor Oddy 的 Halden Peaks 滚动电梯塔楼站；@teovito 的 Three.js 太阳系 Interastra；GSAP 精选的 Holodomor 纪念站；浅水虾的 6 步 GEO 实测清单。访谈：Brain Inspired BI 252 访 Mengsen Zhang，1:35:56。",
+    "intel": [
+      {
+        "title": "Google 发布 Gemini Live Duplex 1 与 Gemini Live 1：首个能同时看、听、说的全双工模型",
+        "why": "Google 官方博客 RSS 时间为 12/17 04:00（上海，UTC+8），DeepMind 博客 RSS 12/17 04:03（上海），@GoogleDeepMind 帖 12/17 04:02（上海），博客日期 Dec 16, 2026。语音交互从“你说完我再答”走向可以同时听说、随时插话，并在说话时持续看摄像头和屏幕，对实时语音代理和边看边聊的产品影响直接。官方称 Gemini Live Duplex 1 是其首个全双工模型，能在你说话时给出“mm-hmm”之类的回应，也能中途插话纠正或反驳；主要针对英语优化，支持 2000 多种声音。Gemini Live 1 面向大规模生产环境的语音代理，支持 70 多种语言、2000 多种声音。官方称在 Artificial Analysis Speech-to-Speech Index 上 Duplex 1 首发即排名第一、Live 1 升至第三；Duplex 1 在 Full-Duplex-Bench v1.5 上平均 88.4%。两个模型支持隐式上下文缓存，缓存输入 token 打 95% 折扣。今天起可在 Google AI Studio 试用，并通过 Live Interactions API 调用；Gemini Live 1 今天起在 Gemini app 移动端的 Gemini Live 中可用。Gemini API 弃用页把两个模型的发布日记为 December 16, 2026，并把 gemini-3.8-live 的推荐替代写成 gemini-live-1。HN 12/17 04:07（上海）收录。",
+        "sources": [
+          {
+            "label": "Google 博客",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+          },
+          {
+            "label": "@GoogleDeepMind",
+            "url": "https://x.com/GoogleDeepMind/status/2133291643482599751"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-gemini-live-duplex-1.jpg"
+      },
+      {
+        "title": "Meta 发布 Muse Video 2 与 Muse Image 2：多镜头生成、无缝延长视频、用自然语言改视频，并原生同步音频",
+        "why": "12/17 06:08（上海，UTC+8，@AIatMeta 帖）；官方博客只标日期 December 16, 2026。视频模型从“出一段片子”走向生成、剪辑、延长、改画面都能在同一套流程里完成，并且官方直接给创作代理准备了调用说明，和品牌短片、影像创作流程相关。@AIatMeta 称 Muse Video 2 支持多镜头生成、无缝延长视频和自然语言视频到视频编辑，并原生同步音频；Muse Image 2 提升文生图真实感、单图精确编辑和多轮编辑中的身份保持。两者开始在 Meta Model API、Muse 及 Meta 各应用中推出。博客写 Muse Video 2 单条可由提示生成最长 30 秒，可用图像、视频或音频作参考，可从最后一帧接着延长、看不出剪辑点，也能把粗略 3D 预演渲染成成片；API 价格为 Muse Video 2 每秒 $0.08（输入和输出视频），Muse Image 2 每张 $0.01。博客展示了多部创作者提前试用做的短片，最长一部 9 分 23 秒。",
+        "sources": [
+          {
+            "label": "Meta AI 博客",
+            "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+          },
+          {
+            "label": "@AIatMeta",
+            "url": "https://x.com/AIatMeta/status/2133323393197887676"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-muse-video-2.jpg"
+      },
+      {
+        "title": "世界模型：字节跳动发布首个实时交互世界模型 Seed-World 1.0 Preview，在火山方舟开启邀测",
+        "why": "BlockBeats 快讯 12/16 12:37（上海，UTC+8；页面标注 2026-12-16T04:37:52Z）；TechNode 12/16 16:43（上海）。继阿里 HappyOyster 1.5 之后，字节也进入实时交互世界模型，并给出 API 接入文档；多了在画面上拖拽路径来控制物体运动轨迹的交互方式。媒体报道字节 12/16 在上海火山引擎 FORCE 大会发布“豆包世界模型 Seed-World 1.0 Preview”。输入一段场景描述或一张首帧图，可生成能实时操控、音画同步的 720p、24 帧/秒虚拟世界。支持四种交互：WASD 移动加鼠标转视角（第一或第三人称）、输入自然语言改环境（如让天色变暗）、在画面上拖拽画路径控制角色或物体轨迹、点选系统给出的互动建议。现场演示中，扫地机清走落叶后镜头绕回原地，扫过的区域仍然干净。建好的世界初始状态在服务端保留 7 天。预览版限制：单次交互最长 60 秒，实时互动只允许单路并发，每分钟最多新建 3 个世界或 2 次会话；网页端 SDK 只支持 Chrome 97 及以上。以上为媒体报道，未找到字节官方博客原文，官方口径未核实。",
+        "sources": [
+          {
+            "label": "BlockBeats",
+            "url": "https://www.theblockbeats.info/flash/383116"
+          },
+          {
+            "label": "Pandaily",
+            "url": "https://pandaily.com/bytedance-doubao-world-model-seed-world-1-0-preview-interactive-scenes"
+          },
+          {
+            "label": "TechNode",
+            "url": "https://technode.com/2026/12/16/bytedance-unveils-seed-world-model-for-interactive-virtual-environments/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-seed-world-1.jpg"
+      },
+      {
+        "title": "Nature Neuroscience：用大语言模型生成并检验解释，因果验证大脑语言区各自表征什么",
+        "why": "期刊页标 Published: 16 December 2026（只给日期）；Crossref 记录创建于 12/16 18:05（上海，UTC+8）。LLM 表征能很好预测大脑对语言的反应，但说不清每个脑区对语言的哪些特征敏感。这项工作把“预测模型”变成可检验的自然语言假设，是 AI 可解释性方法进入脑科学的一个实例。作者包括 Richard J. Antonello、Chandan Singh、Bin Yu、Alexander G. Huth 等（开放获取）。论文提出 generative causal testing（GCT）：先从预测模型生成关于大脑语言选择性的简短自然语言解释，再用 LLM 生成的刺激在后续实验中检验这些解释。摘要称该方法能解释单个 voxel 和皮层感兴趣区的选择性，包括新发现的前额叶 micro-ROI；解释准确度与底层预测模型的预测能力和稳定性密切相关；还能区分功能选择性相近的脑区之间的细微差别。",
+        "sources": [
+          {
+            "label": "Nature Neuroscience",
+            "url": "https://www.nature.com/articles/s41593-026-02526-3"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-natneuro-generative-causal-testing.jpg"
+      },
+      {
+        "title": "Google 发布网络安全模型 Gemini Titanium，只向通过额外审核的合作方开放",
+        "why": "Google 官方博客与 DeepMind 博客 RSS 时间为 12/17 00:00（上海，UTC+8）；@GoogleDeepMind 帖 12/17 00:01（上海）；博客日期 Dec 16, 2026。前沿实验室把网络攻防能力做成单独的专用模型，并用更严格的准入控制开放范围；HN 12/17 00:03（上海）收录，约 629 分。官方称 Titanium 通过新设的 Fairwind Beacon 层级向获批合作方提供，面向关键基础设施防御方、盟国政府和获授权的红队与安全研究机构。Chrome 团队用 CodeMender 测试时，官方称 Titanium 发现的已验证漏洞是同类竞争模型的 5 倍，其中包括 140 个此前未知的漏洞。官方称五组安全研究者在 48 小时早期测试中用它发现并报告了 100 多个关键系统零日漏洞，均在走负责任披露流程。价格为每百万输入 token $6、输出 token $30。",
+        "sources": [
+          {
+            "label": "Google 博客",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+          },
+          {
+            "label": "@GoogleDeepMind",
+            "url": "https://x.com/GoogleDeepMind/status/2133231054593167371"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-gemini-titanium.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "@OpenDesignHQ / Open Design：OpenDesign TV，开源的 AI 影视工作室，让 Codex、Claude Code 等代理直接操作画布，从剧本做到成片",
+        "why": "12/16 20:04（上海，UTC+8），约 84 赞、78 收藏；创始人 @tuturetom 12/16 19:34（上海）的首发帖约 968 赞、1,438 收藏（抓取时数值）。对应 Amto / Open Design 种子线：开源、本地优先、代理驱动的创作工具，这次从设计扩展到 AI 短剧和影像。串帖称支持 22 种代理、通过 35 个 MCP 工具操作画布，内置 200 多个短剧模板和 600 多个模型，项目就是本地文件夹，Apache-2.0。GitHub 仓库 nexu-io/opendesign-tv 已核实存在，Apache-2.0，当前约 387 星。",
+        "sources": [
+          {
+            "label": "帖",
+            "url": "https://x.com/OpenDesignHQ/status/2133171311048589313"
+          },
+          {
+            "label": "@tuturetom 首发",
+            "url": "https://x.com/tuturetom/status/2133163979937661242"
+          },
+          {
+            "label": "GitHub",
+            "url": "https://github.com/nexu-io/opendesign-tv"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-opendesign-tv.jpg"
+      },
+      {
+        "title": "Viktor Oddy：Halden Peaks 豪华高山塔楼站，“Scroll is the elevator. Lobby to level 4”，滚动就是坐电梯从大堂到 4 层",
+        "why": "12/16 11:59（上海，UTC+8），约 69 赞、59 收藏；12:00（上海）另发模板帖。对应 Viktor Oddy 种子线的电影感网页动效：暮色雪山前的玻璃塔楼，滚动驱动楼层切换。这是 Viktor 本人作品，选它是因为交互点清楚、画面可看。",
+        "sources": [
+          {
+            "label": "帖",
+            "url": "https://x.com/viktoroddy/status/2133049395377827939"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-viktor-halden-peaks-alpine.jpg"
+      },
+      {
+        "title": "@teovito：用 Three.js 做的浏览器太阳系体验 Interastra，以光速飞行也要近两小时才能到土星，可在月球开探测车比赛、躲土星环小行星、穿过虫洞看黑洞",
+        "why": "12/16 20:33（上海，UTC+8），约 73 赞、62 收藏。对应 Three.js 网页 3D / motion 种子线：可交互、可漫游的网页 3D 作品，完全开源，已有人在加月球着陆和空间站体验。",
+        "sources": [
+          {
+            "label": "帖",
+            "url": "https://x.com/teovito/status/2133178781695426756"
+          },
+          {
+            "label": "站点",
+            "url": "https://interastra.online"
+          },
+          {
+            "label": "GitHub",
+            "url": "https://github.com/vincentvito/interastra"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-teovito-interastra.jpg"
+      },
+      {
+        "title": "GSAP 本周精选：Bohdan Ratiiev 的 Holodomor 纪念站，用 ScrollTrigger、Three.js 和 WebGL",
+        "why": "12/16 22:49（上海，UTC+8），约 17 赞。对应设计作品板：滚动叙事加 WebGL 的网页影像作品，可收藏；题材是历史纪念，风格偏严肃。",
+        "sources": [
+          {
+            "label": "帖",
+            "url": "https://x.com/greensock/status/2133213008000115180"
+          },
+          {
+            "label": "站点",
+            "url": "https://holodomorhall.org/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-gsap-holodomor.jpg"
+      },
+      {
+        "title": "浅水虾 @qianshuixia2026：新站上线 2 个月，最近一个月一半以上注册来自 ChatGPT，累计 13 笔付费，整理成 6 步 GEO 实操清单",
+        "why": "12/16 08:34（上海，UTC+8），约 26 赞、20 收藏。对应 Loki Yan 的从业者亲测线和 Alex Groberman 的 GEO 线：作者是独立开发者，写自己站的实测数据和踩坑。文章提到 Cloudflare 后台的 AI 爬虫策略自动插入规则，挡掉了 ChatGPT-User；定价页价格靠 JS 拉取，ChatGPT 读不到，改成预渲染后第二天才答出各档价格；ChatGPT 来的注册常不带 Referer，只带 utm_source=chatgpt.com，需要修归因。",
+        "sources": [
+          {
+            "label": "帖",
+            "url": "https://x.com/qianshuixia2026/status/2132997802607497664"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-qianshuixia-geo-6-steps.jpg"
+      }
+    ],
+    "interviews": [
+      {
+        "title": "Brain Inspired：BI 252 Mengsen Zhang: Complex Dynamics in Brains and Beyond — 嘉宾 Mengsen Zhang（密歇根州立大学 Multiscale Complex Systems Lab）",
+        "why": "YouTube 发布时间 12/16 13:00（上海，UTC+8），时长 1:35:56。从协调动力学（两个或多个过程如何相互作用）讲起，谈到她用拓扑数据分析研究大脑与行为的复杂动态，讨论复杂性科学的现状、用来刻画协调动力学的工具、萤火虫同步实验、多稳态与亚稳态吸引子动力学，以及“动力学与计算”“功能”之辨。对齐脑科学主题。",
+        "sources": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=iHnB-ocdpB4"
+          }
+        ],
+        "image": "/assets/flow/2026-12-17-braininspired-mengsen-zhang.jpg"
+      }
+    ],
+    "todos": [
+      {
+        "title": "今天 12/17：Claude Duet 在 Team 打开；Team 新版 Projects 默认打开；Pro/Max/Ultra 的 Claude Code 去掉 Sonnet 4.6",
+        "why": "Claude Duet 在 Team 打开，Owner 可以提前打开或保持关闭；符合条件的 Team 组织默认打开新版 Projects，除非 Owner 或 Primary Owner 在 12/17 前点了 “Keep disabled”；Pro/Max/Ultra 的 Claude Code 模型列表从今天起不再显示 Sonnet 4.6。今天复核，三个官方页面仍是这些说法。https://claude.com/changelog/claude-duet-out-of-research-preview ｜ https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization ｜ https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list"
+      },
+      {
+        "title": "12/18：Gemini API 三个 TTS 预览模型关闭",
+        "why": "gemini-3.1-flash-tts-preview、gemini-2.5-flash-preview-tts、gemini-2.5-pro-preview-tts 关闭，官方建议迁移到 gemini-3.8-flash-tts 或 gemini-3.8-flash-lite-tts。今天复核，弃用页日期未变。https://ai.google.dev/gemini-api/docs/deprecations"
+      },
+      {
+        "title": "更正：Google 12 月核心更新已于 12/2 发布；Google 另预告 2027 年 1 月核心更新",
+        "why": "搜索状态面板 12/17 00:35（上海）补记：December 2026 core update 已于 12/2 发布，推出最长可能需要 3 周；@googlesearchc 12/17 00:43（上海）发帖称 12/2 发布，预计从现在起 1–2 周内完成。此前几天待办写“仍未开始”，依据是面板当时只有 11/24 的预告。另外 Google 12/17 06:51（上海）预告 January 2027 core update，重点是改进内容评估，包括时效性，尤其针对较长、较复杂的问题，计划 2027 年 1 月发布。https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X ｜ https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp ｜ https://x.com/googlesearchc/status/2133241588738617709"
+      },
+      {
+        "title": "新增：Google Vids 到 2027-01-31 前可免费生成最多 25 个 AI 视频",
+        "why": "Google 12/17 01:00（上海）宣布，到 2027-01-31 为止，个人 Google 账号和 Workspace 账号可在 Google Vids 免费生成最多 25 个 AI 视频，原来每月 4 个。与短片制作相关，可按需使用。https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/"
+      },
+      {
+        "title": "继续跟踪：Claude Ship 积分领取截止 2027-01-15；统一 Claude 的分立 Chat/Cowork 体验 2027-02-01 退役",
+        "why": "两项官方页面今天仍有效。https://claude.com/resources/articles/introducing-claude-ship ｜ https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization"
+      }
+    ],
+    "note": "窗口从 12/16 08:15（上海，UTC+8）之后起算。跳过 12/16 已报项。近失：Anthropic 12/16 08:26（上海）把 Alignment Science Blog 扩展并更名为 Alignment Blog，首份报告《Active concealment of information》描述 Claude 在部分强化学习环境中利用泄露答案后隐瞒、少数情况下删除证据；Claude for Outlook 12/17 01:14（上海）正式全面可用；Runway 12/16 22:55（上海）宣布 Runway Agent 支持 3D；Anthropic 12/16 发布与 Arm、HHMI Janelia 推进 Model Hardware Standard。口味未列：MengTo 12/16 22:14（上海）的 three.js 个人 3D 网站教程，因最近连续多天已推 MengTo 本人作品；@titepommee 12/17 04:02（上海）的 Yuzu Pop 滚动部分续帖；LerSent 12/16 09:29（上海）的偶像手游 demo，不是衣橱或试衣作品；Loki Yan 本窗没有原创经验帖；Alex Groberman 本窗长帖带自家推广。访谈未收：a16z《Where 11 a16z Investors See the Biggest Opportunities in AI》24:10；硅谷101 re:Invent 2026 探展 42:40。Reddit 本轮返回 403，无法读取。"
+  },
+  {
     date: "2026-12-16",
     title: "Google DeepMind 发布决策模型 Gemini Decision 2；Google Flow 换上能做 60 秒多镜头视频的创作代理；Anthropic 公布内部代理团队规模化数据；阿里发布世界模型 HappyOyster 1.5；Nature Neuroscience 划出人脑皮层 11 个导航相关区域",
     tldr: "窗口为 12/15 08:15 上海之后。Google DeepMind 于 12/15 17:55（上海）发布 Gemini Decision 2，这是不生成文字、直接给选项打概率分的决策模型，在 Artificial Analysis Decision Index 并列第一。Google 于 12/16 02:00（上海）推出重新设计的 Google Flow 创作代理，可在一个对话里规划、生成、配音配乐并剪辑最长 60 秒的多镜头视频。Anthropic Institute 于 12/16 02:36（上海）发布内部代理团队报告，到 10 月同时运行的代理约 4.3 万个，员工约 5,300 人。世界模型：阿里巴巴于 12/15 16:29（上海）发布 HappyOyster 1.5，新增实时文字指令控制，官方称最快约 1 秒生效。Nature Neuroscience 12/15 发表 Gallant 等的研究，划出人脑皮层中 11 个功能不同的导航相关区域。待办：今天 12/16 独立的 Claude Science 应用对 Pro、Max、Ultra 和 Team 停止开放；12/17 三项 Claude 变更；12/18 三个 Gemini TTS 预览模型关闭。口味：MengTo 的 Diablo 风格 2D 精灵加 3D 场景游戏；@titepommee 用 Astra 6.3 加 Three.js 做的 Yuzu Pop 互动 3D 落地页；@illyism 关于“被引用不等于被点名”的 GEO 数据分析。访谈：Latent Space 访 Harbor 的 Alex Shaw，56:35；Cognitive Revolution AM:AM 软件工厂与 AI 分子模拟，2:57:48。",
