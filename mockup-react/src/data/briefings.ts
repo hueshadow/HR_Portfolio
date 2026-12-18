@@ -33,6 +33,169 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2026-12-18",
+    "title": "Anthropic 发布 Claude Conjectures 与 1 亿美元科研基金；Mistral 联合 NVIDIA 发布 Mistral 5 Nano/Flash（NemoChonks）；NVIDIA GenAIR 开源 16fps 世界模型蒸馏框架 Causal PDD；DeepMind 开源医疗多模态检索模型 EmbeddingGemma；Nature Neuroscience 发表儿童精准脑网络图谱",
+    "tldr": "窗口为 12/17 08:15 上海之后。Anthropic 12/18 01:21（上海）发布 Claude Conjectures，公开首批数百条 Claude 挖掘的分子生物学候选发现并提供最高 1 亿美元湿实验资助。Mistral 12/18 02:26（上海）联合 NVIDIA 发布开源权重预览版 Mistral 5 Nano（95B/7B 激活，单卡/DGX Spark 可跑）与 Flash（422B/24B 激活，AA Index 40.4）。世界模型：NVIDIA GenAIR 发布开源蒸馏框架 FastGen-Causal PDD，4 步流式学生单卡 16 fps，30 秒峰值显存降 72%，WBench 导航开源第一。DeepMind 12/18 01:00（上海）开源基于 Gemma 4 的 EmbeddingGemma for Biomedicine。Nature Neuroscience 12/17 发表儿童精准 fMRI 脑网络图谱（12 名 8–12 岁儿童，约 45 分钟数据信度达 0.9，个体差异最大区在联合皮层）。待办更正：核对 Google 官方弃用表，三个 Gemini TTS 预览模型关停日已延至 2027-01-30（非今天 12/18）；Claude Code 桌面端上线运行中不中断对话回复。口味：Viktor Oddy 单文件开源可走入 3D 店铺站；MengTo Three.js《艾尔登法环》主题乐园；Higgsfield Endless TV 实时生成频道；LerSent 3D 偶像音游；Alex Groberman 拆解 Google AI 搜索社媒点击与引用率数据。访谈：本窗看单无 45 分钟以上对齐主题的新长访谈。",
+    "intel": [
+      {
+        "title": "Anthropic 发布 Claude Conjectures：公开数百条 Claude 挖掘的分子生物学候选发现，并设最高 1 亿美元资助基金",
+        "why": "12/18 01:21（上海，@AnthropicAI 帖；官方页日期 Dec 17, 2026）。过去两个月 Anthropic 分子生物学团队用多组 Claude Agent 扫描公开基因组数据，产出数万条候选发现；今日开放首批数百条（附完整证据链），并设立最高 1 亿美元资助计划供外部科学家做湿实验验证。AI for Science 从单点展示进入规模化假说库 + 科研资助闭环。",
+        "sources": [
+          {
+            "label": "Anthropic Conjectures",
+            "url": "https://www.anthropic.com/conjectures"
+          },
+          {
+            "label": "X @AnthropicAI",
+            "url": "https://x.com/AnthropicAI/status/2133613460378243115"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-anthropic-claude-conjectures.jpg"
+      },
+      {
+        "title": "Mistral 联合 NVIDIA 发布 Mistral 5 Nano 与 Flash（NemoChonks）开源权重预览版",
+        "why": "12/18 02:26（上海，@MistralAI 帖；官方博客日期 Dec 17, 2026）。与 NVIDIA Nemotron Coalition 联合预训练、Mistral 后训练，主打同体量最高智能密度。Nano 为 95B 总参 / 7B 激活，单张 Hopper GPU 甚至桌面级 DGX Spark 可跑，已放 MXFP4 磁力链接；Flash 为 422B 总参 / 24B 激活，AA Intelligence Index 40.4，官方称以小得多的体量对标 DeepSeek / GLM / Qwen 最新开源旗舰，在 Agent 网络防御与漏洞修补测试表现突出。",
+        "sources": [
+          {
+            "label": "Mistral 5 博客",
+            "url": "https://mistral.ai/news/mistral-5"
+          },
+          {
+            "label": "X @MistralAI",
+            "url": "https://x.com/MistralAI/status/2133629913743663493"
+          },
+          {
+            "label": "X @nvidia",
+            "url": "https://x.com/nvidia/status/2133634176046014569"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-mistral-5-nemochonks.jpg"
+      },
+      {
+        "title": "NVIDIA GenAIR 发布开源世界模型蒸馏框架 FastGen-Causal PDD：单卡 16 fps 流式生成，WBench 导航开源第一",
+        "why": "12/18 03:53 / 05:25（上海，@julberner 与 @cxlclb 帖）。针对少步数自回归视频/世界模型“提速必掉多样性”的痛点，Causal PDD 用双教师单阶段蒸馏出 4 步流式学生模型，单 GPU 实现 16 fps 实时流式生成，30 秒长生成峰值显存下降 72%，并在 WBench 导航榜拿到开源世界模型第一，对实时交互世界模型与生成式渲染器有直接工程价值。",
+        "sources": [
+          {
+            "label": "NVIDIA Research",
+            "url": "https://research.nvidia.com/labs/genair/causal-pdd/"
+          },
+          {
+            "label": "X @cxlclb",
+            "url": "https://x.com/cxlclb/status/2133674863550505045"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-nvidia-causal-pdd.jpg"
+      },
+      {
+        "title": "Google DeepMind 开源 EmbeddingGemma for Biomedicine（基于 Gemma 4）",
+        "why": "12/18 01:00（上海，@GoogleDeepMind 帖）。面向医疗与生命科学应用的开源多模态检索嵌入模型，可把 X 光片、临床笔记和诊疗指南映射到同一向量空间，并支持在医院或企业安全内网本地部署，避免敏感病历外传。",
+        "sources": [
+          {
+            "label": "X @GoogleDeepMind",
+            "url": "https://x.com/GoogleDeepMind/status/2133608262620561906"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-embeddinggemma-biomedicine.jpg"
+      },
+      {
+        "title": "Nature Neuroscience 发表儿童精准功能磁共振脑网络图谱：个体差异最大区在联合皮层",
+        "why": "发表日期 2026-12-17（Nature Neuroscience 开放获取 Resource）。团队对 12 名 8–12 岁儿童每人进行 3–12 次精准 fMRI 扫描，证明约 45 分钟数据即可将个体内功能连接信度拉到 0.9（显著高于常规短时扫描）。结果显示儿童已共享核心功能网络拓扑，且个体间差异最大区域集中在联合皮层（association regions），与成人规律一致。",
+        "sources": [
+          {
+            "label": "Nature Neuroscience",
+            "url": "https://www.nature.com/articles/s41593-026-02494-8"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-natneuro-pediatric-precision-fmri.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "Viktor Oddy：开源单文件可走入的 3D 店铺网站（MIT，纯 HTML 无框架）",
+        "why": "12/17 19:31（上海）。正中 Viktor Oddy Web Motion 种子线：先展示微型 3D 场景模型，一键走入室内，访客可用 WASD 漫游、带小地图、亲自开关灯和开门、不离开房间直接加购，适用烘焙店/酒店/展厅等。整站压缩成单个无框架 HTML 文件并以 MIT 协议开源。",
+        "sources": [
+          {
+            "label": "X @viktoroddy",
+            "url": "https://x.com/viktoroddy/status/2133525502791131641"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-viktor-walkable-3d-site.jpg"
+      },
+      {
+        "title": "MengTo：纯浏览器 Three.js 渲染的《艾尔登法环》主题乐园（Astra 6.3 + 3 Subagent 迭代 3 天）",
+        "why": "12/18 00:53（上海）。非 Blender 预渲染，全浏览器实时 Three.js 渲染，用 Astra 6.3 搭配 3 个 Subagent 持续打磨 3 天，展示多 Agent 协作构建大型交互式 3D 网页场景的完成度上限。",
+        "sources": [
+          {
+            "label": "X @MengTo",
+            "url": "https://x.com/MengTo/status/2133606403705393402"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-mengto-threejs-elden-ring.jpg"
+      },
+      {
+        "title": "Higgsfield Endless TV：基于 Muse Video 2 的 24 小时实时生成无限频道（$0.04/秒）",
+        "why": "12/18 03:45（上海）。把昨天刚发布的 Meta Muse Video 2 推向“永不停播的实时生成动画/剧集流”形态，官方称 $0.04/秒成本已能支撑全天候实时播流，并开始探索全 AI 频道里的原生商品植入。",
+        "sources": [
+          {
+            "label": "X @higgsfield_ai",
+            "url": "https://x.com/higgsfield_ai/status/2133649856694833624"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-higgsfield-endless-tv.jpg"
+      },
+      {
+        "title": "LerSent：Astra 6.3 + Tripo 做的 3D 偶像音游（AI 听音频自动打谱，录屏+实拍同步）",
+        "why": "12/17 10:32（上海）。正中 LerSent 3D 角色互动种子线：Tripo 出 3D 资产、Astra 6.3 识别音乐音频自动编谱并驱动交互，录屏与实拍同步展示，是典型的“个人惊艳级”可落地小作品。",
+        "sources": [
+          {
+            "label": "X @LerSentAI",
+            "url": "https://x.com/LerSentAI/status/2133389927710908778"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-lersent-3d-idol-rhythm.jpg"
+      },
+      {
+        "title": "Alex Groberman：Google 新增 AI 搜索社媒点击与答案引用率数据",
+        "why": "12/17 22:16（上海）。正中 Alex Groberman GEO 种子线：Google 开始展示 TikTok、Instagram、X、YouTube 内容从 AI 搜索获得的点击量，以及网站在特定搜索组里被 AI 答案引用与遗漏的频次，是 2027 年前最关键的 GEO 归因指标之一。",
+        "sources": [
+          {
+            "label": "X @alexgroberman",
+            "url": "https://x.com/alexgroberman/status/2133566945064812821"
+          }
+        ],
+        "image": "/assets/flow/2026-12-18-alex-groberman-google-ai-clicks.jpg"
+      }
+    ],
+    "interviews": [],
+    "todos": [
+      {
+        "title": "更正 / 延期：三个 Gemini TTS 预览模型关停日已延至 2027-01-30（非今天 12/18）",
+        "why": "核对 Google 官方弃用页，gemini-3.1-flash-tts-preview、gemini-2.5-flash-preview-tts 与 gemini-2.5-pro-preview-tts 的关停日期现均标注为 January 30, 2027，建议在 1 月底前迁移至 gemini-3.8-flash-tts 或 gemini-3.8-flash-lite-tts。",
+        "sources": [
+          {
+            "label": "Gemini API Deprecations",
+            "url": "https://ai.google.dev/gemini-api/docs/deprecations"
+          }
+        ]
+      },
+      {
+        "title": "更新 Claude Code 桌面端，并参考官方长会话仓库最佳实践",
+        "why": "12/18 04:13（上海）@ClaudeDevs 推出桌面端“边跑边聊”（任务运行中可直接追问或加需求而不中断当前工作）；同日发布长会话仓库配置指南，适合对照优化自己的 Agent 项目。",
+        "sources": [
+          {
+            "label": "X @ClaudeDevs",
+            "url": "https://x.com/ClaudeDevs/status/2133656801111679125"
+          },
+          {
+            "label": "Claude Code 长会话指南",
+            "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+          }
+        ]
+      }
+    ],
+    "note": "本窗（12/17 08:15 上海之后）看单内无 45 分钟以上对齐 AI / 设计 / 世界模型 / 脑科学的新长访谈（Dwarkesh 12/17 所发为 1:49 短切片；a16z 12/18 所发 52:21 为 VC 基金规模访谈，非主线）。"
+  },
+  {
     "date": "2026-12-17",
     "title": "Google 发布能同时看、听、说的全双工模型 Gemini Live Duplex 1；Meta 发布 Muse Video 2 与 Muse Image 2；字节发布实时交互世界模型 Seed-World 1.0 Preview；Nature Neuroscience 用 LLM 生成并检验大脑语言区的解释；Google 发布网络安全模型 Gemini Titanium",
     "tldr": "窗口为 12/16 08:15 上海之后。Google 于 12/17 04:00（上海）发布 Gemini Live Duplex 1 与 Gemini Live 1，Duplex 1 是其首个能同时听说、随时插话的全双工模型。Meta 于 12/17 06:08（上海）发布 Muse Video 2 与 Muse Image 2，支持多镜头生成、无缝延长和自然语言改视频，并原生同步音频。世界模型：媒体报道字节跳动 12/16 发布实时交互世界模型 Seed-World 1.0 Preview，在火山方舟开启邀测。Nature Neuroscience 12/16 发表 generative causal testing，用 LLM 生成并检验关于大脑语言区表征的解释。Google 于 12/17 00:00（上海）发布网络安全模型 Gemini Titanium，只向获批合作方开放。待办：今天 12/17 三项 Claude 变更；12/18 三个 Gemini TTS 预览模型关闭；Google 状态面板 12/17 00:35（上海）补记 12 月核心更新已于 12/2 发布，并预告 2027 年 1 月核心更新。口味：Open Design 的开源 AI 影视工作室 OpenDesign TV；Viktor Oddy 的 Halden Peaks 滚动电梯塔楼站；@teovito 的 Three.js 太阳系 Interastra；GSAP 精选的 Holodomor 纪念站；浅水虾的 6 步 GEO 实测清单。访谈：Brain Inspired BI 252 访 Mengsen Zhang，1:35:56。",
