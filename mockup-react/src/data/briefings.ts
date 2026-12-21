@@ -33,6 +33,215 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2026-12-21",
+    "title": "Meta 开源 30B 本地 Agentic 模型 Muse Glimmer 1.5；Google 全球推出 Gemini Helium；OpenAI×Etched 28 小时写出 97% 理论上限 Kimi-K3 MLA 内核；Anthropic FlashProve 提速 30 倍；NVIDIA 开源人形基础模型 SuperSONIC；Neuron 探讨虚拟 AI 群体与社会神经科学",
+    "tldr": "窗口为 12/18 08:15 上海之后（含周末）。Meta 12/19 05:16（上海）以 Apache 2.0 开源 30B 本地多模态代理模型 Muse Glimmer 1.5（1M 上下文、视频输入、NVFP4/INT4 与 muse-inference，单消费级 GPU 可跑）。Google 12/19 00:35（上海）全球推出面向高并发与并行 subagent 的快模型 Gemini Helium。OpenAI 12/19 06:30（上海）公布与 Etched 合作：模型在训练数据外的定制芯片上 28 小时从零写出并优化 Kimi-K3 MLA 内核至预估上限的 97%。Anthropic 12/19 01:59（上海）升级开源可验证推理原型 FlashProve，提速最高 30 倍且支持隐藏架构与护栏证明。具身/物理世界：NVIDIA 12/19 01:56（上海）发布并将全面开源人形通用基础模型 SuperSONIC（单 RGB 策略直出真实建筑）。脑科学：Cell Press《Neuron》发表 Evan S. Schaffer 等人新文，探讨用虚拟 AI 智能体群体研究社会神经科学机制（附注：OpenAI 另释出 BSD 秩猜想预印本、NVIDIA 开源电脑代理五重外部控制框架 NOCA）。口味：MengTo 七天开源等距 ARPG Skills；Higgsfield Arena Zero 2（Seedance 2.6 + Claude MCP 开源产线）；Viktor Oddy Seedance 2.6 滚动食品动效；LerSent 亲密性 + 4px 间距 UI 提示词；Alex Groberman 拆解 GPT-6.3 Astra 多轮追搜与 AI Agent 网页可读性。长访谈：Lex Fridman #507 专访 Claude Code 负责人 Boris Cherny 与平台工程负责人 Katelyn Lesse（2h23m+）。",
+    "intel": [
+      {
+        "title": "Meta 开源 30B 本地 Agentic 模型 Muse Glimmer 1.5（Apache 2.0，单消费级 GPU 可跑）",
+        "why": "12/19 05:16（上海，@AIatMeta，♥16,785）。30B 稠密开源权重模型，从 Muse Wonder 蒸馏，新增视频输入、1,048,576 token 上下文与 NVFP4/INT4 量化检查点，配套开源本地推理包 muse-inference。可在受支持的 Mac/PC 单消费级 GPU 上跑出接近数百 B 级别的编码与多步代理能力，大幅拉高本地可部署代理上限。",
+        "sources": [
+          {
+            "label": "Meta Research Blog",
+            "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+          },
+          {
+            "label": "Meta Dev Docs",
+            "url": "https://dev.meta.ai/docs/muse-glimmer.md"
+          },
+          {
+            "label": "X @AIatMeta",
+            "url": "https://x.com/AIatMeta/status/2134035004175028414"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-meta-muse-glimmer-1-5.jpg"
+      },
+      {
+        "title": "Google 全球推出 Gemini Helium：面向高并发、并行 Subagent 与低延迟任务的新一代快模型",
+        "why": "12/19 00:35（上海，@GeminiApp / @GoogleAI；Google Blog 12/19 00:00 UTC+8）。在 Gemini Hydrogen 基础上进一步压低延迟与成本，主打高吞吐工作流、并行子代理（DeepMind 演示在 Antigravity 中开 25 个 Helium subagent 玩游戏找 bug 给 Neon 修复）与浏览器多步日常任务，已面向全球用户与开发者推送。",
+        "sources": [
+          {
+            "label": "Google Blog",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+          },
+          {
+            "label": "X @GoogleAI",
+            "url": "https://x.com/GoogleAI/status/2133964671229026316"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-google-gemini-helium.jpg"
+      },
+      {
+        "title": "OpenAI 联合 Etched：AI 在训练数据外的定制芯片上 28 小时从零写出 97% 理论上限性能的 Kimi-K3 MLA 内核",
+        "why": "12/19 06:30（上海，@OpenAI，♥6,744）。OpenAI 模型在完全未出现在训练数据中的 Etched 定制 ASIC 架构上，从零编写并优化 Kimi-K3 MLA 推理内核，28 小时达到预估性能上限的 97%。AI 开始直接反哺异构芯片底层算子工程，有望大幅压缩新硬件跑通前沿模型的软件周期。",
+        "sources": [
+          {
+            "label": "OpenAI Blog",
+            "url": "https://openai.com/index/faster-inference-with-etched/"
+          },
+          {
+            "label": "X @OpenAI",
+            "url": "https://x.com/OpenAI/status/2134053666172940345"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-openai-etched-mla-kernel.jpg"
+      },
+      {
+        "title": "Anthropic 升级可验证推理原型 FlashProve：效率最高提升 30 倍，支持隐藏架构并证明安全护栏已执行",
+        "why": "12/19 01:59（上海，@AnthropicAI，♥5,174）。开源可验证推理（provable inference）原型重大更新：证明器提速最高 30 倍、支持更长上下文、可向调用方证明服务商确实运行了所承诺的模型且开启了安全护栏，同时隐藏模型内部架构，并向浮点级密码学证明推进。",
+        "sources": [
+          {
+            "label": "Anthropic Research",
+            "url": "https://www.anthropic.com/research/progress-on-flashprove"
+          },
+          {
+            "label": "X @AnthropicAI",
+            "url": "https://x.com/AnthropicAI/status/2133985631860846733"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-anthropic-flashprove.jpg"
+      },
+      {
+        "title": "具身/物理世界：NVIDIA 发布并将全面开源人形通用基础模型 SuperSONIC（单 RGB 策略直出真实建筑）",
+        "why": "12/19 01:56（上海，@zhengyiluo / @DrJimFan）。NVIDIA GEAR 团队推出面向人形机器人的统一基础模型 SuperSONIC：单 RGB 视觉-语言策略把爬楼梯、杂乱环境导航、地面捡筷子、开关门抽屉等全身运动与精细操作统一到同一运动-意图 token 潜在空间，公开桥接 System 2（Astra）与高频 System 0 控制的配方，宣布全面开源。",
+        "sources": [
+          {
+            "label": "SuperSONIC Project",
+            "url": "https://nvlabs.github.io/SuperSONIC/"
+          },
+          {
+            "label": "X @zhengyiluo",
+            "url": "https://x.com/zhengyiluo/status/2133984763841241525"
+          },
+          {
+            "label": "X @DrJimFan",
+            "url": "https://x.com/DrJimFan/status/2134010475092566277"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-nvidia-supersonic-humanoid.jpg"
+      },
+      {
+        "title": "脑科学：Cell Press《Neuron》发表 Evan S. Schaffer 等人新文——用虚拟 AI 智能体群体探索社会神经科学机制",
+        "why": "12/19 00:05（上海，@NeuroCellPress 推介）。文章探讨如何用虚拟 AI 智能体群体作为可控实验平台，逆向拆解真实生物体在社会交互中的神经计算机制，打通多智能体仿真与社会神经科学。（附注：OpenAI openai/math 12/20 09:23 另释出椭圆曲线 BSD 秩猜想预印本；NVIDIA 12/20 06:43 另开源电脑代理五重外部控制框架 NOCA。）",
+        "sources": [
+          {
+            "label": "Neuron (Cell Press)",
+            "url": "https://www.cell.com/neuron/fulltext/S0896-6273(26)00890-1"
+          },
+          {
+            "label": "X @NeuroCellPress",
+            "url": "https://x.com/NeuroCellPress/status/2133956835845489056"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-neuron-social-ai-agents.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "MengTo：用 Astra 6.3 + Muse Video 2 转 Three.js + Tripo3D 七天手搓开源等距视角 ARPG",
+        "why": "12/19 20:03（上海，♥3,074）。Agent 可复用的 Three.js 3D/动效组件 + 开源 Skills 线：法术特效直接由 Muse Video 2 转成 Three.js，角色用 Tripo3D 生成，作者已把整套游戏构建 Skills 开源在 GitHub，可直接喂给编程 Agent 复用。",
+        "sources": [
+          {
+            "label": "X @MengTo",
+            "url": "https://x.com/MengTo/status/2134258391199690925"
+          },
+          {
+            "label": "GitHub MengTo/Skills",
+            "url": "https://github.com/MengTo/Skills#alderford-game-skills"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-mengto-isometric-arpg.jpg"
+      },
+      {
+        "title": "Higgsfield Arena Zero 2：首部基于 Seedance 2.6 的 AI 短片，开源 Claude + MCP 逐条 Prompt 产线",
+        "why": "12/19 05:06（上海，♥1,039）。AI 电影感短片 + 可复用产线：累计 39,934 次生成、7,314,632 积分，Claude 负责拆剧本、核对参考图并通过 Higgsfield MCP 自动生成镜头，官方开源前 5 分钟逐条 prompt 流程。",
+        "sources": [
+          {
+            "label": "X @higgsfield_ai",
+            "url": "https://x.com/higgsfield_ai/status/2134032667264131125"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-higgsfield-arena-zero-2.jpg"
+      },
+      {
+        "title": "Viktor Oddy：Seedance 2.6 + Claude 单人做出“万元级”滚动驱动食品动效页（滚屏烤面包 / 淋酱开椰子）",
+        "why": "12/19 12:19（♥214）与 12/20 01:08（♥136，上海）。延续 Viktor Oddy 电影感网页滚动动效种子线：无相机、无剧组、无烤箱，Seedance 2.6 生成物理级连续素材，Claude 直接封装成随滚动精准推进的交互落地页。",
+        "sources": [
+          {
+            "label": "X @viktoroddy (Coconut/Sauce)",
+            "url": "https://x.com/viktoroddy/status/2134335144823783468"
+          },
+          {
+            "label": "X @viktoroddy (Bread)",
+            "url": "https://x.com/viktoroddy/status/2134141599311712385"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-viktor-seedance-scroll.jpg"
+      },
+      {
+        "title": "LerSent：一句拿来即用的“亲密性原则 + 4px 间距系统”提示词，专治 AI 生成 UI 不规整",
+        "why": "12/20 13:37（上海，♥125）。反 AI slop + 从业者亲测能立刻用的个人经验：明确要求按亲密性原则分组、建立 4/8/12/16/24/32/48px 阶梯、保证组内间距小于组间间距并锁定既有视觉风格与交互，避免 AI 乱重构。",
+        "sources": [
+          {
+            "label": "X @LerSentAI",
+            "url": "https://x.com/LerSentAI/status/2134523634383302806"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-lersent-4px-proximity-prompt.jpg"
+      },
+      {
+        "title": "Alex Groberman：拆解 OpenAI 官方文档里 GPT-6.3 Astra 的多轮改写检索与商业引用机制",
+        "why": "12/20 00:46（上海，♥54）。GEO / AI 搜索分发线：引用 OpenAI 内部数据（每周超 17 亿次零售电商对话、43% 涉及对比评估）与官方文档说明——GPT-6.3 Astra 会边读结果边细化追搜，中小垂直品牌在细分决策问答上比传统大词更有机会拿到引用；同日 22:55 另发 AI Agent 网页可读性 30 项自检清单。",
+        "sources": [
+          {
+            "label": "X @alexgroberman (Astra Search)",
+            "url": "https://x.com/alexgroberman/status/2134329627695087881"
+          },
+          {
+            "label": "X @alexgroberman (Agent Readability)",
+            "url": "https://x.com/alexgroberman/status/2134664115717341361"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-alex-groberman-astra-geo.jpg"
+      }
+    ],
+    "interviews": [
+      {
+        "title": "Lex Fridman Podcast #507：专访 Claude Code 负责人 Boris Cherny 与 Claude 平台工程负责人 Katelyn Lesse（2h23m+）",
+        "why": "12/21 05:24（上海，YouTube / @lexfridman）。两位 Anthropic 核心一线工程负责人长谈 Claude、Claude Code、AI Agents 与编程范式演进，覆盖真实工程实践与前沿代理工作流，附完整文字实录。",
+        "sources": [
+          {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/watch?v=Ghu6Od2nCuA"
+          },
+          {
+            "label": "Transcript",
+            "url": "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript/"
+          },
+          {
+            "label": "X @lexfridman",
+            "url": "https://x.com/lexfridman/status/2134763065577017570"
+          }
+        ],
+        "image": "/assets/flow/2026-12-21-lex-507-claude-code.jpg"
+      }
+    ],
+    "todos": [
+      {
+        "title": "本地部署与高并发模型评估：实测 Muse Glimmer 1.5（30B Apache 2.0）与 Gemini Helium",
+        "why": "如需在单卡或 Mac 上本地跑强编码/多步代理，优先测 Meta 刚开源的 Muse Glimmer 1.5 + muse-inference；高并发或并行 subagent 流水线可对照测试新推出的 Gemini Helium。"
+      },
+      {
+        "title": "GEO 自检：按 GPT-6.3 Astra 多轮追搜逻辑补齐细分决策问答页，并排查 AI Agent 可读性",
+        "why": "对照 Alex Groberman 拆解的 OpenAI 文档，优先补齐价格阶梯、集成清单、竞品对比、适用边界等具体决策问答页，并检查站点是否对 AI 爬虫/Agent 完整可读。"
+      },
+      {
+        "title": "近期时间窗备忘：Claude Science Enterprise（2027-01-08）、Gemini TTS 预览关停（2027-01-30）、Google 1 月核心更新预告",
+        "why": "提前排期依赖项迁移，避免下月临时中断。"
+      }
+    ]
+  },
+  {
     "date": "2026-12-18",
     "title": "Anthropic 发布 Claude Conjectures 与 1 亿美元科研基金；Mistral 联合 NVIDIA 发布 Mistral 5 Nano/Flash（NemoChonks）；NVIDIA GenAIR 开源 16fps 世界模型蒸馏框架 Causal PDD；DeepMind 开源医疗多模态检索模型 EmbeddingGemma；Nature Neuroscience 发表儿童精准脑网络图谱",
     "tldr": "窗口为 12/17 08:15 上海之后。Anthropic 12/18 01:21（上海）发布 Claude Conjectures，公开首批数百条 Claude 挖掘的分子生物学候选发现并提供最高 1 亿美元湿实验资助。Mistral 12/18 02:26（上海）联合 NVIDIA 发布开源权重预览版 Mistral 5 Nano（95B/7B 激活，单卡/DGX Spark 可跑）与 Flash（422B/24B 激活，AA Index 40.4）。世界模型：NVIDIA GenAIR 发布开源蒸馏框架 FastGen-Causal PDD，4 步流式学生单卡 16 fps，30 秒峰值显存降 72%，WBench 导航开源第一。DeepMind 12/18 01:00（上海）开源基于 Gemma 4 的 EmbeddingGemma for Biomedicine。Nature Neuroscience 12/17 发表儿童精准 fMRI 脑网络图谱（12 名 8–12 岁儿童，约 45 分钟数据信度达 0.9，个体差异最大区在联合皮层）。待办更正：核对 Google 官方弃用表，三个 Gemini TTS 预览模型关停日已延至 2027-01-30（非今天 12/18）；Claude Code 桌面端上线运行中不中断对话回复。口味：Viktor Oddy 单文件开源可走入 3D 店铺站；MengTo Three.js《艾尔登法环》主题乐园；Higgsfield Endless TV 实时生成频道；LerSent 3D 偶像音游；Alex Groberman 拆解 Google AI 搜索社媒点击与引用率数据。访谈：本窗看单无 45 分钟以上对齐主题的新长访谈。",
