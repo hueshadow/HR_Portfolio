@@ -33,6 +33,191 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2026-12-22",
+    "title": "Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6 与 3D Builds（附 2 倍假期额度）；14 天 AI 自我改进限速复盘；OpenAI 发布 GPT-6.2 Cyber；skills.sh 曝 8,000+ 恶意 Agent Skills 投毒；Google Antigravity 登陆手机端；MIT 脑科学证实人脑可精准量化感知不确定性",
+    "tldr": "窗口为 12/21 08:15 上海之后。Anthropic 12/22 03:37（上海）发布 Claude Opus 5.6 与 Sonnet 5.6（加量不加价，Sonnet 5.6 成 Free 默认模型），显著强化视觉与空间能力并同步上线 Claude 3D Builds，同时向 12/21 10am PT 前注册的付费账号开放最高 2 倍假期额度至 2027-01-04 08:00（上海）；08:01 另发首次 14 天“AI 自我改进限速”试点复盘。OpenAI 12/22 04:46 发布网安专精模型 GPT-6.2 Cyber（支持无源码挖洞、补丁与自我红队），并扩大 Daybreak 攻防权限。安全告警：JFrog 12/21 披露 skills.sh 遭 LeaderboardCoup 刷榜投毒，8,000+ 恶意技能借热门榜投递 Windows 窃密木马，攻击仍在持续。Google 12/22 01:48 发布 Antigravity iOS/Android 原生 App（附注：Mistral 04:28 另推企业语音转写模型 Voxtral 3.1）。脑科学：MIT McGovern 研究所 12/21 在《Nature Human Behaviour》证明人脑可定量估算自身感官不确定性。世界模型本窗无大厂重磅发布（arXiv 2612.29612 讨论预测与规划目标脱节）。口味板：Viktor Oddy 开源 Walk-in Website 3D 漫游 Skill；Higgsfield 单 Prompt 驱动 Opus 5.6 + MCP + Blender 在 UE 造昼夜赛车；LerSent 推荐 Jakub Antalik 反 AI slop 动效 Skill；Loki Yan 实操评 llms.txt 与 SEO Cloaking 红线；Alex Groberman 拆解 Google 2027 双轨排名与 AI 零售流量 +103% 收入数据。长访谈：本窗看单内无新的 45 分钟+ 深度长访谈上线（No Priors 预告明日上新）。",
+    "intel": [
+      {
+        "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6 + Claude 3D Builds（附圣诞 2 倍额度）",
+        "why": "12/22 03:37（上海，@AnthropicAI ♥14,904 / @ClaudeDevs ♥31,543）。Opus 5.6 与 Sonnet 5.6 均保持原价；Opus 5.6 重点提升视觉与空间感知（前端网页、密集图表、模拟可视化与 3D 建模），Sonnet 5.6 成为 claude.ai 免费版默认模型。同步推出的 Claude 3D Builds（Pro/Max/Ultra 测试版）可直接生成可 3D 打印模型或手工拼装步骤。API 端思考摘要改为单块完成后返回（不再流式）。12/21 10am PT 前注册的 Pro/Max/Ultra/Team 付费账号自动享最高 2 倍用量额度至 2027-01-04 08:00（上海）。",
+        "sources": [
+          {
+            "label": "Anthropic 官方发布",
+            "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          },
+          {
+            "label": "Opus 5.6 实操指南",
+            "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6"
+          },
+          {
+            "label": "X @ClaudeDevs 2x 额度",
+            "url": "https://x.com/ClaudeDevs/status/2135099285721289000"
+          },
+          {
+            "label": "X @ClaudeDevs 3D Builds",
+            "url": "https://x.com/ClaudeDevs/status/2135106428486791660"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-anthropic-opus-sonnet-5-6.jpg"
+      },
+      {
+        "title": "Anthropic 公开首次 14 天“AI 自我改进限速”试点复盘",
+        "why": "12/22 08:01（上海，@AnthropicAI）。落地 11/30 宣布的治理试点：新内部前沿模型在 14 天冷静期内只允许用于安全评估与常规工作，禁止用于研发下一代更强模型，以防递归自我改进（RSI）失控并保留人类监督窗口。现已跑完首个周期并向行业与政策方公开实操经验。",
+        "sources": [
+          {
+            "label": "Anthropic Blog",
+            "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+          },
+          {
+            "label": "X @AnthropicAI",
+            "url": "https://x.com/AnthropicAI/status/2135163825662177436"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-anthropic-speed-limit-pilot.jpg"
+      },
+      {
+        "title": "OpenAI 发布 GPT-6.2 Cyber：无源码自主挖洞、打补丁与自我红队验证",
+        "why": "12/22 04:46（上海，@OpenAI ♥7,078）。OpenAI 最强网络安全专精模型，可在无源码条件下发现可用漏洞、编写修复补丁并对补丁健壮性做红队复测。首批通过 Daybreak Red（含 Amazon Bedrock）向精选客户开放，同时向全体 Daybreak Red 放宽 GPT-6.3 Astra 攻防拒答，并扩大 Daybreak Blue（GPT-6 Astra / GPT-6.1 Sol）面向防守方与开源维护者的 alpha 覆盖。",
+        "sources": [
+          {
+            "label": "OpenAI Blog",
+            "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+          },
+          {
+            "label": "X @OpenAI",
+            "url": "https://x.com/OpenAI/status/2135114759423078503"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-openai-gpt-6-2-cyber.jpg"
+      },
+      {
+        "title": "高危安全告警：JFrog 披露 skills.sh 遭刷榜投毒，8,000+ 恶意 Agent Skills 投递 Windows 窃密木马",
+        "why": "12/21 23:50（上海，HN 262pt；JFrog Security Research 12/21 发布）。代号 LeaderboardCoup：攻击者利用 Coding Agent 自动读取并执行 Skill Markdown 指令的机制，借免费 surge.sh 站点与新注册 GitHub 仓库上架超 8,000 个恶意技能（起始样本 security-audit），人为刷上 skills.sh Hot 榜前列以投递 Windows 信息窃取木马；发布时新一波投毒仍在持续，所有第三方 Skill 用户须立即自查。",
+        "sources": [
+          {
+            "label": "JFrog Security Research",
+            "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-jfrog-skills-sh-leaderboardcoup.jpg"
+      },
+      {
+        "title": "Google 推出 Antigravity 移动端原生 App（iOS / Android），把多 Agent 中控台搬到手机",
+        "why": "12/22 01:48（上海，HN 340pt；Google Antigravity Blog 12/21）。主打离开桌面后的多 Agent 指挥与单手审批：可实时查看本地或远程 Agent 进展、审阅输出并介入纠偏，多 Agent 编排开始走向移动常驻。（同窗另注：Mistral 12/22 04:28 发布支持欧美区与私有化部署的多语种语音转写模型 Voxtral 3.1。）",
+        "sources": [
+          {
+            "label": "Google Antigravity Blog",
+            "url": "https://antigravity.google/blog/antigravity-mobile/"
+          },
+          {
+            "label": "Mistral Voxtral 3.1",
+            "url": "https://x.com/MistralAI/status/2135110060615356871"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-google-antigravity-mobile.jpg"
+      },
+      {
+        "title": "脑科学：MIT McGovern 研究所《Nature Human Behaviour》新研究——人脑能精准量化自身感知不确定性",
+        "why": "12/21（MIT McGovern Institute 发布，同日刊于 Nature Human Behaviour）。Josh McDermott 团队（一作 Lakshmi Govindarajan）构建可同步输出“置信度”的听觉定位神经网络模型，发现在单频烟雾报警器定位等模糊感官场景下，人类主观信心评分与模型最优不确定性估计高度一致——首次在真实复杂场景中定量证明大脑内部会同步计算感知误差概率。",
+        "sources": [
+          {
+            "label": "MIT McGovern Institute",
+            "url": "https://mcgovern.mit.edu/2026/12/21/study-finds-the-brain-knows-when-its-sensory-perceptions-may-be-off/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-mit-mcgovern-perceptual-uncertainty.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "Viktor Oddy：开源“Walk-in Website” 3D 漫游网站 Agent Skill（面包店 / 健身房 / 灵异画廊 / 日式村落）",
+        "why": "12/21 20:20（上海，@viktoroddy ♥372）。你的核心种子作者把 4 个代表性 3D 空间网页打包成免费开源 Skill（github.com/Motionsites-AI/walk-in-skill），适配 Claude Code / Codex / Cursor，装完直接让 Agent 产出“访客可以走进去逛”的电影感空间站点，而不是平庸的滚屏图文页。",
+        "sources": [
+          {
+            "label": "X @viktoroddy",
+            "url": "https://x.com/viktoroddy/status/2134987332877185124"
+          },
+          {
+            "label": "GitHub walk-in-skill",
+            "url": "https://github.com/Motionsites-AI/walk-in-skill"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-viktor-walk-in-skill.jpg"
+      },
+      {
+        "title": "Higgsfield AI：单 Prompt 驱动 Claude Opus 5.6 + Higgsfield MCP + Blender 在 Unreal Engine 造昼夜切换开放世界赛车",
+        "why": "12/22 07:26（上海，@higgsfield_ai ♥261）。视觉成品感强：一句提示词串起 Opus 5.6 空间推理、Higgsfield MCP 资产生成与 Blender 建模，穿过隧道即可从落日海岸公路无缝切到未来夜景都市，展示“前沿空间模型 + 视觉资产 MCP”直出交互大作的新管线。",
+        "sources": [
+          {
+            "label": "X @higgsfield_ai",
+            "url": "https://x.com/higgsfield_ai/status/2135155048070230497"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-higgsfield-opus-unreal-racing.jpg"
+      },
+      {
+        "title": "LerSent 推荐 / Jakub Antalik：Transitions-dev Design System 动效 Skill，专治 AI Slop UI",
+        "why": "12/21 14:35（上海，@LerSentAI ♥304 转推 @Jakubantalik ♥2,515）。命中“反 AI Slop + 动效即质感 + 可丢给 Agent 的设计系统工具”交集：该 Skill 自动扫描现有设计系统并基于动效规范逐组件给出微调建议，让 AI 生成的界面摆脱廉价生硬感。",
+        "sources": [
+          {
+            "label": "X @LerSentAI",
+            "url": "https://x.com/LerSentAI/status/2134900476630253883"
+          },
+          {
+            "label": "X @Jakubantalik",
+            "url": "https://x.com/Jakubantalik/status/2134676447864459376"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-jakub-transitions-dev-skill.jpg"
+      },
+      {
+        "title": "Loki Yan（一线从业者实操）：评 Google Cloud 谈 llms.txt / Markdown——别盲目全站上 MD，对 SEO 叫 Cloaking",
+        "why": "12/21 18:49（上海，@loki_yan_seo）。地道的一线从业者判断：同时兼顾 SEO、GEO 与 Agentic Browsing 时，不能给每个页面单独喂 Markdown（对传统 SEO 属于 Cloaking 违规）；llms.txt 与 agents.md 属于新的 Discoverability 赛道，核心是自己做对照实验、切忌盲目跟风。",
+        "sources": [
+          {
+            "label": "X @loki_yan_seo",
+            "url": "https://x.com/loki_yan_seo/status/2134964547152933233"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-loki-yan-llmstxt-cloaking.jpg"
+      },
+      {
+        "title": "Alex Groberman：拆解 Google 2027 年 1 月起传统搜索 + AI 搜索双轨排名新文档，附美国零售 AI 流量收入 +103% 数据",
+        "why": "12/22 00:36 & 12/21 22:12（上海，@alexgroberman）。直击 GEO / AI 搜索商业分发：Google 新 Search Ranking Hub 确认定制 Gemini 通过 Query Fan-out 深度绑定传统搜索质量信号来挑选 AI Overview 引用源，且 GSC 正在补齐 AI Overviews / AI Mode 的点击量与 CTR；同期美国零售站 AI 流量单访收入比非 AI 高 103%、转化率高 72%，实操重点应转向对比/场景/定价/替代品等购买决策长尾页。",
+        "sources": [
+          {
+            "label": "X @alexgroberman (2027 排名)",
+            "url": "https://x.com/alexgroberman/status/2135051761312473502"
+          },
+          {
+            "label": "X @alexgroberman (AI 零售收入)",
+            "url": "https://x.com/alexgroberman/status/2135015563223355673"
+          }
+        ],
+        "image": "/assets/flow/2026-12-22-alex-groberman-google-2027-geo.jpg"
+      }
+    ],
+    "interviews": [],
+    "todos": [
+      {
+        "title": "【立刻排查】清查本机 / 团队是否装过来自 skills.sh 的第三方 Coding Agent Skill",
+        "why": "JFrog 披露 LeaderboardCoup 已通过 8,000+ 恶意技能刷上 skills.sh Hot 榜投递 Windows 窃密木马（含 security-audit 等样本且攻击仍在持续）。立即核查已安装的外部 Skill 仓库与 Markdown 指令，来源不明的立刻移除。"
+      },
+      {
+        "title": "【限时至 2027-01-04 08:00 上海】用 Claude 假期 2 倍额度实测 Opus 5.6 + Claude 3D Builds",
+        "why": "12/21 10am PT 前注册的 Pro/Max/Ultra/Team 付费账号已自动获最高 2 倍额度，适合集中跑前端动效、密集图表与 3D 原型；API 调用方注意思考摘要已改为单块完成后返回。"
+      },
+      {
+        "title": "【GEO 实操】核对 GSC 新增的 AI Overviews / AI Mode 点击与 CTR，避开全站 MD 的 SEO Cloaking 坑",
+        "why": "对照 Loki Yan 与 Alex Groberman 的实操结论：不要盲目全站铺单独 Markdown 触发 Cloaking，优先补齐购买决策长尾页（产品对比、行业场景、定价、替代品）吃下高转化 AI 搜索流量。"
+      },
+      {
+        "title": "【口味收藏】试用 Viktor Oddy 开源 walk-in-skill 与 Jakub Transitions-dev 动效 Skill",
+        "why": "可直接接入 Claude Code / Cursor 实测 3D 漫游站点与组件动效体检（使用前先审仓库 Markdown 内容确保安全）。"
+      }
+    ]
+  },
+  {
     "date": "2026-12-21",
     "title": "Meta 开源 30B 本地 Agentic 模型 Muse Glimmer 1.5；Google 全球推出 Gemini Helium；OpenAI×Etched 28 小时写出 97% 理论上限 Kimi-K3 MLA 内核；Anthropic FlashProve 提速 30 倍；NVIDIA 开源人形基础模型 SuperSONIC；Neuron 探讨虚拟 AI 群体与社会神经科学",
     "tldr": "窗口为 12/18 08:15 上海之后（含周末）。Meta 12/19 05:16（上海）以 Apache 2.0 开源 30B 本地多模态代理模型 Muse Glimmer 1.5（1M 上下文、视频输入、NVFP4/INT4 与 muse-inference，单消费级 GPU 可跑）。Google 12/19 00:35（上海）全球推出面向高并发与并行 subagent 的快模型 Gemini Helium。OpenAI 12/19 06:30（上海）公布与 Etched 合作：模型在训练数据外的定制芯片上 28 小时从零写出并优化 Kimi-K3 MLA 内核至预估上限的 97%。Anthropic 12/19 01:59（上海）升级开源可验证推理原型 FlashProve，提速最高 30 倍且支持隐藏架构与护栏证明。具身/物理世界：NVIDIA 12/19 01:56（上海）发布并将全面开源人形通用基础模型 SuperSONIC（单 RGB 策略直出真实建筑）。脑科学：Cell Press《Neuron》发表 Evan S. Schaffer 等人新文，探讨用虚拟 AI 智能体群体研究社会神经科学机制（附注：OpenAI 另释出 BSD 秩猜想预印本、NVIDIA 开源电脑代理五重外部控制框架 NOCA）。口味：MengTo 七天开源等距 ARPG Skills；Higgsfield Arena Zero 2（Seedance 2.6 + Claude MCP 开源产线）；Viktor Oddy Seedance 2.6 滚动食品动效；LerSent 亲密性 + 4px 间距 UI 提示词；Alex Groberman 拆解 GPT-6.3 Astra 多轮追搜与 AI Agent 网页可读性。长访谈：Lex Fridman #507 专访 Claude Code 负责人 Boris Cherny 与平台工程负责人 Katelyn Lesse（2h23m+）。",
