@@ -33,6 +33,215 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2026-12-23",
+    "title": "Mistral 成立开源科研团队 Mistral Discovery；OpenAI 披露 Voyager 首个模型 GPT-Ada（可编辑 3D 世界与游戏开发）；Claude Artifacts 开放摄像头/麦克风 + API 断点续跑；Anthropic 联合 UC Berkeley 推进暗物质实验；腾讯混元发布可编辑世界模型 Hy-World 3；《Neuron》证明网格细胞可由局部突触预测编码涌现",
+    "tldr": "窗口为 12/22 08:25 上海之后。Mistral AI 12/23 00:27（上海）宣布成立开源科研团队 Mistral Discovery，联合 CNRS、INRIA 与 CERN 打造开放可复现的前沿科学 AI 工具链。OpenAI 12/23 06:01 展示 Voyager 计划首个早期访问模型 GPT-Ada：两周做出两款游戏、可生成写实且完全可编辑的 3D 世界，AMD 与 Shopify 工程师亦披露其在芯片与高难工程中的跃迁。Claude 12/23 05:08 为 Artifacts 开放摄像头与麦克风权限（Web/桌面全套餐可用），同日 04:00 Messages API 上线 Resumable Messages 断点续跑。Anthropic 01:54 发布 UC Berkeley 教授 Ben Safdi 客座文章，复盘用 Claude 加速轴子暗物质实验（CAL）的理论与装置设计（附注：OpenAI 03:22 宣布所有含推理的内部研究任务均须通过 Safety Case 审批）。世界模型：腾讯混元发布 Hy-World 3（arXiv:2612.34622），以生成器+重建器+编排器实现单图生成大尺度、高分辨率可编辑 3D 世界。脑科学：《Neuron》12/22 线上开放获取论文证明无需全局反传，仅靠局部突触预测编码即可涌现空间网格细胞。口味板：Viktor Oddy 实测 Opus 5.6 颠覆传统商品网格版式；Meng To 整理 Humanoit（浏览器捏脸试衣）与 charbaby 等 4 款开源 3D 角色工具；Higgsfield 展示手机拍办公室由 GPT-Ada 直出 UE 第一人称 3D 游戏及 Opus 5.6 重建东京车站；LerSent 实测 GPT-6.3 Astra 零手调把 X 主页转动态展示片；Alex Groberman 解读 GSC 新增 AI 搜索点击与话题份额，叠加 Yext 实证“Google Maps #1 有 43% 概率完全缺席 AI 推荐”。长访谈：严格 45 分钟+ 门槛本窗无新期，贴线标注 No Priors 黄仁勋专访（39:16）。",
+    "intel": [
+      {
+        "title": "Mistral AI 成立开源科研团队 Mistral Discovery，联合 CNRS / INRIA / CERN 推动开放科学 AI",
+        "why": "12/23 00:27（上海，@MistralAI ♥13,116）。Mistral 直指少数 AI 巨头把持前沿科研模型访问权与提问边界，正式推出 Mistral Discovery 研究团队，集合领域科学家、AI 研究员与工程师，联合 CNRS、INRIA 与 CERN 构建开放、主权可控且可复现的前沿科学模型与工具链，覆盖量子物理模拟与交互式科研工作流。",
+        "sources": [
+          {
+            "label": "Mistral 官方公告",
+            "url": "https://mistral.ai/news/mistral-discovery/"
+          },
+          {
+            "label": "@MistralAI 原帖",
+            "url": "https://x.com/MistralAI/status/2135411818650534072"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-mistral-discovery-open-science.jpg"
+      },
+      {
+        "title": "OpenAI 披露 Voyager 计划首个模型 GPT-Ada：两周做出两款游戏，可生成完全可编辑的 3D 世界",
+        "why": "12/23 06:01（上海，@OpenAI ♥4,069）。OpenAI Voyager 面向定向合作企业与科研机构开放下一代前沿模型早期访问；首个模型 GPT-Ada 可生成写实且完全可编辑的 3D 世界并把控角色动作与技术细节，OpenAI 内部两周做出两款游戏。合作方 AMD 称其在复杂芯片设计上实现前代做不到的突破，Shopify 工程师称两小时进展超过前代几天。",
+        "sources": [
+          {
+            "label": "OpenAI Voyager",
+            "url": "https://openai.com/index/voyager/"
+          },
+          {
+            "label": "OpenAI 游戏开发实录",
+            "url": "https://openai.com/index/next-generation-game-development/"
+          },
+          {
+            "label": "@OpenAI 原帖",
+            "url": "https://x.com/OpenAI/status/2135495906405532006"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-openai-gpt-ada-voyager.jpg"
+      },
+      {
+        "title": "Claude Artifacts 开放摄像头与麦克风权限 + Messages API 上线 Resumable Messages 断点续跑",
+        "why": "12/23 05:08 & 04:00（上海，@ClaudeDevs ♥4,341 / ♥967）。Artifacts 现可在 Web 与桌面端（全套餐可用，Enterprise 默认关闭需 opt-in）经逐次授权访问摄像头与麦克风，直接构建追踪人体动作、响应语音与音乐的实时交互应用。同日 Messages API 推出 Resumable Messages，单次响应触及输出长度或时长上限后可从断点无缝续跑，显著降低长链条工程中断成本。",
+        "sources": [
+          {
+            "label": "Artifacts 摄像头/麦克风",
+            "url": "https://x.com/ClaudeDevs/status/2135482569533657371"
+          },
+          {
+            "label": "Messages API Resumable",
+            "url": "https://x.com/ClaudeDevs/status/2135465622318596371"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-claude-artifacts-cam-mic-resumable.jpg"
+      },
+      {
+        "title": "Anthropic 发布 UC Berkeley 暗物质客座实录：用 Claude 加速轴子实验（CAL）理论、计算与设计",
+        "why": "12/23 01:54（上海，@AnthropicAI ♥3,906）。UC Berkeley 粒子物理教授、新视野物理学奖得主 Ben Safdi 撰文复盘团队如何将 Claude 融入 Cal Axion LC（CAL）轴子暗物质探测实验的理论推导、数值计算与实验设计。文章定调克制（“Claude 不会独自发现暗物质，但能大幅加速”）却极具实证参考价值。附注：OpenAI 同日 03:22 宣布所有含推理的内部研究任务须通过 Safety Case 审批并公开删节样例。",
+        "sources": [
+          {
+            "label": "Anthropic 科研实录",
+            "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter"
+          },
+          {
+            "label": "@AnthropicAI 原帖",
+            "url": "https://x.com/AnthropicAI/status/2135433803820892562"
+          },
+          {
+            "label": "OpenAI Safety Cases",
+            "url": "https://x.com/OpenAI/status/2135455971493441626"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-anthropic-claude-dark-matter.jpg"
+      },
+      {
+        "title": "世界模型：腾讯混元发布 Hy-World 3（arXiv:2612.34622），单图生成大尺度、高分辨率可编辑 3D 世界",
+        "why": "12/21 20:07（上海）提交、12/22 arXiv 新期上线。多模态世界模型 Hy-World 3 通过“生成器（全景与高分新视角）+ 重建器（几何一致 3D 表达）+ 编排器（目标导向场景编辑）”三模块打通视觉合成、空间几何与可控编辑，支持生成可逛且可被 Agent 进入修改的大尺度 3D 世界。",
+        "sources": [
+          {
+            "label": "arXiv:2612.34622",
+            "url": "https://arxiv.org/abs/2612.34622"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-tencent-hy-world-3.jpg"
+      },
+      {
+        "title": "脑科学：《Neuron》开放获取新文证明：带局部突触可塑性的预测编码可自发涌现空间网格细胞",
+        "why": "12/23 00:39（上海，@NeuroCellPress 官宣，Neuron 12/22 线上发表）。牛津大学 Mufeng Tang、Helen C. Barron、Rafal Bogacz 等人发表《Grid cells emerge from predictive coding with local synaptic plasticity》，证明无需生物上不现实的全局反向传播，仅凭局部突触预测编码即可从空间输入中自发形成六边形网格细胞表征，直接连接脑科学空间导航与世界模型表征学习。",
+        "sources": [
+          {
+            "label": "@NeuroCellPress 官宣",
+            "url": "https://x.com/NeuroCellPress/status/2135414924801421476"
+          },
+          {
+            "label": "Cell Press Neuron 新文目录",
+            "url": "https://www.cell.com/neuron/newarticles"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-neuron-grid-cells-predictive-coding.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "Viktor Oddy：实测 Opus 5.6 网页设计跃迁——“传统商品网格已死，5 次有 4 次给出前所未见的版式”",
+        "why": "12/22 10:02 & 23:27（上海，♥1,577 / ♥83）。直击 Viktor Oddy AI 网页动效与反套路布局种子线：展示 Opus 5.6 跳出常规电商卡片网格、直接生成极具视觉冲击力的高定网页布局与交互成品。",
+        "sources": [
+          {
+            "label": "@viktoroddy 成品演示",
+            "url": "https://x.com/viktoroddy/status/2135194131123323180"
+          },
+          {
+            "label": "@viktoroddy 深度拆解",
+            "url": "https://x.com/viktoroddy/status/2135396930209673321"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-viktor-opus-5-6-web-layouts.jpg"
+      },
+      {
+        "title": "Meng To：4 款开源 3D 角色与试衣/绑定神器（Humanoit 浏览器捏脸试衣 + charbaby 照片转绑定角色）",
+        "why": "12/22 12:53（上海，♥1,081）。同时命中“3D 数字衣橱/试衣（LerSent 线）”与“开源 3D 资产组件（ThreeUI 线）”：Humanoit 支持直接在浏览器雕脸并试穿衣物，charbaby 把参考图转为可动绑定角色，另附 Mesh2Hair（雕塑发丝化）与 Handcraft（64 套精细手部动画）。",
+        "sources": [
+          {
+            "label": "@MengTo 原帖视频",
+            "url": "https://x.com/MengTo/status/2135237208529666233"
+          },
+          {
+            "label": "GitHub: Humanoit",
+            "url": "https://github.com/azakhary/humanoit"
+          },
+          {
+            "label": "GitHub: charbaby",
+            "url": "https://github.com/directed-games/charbaby"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-mengto-oss-3d-humanoit-charbaby.jpg"
+      },
+      {
+        "title": "Higgsfield × GPT-Ada / Opus 5.6：手机拍办公室直出 UE 第一人称 3D 游戏 + 东京车站 29 人实景 3D 重建",
+        "why": "12/23 01:38 & 12/22 22:35（上海，♥505 / ♥571）。AI 驱动 3D 实景工作流新标杆：手机拍一段办公室视频，GPT-Ada 在 Blender 重建空间并导入 Unreal Engine 生成可玩 POV 游戏；同日 Opus 5.6 + Higgsfield MCP 纯代码在 Blender 重建东京车站并把 29 名乘客照片转为 3D 模型。",
+        "sources": [
+          {
+            "label": "GPT-Ada 办公室 POV 游戏",
+            "url": "https://x.com/higgsfield_ai/status/2135429681096843420"
+          },
+          {
+            "label": "Opus 5.6 东京车站重建",
+            "url": "https://x.com/higgsfield_ai/status/2135383850373238887"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-higgsfield-gpt-ada-office-pov.jpg"
+      },
+      {
+        "title": "LerSent：把个人 X 主页直接丢给 GPT-6.3 Astra，零手调生成动态个人展示片",
+        "why": "12/22 13:15（上海，♥216）。命中种子作者 LerSent 的“个人惊艳 + 轻量动效成品”线：无需复杂剪辑或 Figma 中转，直接将个人主页信息喂给 GPT-6.3 Astra 生成流畅的视觉动效展示片。",
+        "sources": [
+          {
+            "label": "@LerSentAI 成品视频",
+            "url": "https://x.com/LerSentAI/status/2135242913789477340"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-lersent-astra-profile-motion.jpg"
+      },
+      {
+        "title": "GEO / AI 搜索分发：GSC 正式上线 AI 搜索点击与话题份额 + Yext 实证 Google Maps #1 有 43% 概率缺席 AI 推荐",
+        "why": "12/23 00:36（上海，@alexgroberman ♥42）+ Yext Research 实证。命中 Alex Groberman 的 GEO 与本地商业流量线：Google Search Console 补齐 AI Overviews / AI Mode 点击数、CTR 与话题曝光份额（近 1/3 点击导向用户近一年未访新站）；同期 Yext 匹配 260 万条 Maps 排名与 550 万条 AI 回答，证实 Maps 第一名仅 43% 进入 AI 前三、43% 彻底落榜。",
+        "sources": [
+          {
+            "label": "@alexgroberman 拆解",
+            "url": "https://x.com/alexgroberman/status/2135414189300793698"
+          },
+          {
+            "label": "Yext Research 原文",
+            "url": "https://www.yext.com/research/articles/google-maps-ai-gap/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-geo-gsc-clicks-yext-maps-gap.jpg"
+      }
+    ],
+    "interviews": [
+      {
+        "title": "No Priors × 黄仁勋（Jensen Huang）：回归后的信任重建、芯片防走私与开源模型路线（39:16 贴线标注）",
+        "why": "12/22 23:02（上海，@NoPriorsPod 发布）。严格 45 分钟+ 门槛下本窗看单无新长访谈，但本期 No Priors 对话黄仁勋时长 39:16、信息密度极高——涵盖其回归 NVIDIA 后的个人反思、国家安全与防走私方案、开源模型策略及 AI 商业模式演进，值得贴线收录。",
+        "sources": [
+          {
+            "label": "YouTube 完整视频 (39:16)",
+            "url": "https://www.youtube.com/watch?v=RW2ExRs1U3o"
+          },
+          {
+            "label": "@NoPriorsPod 预告",
+            "url": "https://x.com/NoPriorsPod/status/2135390481072980424"
+          }
+        ],
+        "image": "/assets/flow/2026-12-23-no-priors-jensen-huang.jpg"
+      }
+    ],
+    "todos": [
+      {
+        "title": "趁 Claude 假期 2 倍额度窗口（至 2027-01-04 08:00 上海）实测 Opus 5.6 空间布局与 Artifacts 摄像头/麦克风交互",
+        "why": "12/21 10am PT 前注册的付费账号正处 2 倍额度期，叠加今日新开放的 Artifacts 摄像头/麦克风与 Messages API 断点续跑，适合集中验证交互原型与 3D 网页动效。"
+      },
+      {
+        "title": "检查 Google Search Console 新增 AI Search 点击率与话题曝光份额",
+        "why": "重点排查“AI 高曝光但低点击”以及“仅信息词出现、商业转化词缺席”的页面；本地业务需同步自查跨 AI 工具引用率（Maps #1 已不再自动等于 AI 推荐）。"
+      },
+      {
+        "title": "持续关注：skills.sh 投毒风波未息，安装第三方 Agent Skills 前务必先审脚本；OpenAI Voyager（GPT-Ada）目前为定向合作早期访问",
+        "why": "保持供应链安全基线，同时留意 GPT-Ada 与 Hy-World 3 后续开放试用或开源权重节奏。"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "title": "Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6 与 3D Builds（附 2 倍假期额度）；14 天 AI 自我改进限速复盘；OpenAI 发布 GPT-6.2 Cyber；skills.sh 曝 8,000+ 恶意 Agent Skills 投毒；Google Antigravity 登陆手机端；MIT 脑科学证实人脑可精准量化感知不确定性",
     "tldr": "窗口为 12/21 08:15 上海之后。Anthropic 12/22 03:37（上海）发布 Claude Opus 5.6 与 Sonnet 5.6（加量不加价，Sonnet 5.6 成 Free 默认模型），显著强化视觉与空间能力并同步上线 Claude 3D Builds，同时向 12/21 10am PT 前注册的付费账号开放最高 2 倍假期额度至 2027-01-04 08:00（上海）；08:01 另发首次 14 天“AI 自我改进限速”试点复盘。OpenAI 12/22 04:46 发布网安专精模型 GPT-6.2 Cyber（支持无源码挖洞、补丁与自我红队），并扩大 Daybreak 攻防权限。安全告警：JFrog 12/21 披露 skills.sh 遭 LeaderboardCoup 刷榜投毒，8,000+ 恶意技能借热门榜投递 Windows 窃密木马，攻击仍在持续。Google 12/22 01:48 发布 Antigravity iOS/Android 原生 App（附注：Mistral 04:28 另推企业语音转写模型 Voxtral 3.1）。脑科学：MIT McGovern 研究所 12/21 在《Nature Human Behaviour》证明人脑可定量估算自身感官不确定性。世界模型本窗无大厂重磅发布（arXiv 2612.29612 讨论预测与规划目标脱节）。口味板：Viktor Oddy 开源 Walk-in Website 3D 漫游 Skill；Higgsfield 单 Prompt 驱动 Opus 5.6 + MCP + Blender 在 UE 造昼夜赛车；LerSent 推荐 Jakub Antalik 反 AI slop 动效 Skill；Loki Yan 实操评 llms.txt 与 SEO Cloaking 红线；Alex Groberman 拆解 Google 2027 双轨排名与 AI 零售流量 +103% 收入数据。长访谈：本窗看单内无新的 45 分钟+ 深度长访谈上线（No Priors 预告明日上新）。",
