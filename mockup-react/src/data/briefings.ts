@@ -33,6 +33,180 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2026-12-24",
+    "title": "Sam Altman 提议设立美国联邦 AI 监管机构并称已放缓能力迭代；Claude Code Projects 上线跨项目互发消息；Anthropic 发布量子拓扑 Lean 黄金数学库；OpenAI Daybreak 蓝队通道曝过度拒答；arXiv Spatial Memory Codec 将视频世界模型空间记忆推至近两小时；MIT《Nature》证实成年人新皮层存在 BTSP 快速学习",
+    "tldr": "窗口为 12/23 08:25 上海之后。Sam Altman 12/24 04:56（上海）发长文公开提议设立美国联邦 AI 监管机构，主张对前沿模型设相对人类智能的能力上限、统一安全案例（safety case）与数据中心审计，并称 OpenAI 已主动放缓能力迭代以补齐安全。Claude Code 12/24 04:02 上线 Projects 跨项目互发消息（Inter-Project Messaging），Pro/Max/Ultra 全量可用，无需合并仓库即可跨上下文问答协作。Anthropic 05:17 联合量子拓扑学家 David Jordan 发布 Lean“黄金数学库”与规模化审计工具链，覆盖配边猜想与几何朗兰兹纲领。安全策略异常：HN 热帖（355 pts）曝 OpenAI 面向白名单安全研究者的 Daybreak Blue 通道亦拒绝基础 CTF XOR 题，与实验室整体安全收紧呼应。世界模型：arXiv 12-23 批次推出 Spatial Memory Codec（arXiv:2612.36761），以位姿索引记忆把视频世界模型可回忆跨度推至近两小时，同批另有双潜空间物理智能模型 JEPA Dots 2（arXiv:2612.36972）。脑科学：MIT McGovern 研究所《Nature》重磅论文证实成年人新皮层同样存在树突平台电位驱动的快速突触可塑性（BTSP），为成年大脑少次快速学习提供直接生物学机制。口味板：Viktor Oddy 放出 GPT-6.3 Astra 网页动效成品与完整源码；Higgsfield 展示无视频模型、纯由 Opus 5.6 + MCP + Blender 9 小时搭出的“蚂蚁微观世界”3D 短片；OpenDesign Motion Studio 网页版上线 349 套可编辑产品发布片模板；Loki Yan 用 Ahrefs 曲线拆解 AI-Native SEO 岗位 JD 错配并谈 Personal Agent 对原生 App 粘性的反向拉升；@kookaking 拆解 ITSO 官网的 Helvetica Now Display 字体动效。长访谈：本窗看单内无 ≥45 分钟新完整长访谈。",
+    "intel": [
+      {
+        "title": "Sam Altman 公开提议设立美国联邦 AI 监管机构，称 OpenAI 已主动放缓能力迭代以补齐安全",
+        "why": "12/24 04:56（上海，@sama ♥21,803）。OpenAI 首次以“模型已在关键维度超越人类、需联邦介入”的措辞，提出 5 项监管原则：仅监管少数有灾难性风险的前沿公司、制定统一能力阈值/对齐置信度/数据中心安保检查、未来限制 AI 相对人类的智能上限，并称 OpenAI 已主动大幅放缓能力提升速度以专注安全与安保。",
+        "sources": [
+          {
+            "label": "@sama 长文原帖",
+            "url": "https://x.com/sama/status/2135841878721589325"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-sama-federal-ai-regulator-slowdown.jpg"
+      },
+      {
+        "title": "Claude Code Projects 上线跨项目互发消息（Inter-Project Messaging），Pro/Max/Ultra 全量可用",
+        "why": "12/24 04:02（上海，@ClaudeDevs ♥8,638）。打破单项目上下文孤岛：每个 Claude Code Project 仍保持独立上下文，需要另一个仓库或工作区信息时，直接让当前 Claude 给目标项目发消息并把结果带回当前对话，现已向 Pro、Max、Ultra 全量开放。",
+        "sources": [
+          {
+            "label": "@ClaudeDevs 公告",
+            "url": "https://x.com/ClaudeDevs/status/2135828462955081861"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-claude-code-inter-project-messaging.jpg"
+      },
+      {
+        "title": "Anthropic × David Jordan 发布量子拓扑 Lean“黄金数学库”及规模化审计工具链",
+        "why": "12/24 05:17（上海，@AnthropicAI ♥1,608）。针对 AI 生成数学缺乏审稿与严谨性的痛点，量子拓扑学家 David Jordan 与 Anthropic Science 工程师合作构建了面向 Lean 的规模化生成、测试与审计工具链，在几乎空白的量子拓扑领域产出覆盖配边猜想与几何朗兰兹纲领的高质量形式化仓库。",
+        "sources": [
+          {
+            "label": "Anthropic Research",
+            "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+          },
+          {
+            "label": "@AnthropicAI 官宣",
+            "url": "https://x.com/AnthropicAI/status/2135847190467641383"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-anthropic-golden-library-lean.jpg"
+      },
+      {
+        "title": "OpenAI Daybreak 蓝队通道被曝“过度拒答”基础 CTF，HN 引发 355 分热议",
+        "why": "12/24 03:26（上海，HN 355 pts / 156 评论）。安全研究者实测在持有已获批的 OpenAI Daybreak Blue 权限情况下运行 rootkit.zone 圣诞迷你 CTF，6.1-Sol 竟直接拒绝破解第 2 关的基础 XOR“加密”。该异常与数小时后 Sam Altman 宣称主动收紧安全相互印证，提示依赖安全审计接口的团队需复测护栏。",
+        "sources": [
+          {
+            "label": "Hacker News 讨论",
+            "url": "https://news.ycombinator.com/item?id=51027707"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-openai-daybreak-blue-over-refusal.jpg"
+      },
+      {
+        "title": "世界模型：arXiv 推出 Spatial Memory Codec（近两小时空间记忆检索）与 JEPA Dots 2",
+        "why": "12/23 13:00（上海，arXiv cs.CV / cs.RO 日更批次）。《Learning a Spatial Memory Codec for Video World Models》将视频片段压缩为按位姿索引的记忆条目，使生成式视频世界模型重访旧场景时可从长达近两小时的历史观测中召回视觉信息，直击长时重访漂移瓶颈；同批 JEPA Dots 2 引入双潜空间跨视角目标对齐，落地语言引导机器人动作控制。",
+        "sources": [
+          {
+            "label": "Spatial Memory Codec (arXiv:2612.36761)",
+            "url": "https://arxiv.org/abs/2612.36761"
+          },
+          {
+            "label": "JEPA Dots 2 (arXiv:2612.36972)",
+            "url": "https://arxiv.org/abs/2612.36972"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-spatial-memory-codec-jepa-dots-2.jpg"
+      },
+      {
+        "title": "脑科学：MIT McGovern《Nature》证实成年人新皮层存在树突平台电位驱动的快速可塑性（BTSP）",
+        "why": "12/24 00:00（上海，Nature 12/23 在线发表 / MIT News）。Mark Harnett、Courtney Yaeger 与 Raúl Mojica Soto-Albors 证明，此前仅在海马体发现的行为时间尺度突触可塑性（BTSP）同样存在于成年人大脑新皮层，由数十毫秒至 1.5 秒的树突平台电位而非毫秒级 STDP 脉冲对齐驱动，为成年大脑少次快速学习提供了直接生物学机制。",
+        "sources": [
+          {
+            "label": "Nature 原文",
+            "url": "https://www.nature.com/articles/s41586-026-11327-4"
+          },
+          {
+            "label": "MIT News 报道",
+            "url": "https://news.mit.edu/2026/study-may-explain-how-adult-brain-can-learn-new-information-quickly-1223"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-mit-nature-neocortex-btsp.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "Viktor Oddy：GPT-6.3 Astra 网页设计动效成品与完整开源源码",
+        "why": "12/23 19:57（上海，@viktoroddy ♥48）。命中 Viktor Oddy AI 网页动效与可复用源码种子线：称 GPT-6.3 Astra 是目前最顺手的网页设计模型，展示当天做出的 1600×900 完整网页视觉动效录屏，并在帖下放出完整 GitHub 源码。",
+        "sources": [
+          {
+            "label": "@viktoroddy 原帖与录屏",
+            "url": "https://x.com/viktoroddy/status/2135706395286880691"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-viktor-gpt-6-3-astra-web-motion.jpg"
+      },
+      {
+        "title": "Higgsfield × Opus 5.6 + Blender：无视频模型纯 3D“蚂蚁微观世界”短片（9 小时从 Prompt 到成片）",
+        "why": "12/24 05:48（上海，@higgsfield_ai ♥155 / 转发 89）。命中 3D 影像短片与 Agent 驱动渲染线：全程零视频生成模型，仅由 Claude Opus 5.6 通过 Higgsfield MCP 操作 Blender 从零搭出蚂蚁视角微观世界，精细到蚂蚁绒毛，9 小时从 Prompt 到最终渲染。（同晚 03:13 另公布 RUN:TIME Sakuga 96 小时动画大赛 23 部获奖短片。）",
+        "sources": [
+          {
+            "label": "蚂蚁微观世界 3D 短片",
+            "url": "https://x.com/higgsfield_ai/status/2135855214116983245"
+          },
+          {
+            "label": "RUN:TIME Sakuga 23 部获奖短片",
+            "url": "https://x.com/higgsfield_ai/status/2135816161203982471"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-higgsfield-opus-blender-ant-world.jpg"
+      },
+      {
+        "title": "OpenDesign Motion Studio 网页版上线：349 套产品发布片级可编辑动效模板",
+        "why": "12/23 22:53（上海，@OpenDesignHQ）。命中 Amto / Open Design 反 AI slop、全链路可编辑落地设计工具线：将 Motion Studio 搬上浏览器，内置 349 套对标 Figma / Notion 级别的产品发布片动效模板，一键替换自家产品素材且每个镜头完全可编辑。",
+        "sources": [
+          {
+            "label": "@OpenDesignHQ 演示帖",
+            "url": "https://x.com/OpenDesignHQ/status/2135750537593397289"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-opendesign-motion-studio-web.jpg"
+      },
+      {
+        "title": "Loki Yan：用 Ahrefs 曲线拆解 AI-Native SEO 岗位 JD 偏差 + Personal Agent 反向拉高原生 App 粘性",
+        "why": "12/24 00:58 & 01:08（上海，@loki_yan_seo）。命中 Loki Yan 一线从业者实操经验种子线：拿 LinkedIn 真实海外 AI-Native SEO 招聘 JD 对照目标站点 Ahrefs 流量曲线拆解增长错配；同时以 SEO 视角观察到 Personal Agent 替代浏览器搜索后，反而会反向拉高用户对手机原生 App 的粘性。",
+        "sources": [
+          {
+            "label": "Ahrefs × AI-Native SEO JD 拆解",
+            "url": "https://x.com/loki_yan_seo/status/2135782175396233428"
+          },
+          {
+            "label": "Personal Agent 与原生 App 粘性观察",
+            "url": "https://x.com/loki_yan_seo/status/2135784517898264945"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-loki-yan-ai-seo-jd-personal-agent.jpg"
+      },
+      {
+        "title": "村田俊英（@kookaking）：Font Lab 网页字体动效拆解——ITSO 超自动化官网 × Helvetica Now Display",
+        "why": "12/23 14:46（上海，@kookaking）。命中 @kookaking 网页视觉与可收藏作品参考线：拆解日本超自动化企业 ITSO 官网如何以 Helvetica Now Display 字体选型配合网页动效，营造锋利克制的未来科技感。",
+        "sources": [
+          {
+            "label": "@kookaking Font Lab 实录",
+            "url": "https://x.com/kookaking/status/2135628216081723585"
+          }
+        ],
+        "image": "/assets/flow/2026-12-24-kookaking-font-lab-itso-helvetica.jpg"
+      }
+    ],
+    "interviews": [],
+    "todos": [
+      {
+        "title": "Claude Code Pro/Max/Ultra 可即刻试用 Projects 跨项目互发消息",
+        "why": "适合把前后端分仓、设计系统库或文档库与业务代码库通过 Agent 跨上下文直连，减少手工复制背景信息。",
+        "sources": [
+          {
+            "label": "@ClaudeDevs",
+            "url": "https://x.com/ClaudeDevs/status/2135828462955081861"
+          }
+        ]
+      },
+      {
+        "title": "抽检安全测试/逆向/红蓝队自动化工作流是否受 OpenAI 新护栏拒答影响",
+        "why": "HN 已曝出 Daybreak Blue 通道拒绝基础 CTF 题，且 Sam Altman 明确表态主动收紧安全，建议提前复测关键提示词。",
+        "sources": [
+          {
+            "label": "HN 讨论",
+            "url": "https://news.ycombinator.com/item?id=51027707"
+          }
+        ]
+      }
+    ],
+    "note": "长访谈（≥45 分钟）窗口内核验无新完整期：Dwarkesh Patel 12/24 所发 2 条为往期切片，Latent Space 12/23 更新为 7 分钟图文访谈；英文与中文看单其余频道均无 12/23 08:25 上海之后的新完整长访谈。"
+  },
+  {
     "date": "2026-12-23",
     "title": "Mistral 成立开源科研团队 Mistral Discovery；OpenAI 披露 Voyager 首个模型 GPT-Ada（可编辑 3D 世界与游戏开发）；Claude Artifacts 开放摄像头/麦克风 + API 断点续跑；Anthropic 联合 UC Berkeley 推进暗物质实验；腾讯混元发布可编辑世界模型 Hy-World 3；《Neuron》证明网格细胞可由局部突触预测编码涌现",
     "tldr": "窗口为 12/22 08:25 上海之后。Mistral AI 12/23 00:27（上海）宣布成立开源科研团队 Mistral Discovery，联合 CNRS、INRIA 与 CERN 打造开放可复现的前沿科学 AI 工具链。OpenAI 12/23 06:01 展示 Voyager 计划首个早期访问模型 GPT-Ada：两周做出两款游戏、可生成写实且完全可编辑的 3D 世界，AMD 与 Shopify 工程师亦披露其在芯片与高难工程中的跃迁。Claude 12/23 05:08 为 Artifacts 开放摄像头与麦克风权限（Web/桌面全套餐可用），同日 04:00 Messages API 上线 Resumable Messages 断点续跑。Anthropic 01:54 发布 UC Berkeley 教授 Ben Safdi 客座文章，复盘用 Claude 加速轴子暗物质实验（CAL）的理论与装置设计（附注：OpenAI 03:22 宣布所有含推理的内部研究任务均须通过 Safety Case 审批）。世界模型：腾讯混元发布 Hy-World 3（arXiv:2612.34622），以生成器+重建器+编排器实现单图生成大尺度、高分辨率可编辑 3D 世界。脑科学：《Neuron》12/22 线上开放获取论文证明无需全局反传，仅靠局部突触预测编码即可涌现空间网格细胞。口味板：Viktor Oddy 实测 Opus 5.6 颠覆传统商品网格版式；Meng To 整理 Humanoit（浏览器捏脸试衣）与 charbaby 等 4 款开源 3D 角色工具；Higgsfield 展示手机拍办公室由 GPT-Ada 直出 UE 第一人称 3D 游戏及 Opus 5.6 重建东京车站；LerSent 实测 GPT-6.3 Astra 零手调把 X 主页转动态展示片；Alex Groberman 解读 GSC 新增 AI 搜索点击与话题份额，叠加 Yext 实证“Google Maps #1 有 43% 概率完全缺席 AI 推荐”。长访谈：严格 45 分钟+ 门槛本窗无新期，贴线标注 No Priors 黄仁勋专访（39:16）。",
