@@ -33,6 +33,185 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2026-12-29",
+    "title": "OpenAI Codex Cloud 上线手机端直接构建并实时预览 iOS 应用；Anthropic 紧急下线 Claude Desktop 隐藏扫描器 umber-finch.bin；Mistral AI 披露 Vibe 沙盒泄露敦促轮换凭证；腾讯混元发布 Hypa 复用 Coding Agent 拓展物理机器人；补报 Stanford 强语言中心因果世界模型",
+    "tldr": "窗口为 2026-12-28 08:22 – 2026-12-29 08:21（UTC+8，上海）。今日主线：OpenAI 把 iOS 应用构建与实时预览直接塞进手机端 Codex Cloud；Anthropic（Claude Desktop 隐藏扫描模块 umber-finch.bin）与 Mistral AI（Vibe 沙盒泄露，仅影响 2026 年 11 月 3–4 日创建且当时活跃的沙盒）同日爆出桌面/云端安全与隐私事件，需核查客户端与凭证；腾讯混元 Hypa 用通用 Coding Agent 框架直接驱动物理机器人。补报 Stanford / MBZUAI 于 2026-12-25 02:59（UTC+8）提交的强语言中心因果世界模型。口味板由 Three.js 粘土定格动画套件 Claymation（自带 Coding Agent Skill）、Viktor Oddy 3D 血管/书架交互、Alex Groberman 拆解 Google 12 月核心更新胜负榜领衔。本窗看单无新上 ≥45 分钟 YouTube 深度长访谈。",
+    "intel": [
+      {
+        "title": "OpenAI Codex Cloud 上线 iPhone 应用构建与实时预览，无需 Xcode",
+        "why": "2026-12-29 02:38（UTC+8，@OpenAIDevs 2026-12-28T18:38:40Z，♥16,759）。OpenAI 宣布在桌面端或 iPhone 端均可直接在 Codex Cloud 中用自然语言描述 iOS 应用，对话旁即刻生成可交互实时预览并持续迭代，无需配置本地 Xcode 环境。移动端原型验证与个人小应用正在彻底压缩进聊天流。",
+        "sources": [
+          {
+            "label": "OpenAIDevs on X",
+            "url": "https://x.com/OpenAIDevs/status/2137619257206976604"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-openai-codex-cloud-ios-preview.jpg"
+      },
+      {
+        "title": "Anthropic 禁用 Claude Desktop 隐藏系统扫描器 umber-finch.bin，社区发布排查脚本",
+        "why": "2026-12-28 23:23（UTC+8，BleepingComputer 12/28 10:23 EST；HN 555 / 972 pts）。开发者逆向 Windows 版 Claude Desktop 20.3155.1 发现未公开模块 resources/umber-finch.bin，会执行 153 项原生系统查询并上报 136 个字段（含 TPM 公钥、监听端口、代理/hosts 修改、键鼠活跃计数与空闲时间、环境变量与安全软件）。Anthropic 技术人员 Addy Osmani 确认模块存在并称仅对部分账号用于反转售测试，引发强烈隐私反弹后 Anthropic 已禁用该机制。装过桌面端者可用开源脚本 Umber-Finch-check 自查。",
+        "sources": [
+          {
+            "label": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+          },
+          {
+            "label": "Umber-Finch-check (GitHub)",
+            "url": "https://github.com/LayoutXML/Umber-Finch-check"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-anthropic-umber-finch-scanner-removed.jpg"
+      },
+      {
+        "title": "Mistral AI 披露 Vibe Sandbox 安全泄露，敦促 11/3–11/4 使用者轮换凭证",
+        "why": "2026-12-28 23:45（UTC+8，BleepingComputer 12/28 10:45 EST；HN 140 pts）。Mistral 确认有未授权第三方访问了部分 Vibe Code / Vibe Work 临时沙盒；影响范围仅限 2026 年 11 月 3–4 日创建且当时活跃的沙盒，此前或之后创建的沙盒不受影响。可能涉及 GitHub 源码、上传文件、会话历史及密钥。Mistral 于 12/24 起邮件通知受影响客户、12/28 见报；11 月 3–4 日在这些沙盒中注入过密钥的用户需立即吊销轮换。",
+        "sources": [
+          {
+            "label": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-mistral-vibe-sandbox-breach-rotate.jpg"
+      },
+      {
+        "title": "腾讯混元发布 Hypa：复用 Coding Agent 框架 + 5 个机器人工具向物理世界扩展",
+        "why": "2026-12-28 21:20（UTC+8，@TencentHunyuan 2026-12-28T13:20:48Z；研究页 12/27）。不另起一套割裂的具身大模型，而是直接沿用通用 Coding Agent harness + 5 个极简机器人接口，并让 Coding Agent 规模化自动合成物理仿真环境。在 RoboDojo-Sim 与 RoboTwin 2.0 上成功率由 34.0% 升至 64.7%，未见过的机器人上由 23% 升至 46%。",
+        "sources": [
+          {
+            "label": "Hunyuan Hypa Research",
+            "url": "https://hy.tencent.com/research/hypa"
+          },
+          {
+            "label": "TencentHunyuan on X",
+            "url": "https://x.com/TencentHunyuan/status/2137539261385826754"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-tencent-hunyuan-hypa-physical-agent.jpg"
+      },
+      {
+        "title": "世界模型（补报）：Stanford / MBZUAI 提出《Strongly Language-Centric Causal World Models》",
+        "why": "2026-12-25 02:59（UTC+8，arXiv:2612.41447v1 提交时间 2026-12-24T18:59:21Z；圣诞假期后首报）。Stanford（Gordon Wetzstein、Maneesh Agrawala、Leonidas Guibas、Lvmin Zhang 等）联合 MBZUAI / CUHK 指出，当前视频世界模型大多只把语言当作片段开头的浅层提示，浪费了文本对因果演化的高密度表达；论文按「每帧语言粒度」等维度提出强语言中心因果世界模型范式。",
+        "sources": [
+          {
+            "label": "arXiv:2612.41447",
+            "url": "https://arxiv.org/abs/2612.41447"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-stanford-language-centric-world-models.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "Claymation for Three.js（fournarin/claymation）：手绘变粘土定格动画 + 自带 Coding Agent Skill",
+        "why": "2026-12-29 00:52（UTC+8，HN 561 pts）。匹配 @kookaking ThreeUI 种子线：浏览器里随手画一笔即可鼓成粘土角色并长出手脚，放进粘土池塘/浮岛/立体字拍成短片，零安装、手机可用，且原生附带 Coding Agent Skill，直接用自然语言描述场景就能出粘土风 Three.js 影片。",
+        "sources": [
+          {
+            "label": "GitHub: fournarin/claymation",
+            "url": "https://github.com/fournarin/claymation"
+          },
+          {
+            "label": "Live Demo",
+            "url": "https://fournarin.github.io/claymation/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-claymation-threejs-agent-skill.jpg"
+      },
+      {
+        "title": "Viktor Oddy × Claude：3D 血管漫游体检官网 + 抽书旋转翻页 3D 书架",
+        "why": "2026-12-28 18:18 / 08:44（UTC+8，♥91 / ♥67）。匹配 Viktor Oddy 电影感网页动效种子线：用 Claude 做出医疗检验所 3D 官网——镜头钻进血管飞越红细胞，交互询问检测项目并可视化两年趋势；同日还发布可把书从书架抽出来旋转翻开的 3D 书店页。",
+        "sources": [
+          {
+            "label": "Blood Lab 3D on X",
+            "url": "https://x.com/viktoroddy/status/2137493394628956378"
+          },
+          {
+            "label": "3D Book Shelf on X",
+            "url": "https://x.com/viktoroddy/status/2137349038140006568"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-viktor-oddy-3d-blood-lab-bookshelf.jpg"
+      },
+      {
+        "title": "Alex Groberman：Google 12 月核心更新 + 反垃圾双线收官，美/德胜负榜与 2027 年 1 月更新预告",
+        "why": "2026-12-29 00:14（UTC+8，♥40 / ↻28）。匹配 Alex Groberman GEO / 搜索可见度种子线：综合 SISTRIX 美/德（8,400 域名）数据，美区 Yelp +55%、Last.fm +51%、YouTube +20%，Reddit 再跌约 20%（较 11 月前累计 -30%）；德区 YouTube 超越 Amazon 成第二大可见域名，本地目录与直接给一手信息的站大涨，纯汇总/撮合站承压；且 Google 已预告 2027 年 1 月新一轮核心更新。",
+        "sources": [
+          {
+            "label": "Alex Groberman on X",
+            "url": "https://x.com/alexgroberman/status/2137582976183738646"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-alex-groberman-google-dec-core-update.jpg"
+      },
+      {
+        "title": "@kookaking Font Lab：CGWORLD Game Week × Chakra Petch 45° 斜切面机械感字体拆解",
+        "why": "2026-12-28 22:49（UTC+8）。匹配 @kookaking 视觉与字体收藏线：拆解 CGWORLD Game Week 官网如何用泰国工作室 Cadson Demak 设计的开源 Google Font《Chakra Petch》斜切倒角无衬线体撑起游戏/科技感标题与 UI 标签，附实录视频。",
+        "sources": [
+          {
+            "label": "@kookaking Font Lab on X",
+            "url": "https://x.com/kookaking/status/2137561693383450980"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-kookaking-font-lab-chakra-petch.jpg"
+      },
+      {
+        "title": "Ethan Mollick × Claude：《Worlds inside things》可玩微缩世界网页玩具",
+        "why": "2026-12-28 08:40（UTC+8，♥187 / ↻10）。匹配创意互动网页成品线：让 Claude 自主构思并实现的互动网页小玩具「物体里的世界」，打开即可体验 4–5 分钟的微缩视觉探索（渲染较吃算力）。",
+        "sources": [
+          {
+            "label": "Ethan Mollick on X",
+            "url": "https://x.com/emollick/status/2137347908483883359"
+          }
+        ],
+        "image": "/assets/flow/2026-12-29-emollick-worlds-inside-things.jpg"
+      }
+    ],
+    "interviews": [],
+    "todos": [
+      {
+        "title": "核查本机 Claude Desktop 客户端",
+        "why": "若装过 Windows/macOS 版 Claude Desktop（尤其 20.3155.1 附近版本），升级至禁用 umber-finch.bin 后的最新版，或用 LayoutXML/Umber-Finch-check 检查本机是否曾运行该扫描器。",
+        "sources": [
+          {
+            "label": "Umber-Finch-check",
+            "url": "https://github.com/LayoutXML/Umber-Finch-check"
+          }
+        ]
+      },
+      {
+        "title": "轮换 Mistral Vibe 凭证（仅限 11/3–11/4 创建且当时活跃的沙盒）",
+        "why": "仅当 2026-11-03 至 11-04 创建且当时活跃的 Mistral Vibe Code / Vibe Work 沙盒中写入过 GitHub Token 或 API Key 时，立即吊销并轮换。此前或之后创建的沙盒不受此次事件影响。",
+        "sources": [
+          {
+            "label": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+          }
+        ]
+      },
+      {
+        "title": "备战 Google 2027 年 1 月核心更新",
+        "why": "对照 12 月更新分化规律，把站点里泛泛综述替换为独有一手数据、实施成本、产品限制与真实截图，同步抬高 Google 与 AI 搜索引用概率。",
+        "sources": [
+          {
+            "label": "Alex Groberman on X",
+            "url": "https://x.com/alexgroberman/status/2137582976183738646"
+          }
+        ]
+      },
+      {
+        "title": "试玩 Claymation for Three.js 及其 Agent Skill",
+        "why": "打开在线 Demo 并测试自带 Coding Agent Skill，评估是否纳入个人 3D / motion 创意组件库。",
+        "sources": [
+          {
+            "label": "fournarin/claymation",
+            "url": "https://github.com/fournarin/claymation"
+          }
+        ]
+      }
+    ],
+    "note": "本窗（2026-12-28 08:22 – 2026-12-29 08:21 UTC+8）YouTube 深度长访谈看单（≥45 分钟）无新完整长片上架。"
+  },
+  {
     "date": "2026-12-28",
     "title": "Google DeepMind 为 Gemini Carbon/Neon 上线专属密码分析防护；OpenAI 宣称完整 BSD 猜想证明尚未经独立核验；Claude Opus 5.6 静默删科研蛋白序列引发反弹；xAI 22 万张 GB300 启动 3.6T Looped Grok 预训练；腾讯混元开源 17.28B WorldVerse；《Neuron》开源深脑 3D 图谱 FOCUS",
     "tldr": "窗口为 2026-12-25 08:34 – 2026-12-28 08:15（UTC+8，上海）。圣诞周末三大主线：AI 密码学与数学前沿触发 DeepMind 专属防护、Claude Opus 5.6 静默删科研数据引发过度审查反弹、Looped Transformer 算力军备扩散；口味板集中涌现 Claude 对话内直出番剧/3D/游戏的 Higgsfield MCP 3.0 与浏览器开源 3D 空间漫游。本窗看单无新上 ≥45 分钟 YouTube 深度长访谈。",
