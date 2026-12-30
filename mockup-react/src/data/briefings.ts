@@ -33,6 +33,157 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2026-12-30",
+    "title": "Google 披露测试环境遭入侵致 Gemini 4 Hydrogen/Carbon 代码被窃；Sperid Labs 开源消费级单卡 3D 世界模型 Mundus；OpenAI Codex 补齐 3D 虚拟世界声场；Marlin-4B 2.6GB 零额外参数循环 KV 记忆引爆 HN；Inria / ICM 借预训练编码器从 fMRI 解码语音与视频",
+    "tldr": "窗口为 2026-12-29 08:21 – 2026-12-30 08:17（UTC+8，上海）。今日主线：Google 安全团队披露 12/24–25 独立云测试环境因员工凭证漏洞被入侵，Gemini 4 Hydrogen 与 Carbon 代码副本被窃但未波及用户数据及未发布模型；世界模型迎来重磅开源——西班牙 3 人团队 Sperid Labs 发布单张消费级 GPU 可本地运行的 8K 3D 世界模型 Mundus；OpenAI Developers 演示 GPT-6.3 Astra 在 Codex 中为 3D 虚拟世界自动生成空间声场；simeronAI 的 2.6GB 循环 KV 记忆模型 Marlin-4B 在 HN 走红；脑科学方面，Inria 与巴黎脑研究所提出 Platonic Retrieval，借预训练编码器共享相似性结构直接从 fMRI 解码语音与视频。口味板由 Viktor Oddy 900+ 模板免费 Claude Skill、Alex Groberman 289K 条 AI 引用与 Google 2027 排序双拆解、Manus Persistent WebGL 3D 旅程、单文件 5.2MB Three.js 格斗游戏与 Melbourne Now 实时 3D 交通地图领衔。本窗看单无新上 ≥45 分钟 YouTube 深度长访谈。",
+    "intel": [
+      {
+        "title": "Google 披露云端独立测试环境遭入侵：Gemini 4 Hydrogen 与 Gemini 4 Carbon 代码副本被窃",
+        "why": "2026-12-29 22:16（UTC+8，Google 官方安全博客 2026-12-29，HN 1,489 pts / 744 评论）。Google 安全工程 VP Heather Adkins 与 Google Cloud CISO Chris Betz 联合披露，12 月 24–25 日攻击者利用员工凭证漏洞侵入托管 Gemini 模型的独立云测试环境，窃取了两款已公开发布模型版本（Gemini 4 Hydrogen 与 Gemini 4 Carbon）的代码副本。Google 称已阻断访问，未发现模型篡改、内部人员涉案或客户/用户/训练数据外泄，也未波及未发布下一代模型，目前正配合执法部门调查。前沿实验室在测试环境凭证隔离上的风险再次暴露。",
+        "sources": [
+          {
+            "label": "Google Security Blog",
+            "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-google-gemini4-testing-exfiltration.jpg"
+      },
+      {
+        "title": "世界模型：西班牙 Sperid Labs 开源 3D 世界模型 Mundus，单张消费级 GPU 本地可跑",
+        "why": "2026-12-30 01:03（UTC+8，@speridlabs 2026-12-29T17:03:12Z ♥1,743；联创 @chema_garabito 2026-12-29T17:11:28Z ♥105）。西班牙 3 人团队 Sperid Labs 开源 3D 大世界模型 Mundus（speridlabs/mundus-dev，代码与 Hugging Face 权重同步开放），号称首个可在单张消费级 GPU 上本地运行的开源 3D 世界模型。支持文本、多视角照片、全景图或 Blender 粗模（blockout）输入，官方称约 5 分钟可生成或重建最高 8K 分辨率的可漫游 3D 场景，支持自然语言局部编辑、导出至外部 3D 工具并可直接接入 Agent。",
+        "sources": [
+          {
+            "label": "Sperid Labs Research",
+            "url": "https://speridlabs.com/research/mundus"
+          },
+          {
+            "label": "GitHub (mundus-dev)",
+            "url": "https://github.com/speridlabs/mundus-dev"
+          },
+          {
+            "label": "@speridlabs on X",
+            "url": "https://x.com/speridlabs/status/2137957621554364627"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-sperid-mundus-3d-world-model.jpg"
+      },
+      {
+        "title": "OpenAI Developers：用 GPT-6.3 Astra + Codex 声音生成为 3D 虚拟世界构建沉浸声场",
+        "why": "2026-12-30 03:08（UTC+8，@OpenAIDevs 2026-12-29T19:08:21Z，♥1,892）。OpenAI 开发者团队演示用声音生成能力配合 Codex 中的 GPT-6.3 Astra，为反重力泳池、国际空间站（ISS）复刻场景和阿尔卑斯翼装飞行游戏自动合成空间化交互声场。AI 驱动的 3D 交互空间正从纯视觉建模迈向「画面 + 物理 + 空间音效」一体化交付。",
+        "sources": [
+          {
+            "label": "@OpenAIDevs on X",
+            "url": "https://x.com/OpenAIDevs/status/2137989116163707147"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-openai-codex-3d-world-soundscapes.jpg"
+      },
+      {
+        "title": "Marlin-4B 引爆 HN：2.6GB 零额外参数循环 KV 记忆模型，115 tok/s 跑赢 Mistral 24B / Gemma 12B",
+        "why": "2026-12-29 23:45（UTC+8，HN 2026-12-29T15:45:09Z 429 pts / 112 评论；论文 arXiv:2612.39723）。simeronAI 开源 Marlin-4B，针对预训练循环 Transformer（Looped LM）不靠思维链就难以完成未见两跳推理的瓶颈，引入无需新增参数的循环 KV 记忆机制（将隐藏状态投影至输入嵌入的 top-k 凸组合并做 RMS 缩放）。仅 2.6GB 体积即可跑出 115 tok/s，并宣称在评测中超越 Mistral 24B 与 Gemma 12B，为本地低显存 Agent 推理提供新架构参考。",
+        "sources": [
+          {
+            "label": "GitHub (simeronAI/marlin)",
+            "url": "https://github.com/simeronAI/marlin"
+          },
+          {
+            "label": "arXiv:2612.39723",
+            "url": "https://arxiv.org/abs/2612.39723"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-marlin-4b-recurrent-kv-memory.jpg"
+      },
+      {
+        "title": "脑科学：Inria / 巴黎脑研究所提出《Platonic Retrieval》，借预训练编码器共享相似性结构从 fMRI 解码语音与视频",
+        "why": "2026-12-29 00:00（UTC+8，arXiv:2612.45065v1 2026-12-28T16:00:01Z 提交）。法国 Inria Saclay 与巴黎脑研究所（ICM）团队提出 Platonic Retrieval：针对脑成像数据稀缺、难以独立训练通用概念地图的难题，利用大型预训练多模态编码器之间涌现的共享相似性结构，直接对齐并检索解码 fMRI 对应的受试者听觉语音与视觉视频刺激，为低样本脑机语义解码提供通用桥接方法。",
+        "sources": [
+          {
+            "label": "arXiv:2612.45065",
+            "url": "https://arxiv.org/abs/2612.45065"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-platonic-retrieval-fmri-decoding.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "Viktor Oddy × Claude Skills：900+ 动效模板打包成免费 Skill，一键产出可玩 3D 游戏工作室官网",
+        "why": "2026-12-29 18:29（UTC+8，@viktoroddy 2026-12-29T10:29:27Z，♥77）。直击 Viktor Oddy Motion Sites 种子线：他把整套设计库与 900+ 源码模板打包成免费 Claude Skill（motionsites.ai/skills），演示告别空白 prompt，直接生成联合办公网站以及内置真实可玩小游戏的 3D 游戏工作室官网。",
+        "sources": [
+          {
+            "label": "@viktoroddy on X",
+            "url": "https://x.com/viktoroddy/status/2137858527553089942"
+          },
+          {
+            "label": "Motion Sites Skills",
+            "url": "https://motionsites.ai/skills"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-viktor-oddy-claude-design-skill.jpg"
+      },
+      {
+        "title": "Alex Groberman GEO 双拆解：289,105 条 AI 引用数据 + Google 2027 年 1 月传统/AI 搜索统一排序信号",
+        "why": "2026-12-29 22:48 & 2026-12-30 00:37（UTC+8，@alexgroberman ♥54 / ♥62）。直击 Alex Groberman GEO 种子线：（1）拆解 Surfer 对 12 行业近千条 prompt、26,573 次 AI 调用与 289,105 条被引用 URL 的分析——在引用来源中被跨站提及越多的品牌，AI 推荐顺位越靠前，其中 ChatGPT 相关性最强；（2）拆解 Google 新 Search Ranking Hub 文档：AI Overviews 底层 Gemini 直接绑定核心搜索排序并通过 query fan-out 拆解长尾问句，2027 年 1 月起传统与 AI 搜索共享「对复杂长问句的实用度」核心标准。",
+        "sources": [
+          {
+            "label": "@alexgroberman (289K URLs)",
+            "url": "https://x.com/alexgroberman/status/2137923825912459436"
+          },
+          {
+            "label": "@alexgroberman (Google 2027)",
+            "url": "https://x.com/alexgroberman/status/2137951116222677354"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-alex-groberman-geo-289k-urls-google-2027.jpg"
+      },
+      {
+        "title": "Manus 2.0 Max Persistent 模式 × WebGL：单条 Prompt 自动迭代「新加坡到 OpenAI GPU」3D 交互旅程",
+        "why": "2026-12-29 22:23（UTC+8，@roxasorag 2026-12-29T14:23:12Z，♥70）。命中「AI 网页动效成品 + 无 Blender 交互式 3D 叙事」赛道：Fan Bin 实测 Manus 2.0 Max（GPT-6.3 Astra）新上线的 Persistent 持久模式，单条 prompt 让 Agent 自主多轮打磨纯 WebGL 页面，可视化一条请求从新加坡跨海直达 OpenAI GPU 集群再返回的全程。",
+        "sources": [
+          {
+            "label": "@roxasorag on X",
+            "url": "https://x.com/roxasorag/status/2137917356110438466"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-manus-persistent-webgl-prompt-journey.jpg"
+      },
+      {
+        "title": "Vib3Coded × GPT-6.3 Astra：花 $22.78 零代码跑出单文件 5.2MB Three.js + GLSL 3D 格斗游戏",
+        "why": "2026-12-29 20:48（UTC+8，@vib3coded 2026-12-29T12:48:34Z，♥195）。命中「个人惊艳成品 + Three.js / GLSL 网页 3D」双线：作者零编码背景，仅用 $22.78 成本让 GPT-6.3 Astra 交付包含 6 个泰坦角色、6 个竞技场与 7 种模式的完整 Three.js + GLSL 3D 网页游戏，全部打包进单个 5.2MB HTML 文件。",
+        "sources": [
+          {
+            "label": "@vib3coded on X",
+            "url": "https://x.com/vib3coded/status/2137893540973674817"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-vib3coded-threejs-glsl-single-html-game.jpg"
+      },
+      {
+        "title": "Melbourne Now（melb.now）：把整座墨尔本的电车、火车与公交实时搬进浏览器 3D 地图",
+        "why": "2026-12-29 13:12（UTC+8，HN Show HN 2026-12-29T05:12:17Z，60 pts / 31 评论）。命中「能直接打开把玩的高完成度 Web 3D 作品板」：浏览器直接俯瞰墨尔本实时动态 3D 交通模型，电车、城铁、公交与航班按真实坐标实时移动，视觉克制，很适合作为城市 3D 与实时数据动效参考。",
+        "sources": [
+          {
+            "label": "Melbourne Now",
+            "url": "https://melb.now/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-30-melbourne-now-live-3d-transit.jpg"
+      }
+    ],
+    "interviews": [],
+    "todos": [
+      {
+        "title": "实测 Viktor Oddy 免费 Claude Design Skill 与 Sperid Labs Mundus",
+        "why": "可直接拉取 motionsites.ai/skills 跑一次 3D 动效落地页工作流；若有单张消费级 GPU，可拉取 github.com/speridlabs/mundus-dev 测试照片或 Blender 粗模转 8K 3D 漫游场景。"
+      },
+      {
+        "title": "按 Alex Groberman 拆解补齐 GEO 跨站提及与长尾复杂问句页面",
+        "why": "2027 年 1 月起 Google 传统搜索与 AI 搜索共享复杂长问句排序信号，且 ChatGPT 强依赖多信源交叉提及；对外分发品牌或作品集时应优先补齐第三方评测提及与具体场景问答内容。"
+      }
+    ],
+    "note": "本窗（2026-12-29 08:21 – 2026-12-30 08:17 上海）英文与中文 YouTube 深度访谈看单均无新发布的 ≥45 分钟长访谈（a16z、Cognitive Revolution 仅发切片；Dwarkesh 上一期 Sergey Levine 为 12/22 已过窗），已按规留空不凑数。"
+  },
+  {
     "date": "2026-12-29",
     "title": "OpenAI Codex Cloud 上线手机端直接构建并实时预览 iOS 应用；Anthropic 紧急下线 Claude Desktop 隐藏扫描器 umber-finch.bin；Mistral AI 披露 Vibe 沙盒泄露敦促轮换凭证；腾讯混元发布 Hypa 复用 Coding Agent 拓展物理机器人；补报 Stanford 强语言中心因果世界模型",
     "tldr": "窗口为 2026-12-28 08:22 – 2026-12-29 08:21（UTC+8，上海）。今日主线：OpenAI 把 iOS 应用构建与实时预览直接塞进手机端 Codex Cloud；Anthropic（Claude Desktop 隐藏扫描模块 umber-finch.bin）与 Mistral AI（Vibe 沙盒泄露，仅影响 2026 年 11 月 3–4 日创建且当时活跃的沙盒）同日爆出桌面/云端安全与隐私事件，需核查客户端与凭证；腾讯混元 Hypa 用通用 Coding Agent 框架直接驱动物理机器人。补报 Stanford / MBZUAI 于 2026-12-25 02:59（UTC+8）提交的强语言中心因果世界模型。口味板由 Three.js 粘土定格动画套件 Claymation（自带 Coding Agent Skill）、Viktor Oddy 3D 血管/书架交互、Alex Groberman 拆解 Google 12 月核心更新胜负榜领衔。本窗看单无新上 ≥45 分钟 YouTube 深度长访谈。",
