@@ -34,8 +34,8 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 export const briefings: Briefing[] = [
   {
     "date": "2026-12-30",
-    "title": "Google 披露测试环境遭入侵致 Gemini 4 Hydrogen/Carbon 代码被窃；Sperid Labs 开源消费级单卡 3D 世界模型 Mundus；OpenAI Codex 补齐 3D 虚拟世界声场；Marlin-4B 2.6GB 零额外参数循环 KV 记忆引爆 HN；Inria / ICM 借预训练编码器从 fMRI 解码语音与视频",
-    "tldr": "窗口为 2026-12-29 08:21 – 2026-12-30 08:17（UTC+8，上海）。今日主线：Google 安全团队披露 12/24–25 独立云测试环境因员工凭证漏洞被入侵，Gemini 4 Hydrogen 与 Carbon 代码副本被窃但未波及用户数据及未发布模型；世界模型迎来重磅开源——西班牙 3 人团队 Sperid Labs 发布单张消费级 GPU 可本地运行的 8K 3D 世界模型 Mundus；OpenAI Developers 演示 GPT-6.3 Astra 在 Codex 中为 3D 虚拟世界自动生成空间声场；simeronAI 的 2.6GB 循环 KV 记忆模型 Marlin-4B 在 HN 走红；脑科学方面，Inria 与巴黎脑研究所提出 Platonic Retrieval，借预训练编码器共享相似性结构直接从 fMRI 解码语音与视频。口味板由 Viktor Oddy 900+ 模板免费 Claude Skill、Alex Groberman 289K 条 AI 引用与 Google 2027 排序双拆解、Manus Persistent WebGL 3D 旅程、单文件 5.2MB Three.js 格斗游戏与 Melbourne Now 实时 3D 交通地图领衔。本窗看单无新上 ≥45 分钟 YouTube 深度长访谈。",
+    "title": "Google 披露测试环境遭入侵致 Gemini 4 Hydrogen/Carbon 代码被窃；Sperid Labs 开源 Mundus Dev（需 Linux 与 24GB NVIDIA GPU）；OpenAI Codex 补齐 3D 虚拟世界声场；Marlin-4B 2.6GB 零额外参数循环 KV 记忆引爆 HN；Inria / ICM 借预训练编码器从 fMRI 解码语音与视频",
+    "tldr": "窗口为 2026-12-29 08:21 – 2026-12-30 08:17（UTC+8，上海）。今日主线：Google 安全团队披露 12/24–25 独立云测试环境因员工凭证漏洞被入侵，Gemini 4 Hydrogen 与 Carbon 代码副本被窃但未波及用户数据及未发布模型；世界模型迎来重磅开源——西班牙 3 人团队 Sperid Labs 发布开源 3D 世界模型 Mundus Dev，需 Linux 与 24GB 显存 NVIDIA GPU；OpenAI Developers 演示 GPT-6.3 Astra 在 Codex 中为 3D 虚拟世界自动生成空间声场；simeronAI 的 2.6GB 循环 KV 记忆模型 Marlin-4B 在 HN 走红，六项均分略高于 Devstral Small 2 24B、低于 Gemma 4 12B；脑科学方面，Inria 与巴黎脑研究所提出 Platonic Retrieval，借预训练编码器共享相似性结构直接从 fMRI 解码语音与视频。口味板由 Viktor Oddy 900+ 模板免费 Claude Skill、Alex Groberman 289K 条 AI 引用与 Google 2027 排序双拆解、Manus Persistent WebGL 3D 旅程、单文件 5.2MB Three.js 格斗游戏与 Melbourne Now 实时 3D 交通地图领衔。本窗看单无新上 ≥45 分钟 YouTube 深度长访谈。",
     "intel": [
       {
         "title": "Google 披露云端独立测试环境遭入侵：Gemini 4 Hydrogen 与 Gemini 4 Carbon 代码副本被窃",
@@ -49,8 +49,8 @@ export const briefings: Briefing[] = [
         "image": "/assets/flow/2026-12-30-google-gemini4-testing-exfiltration.jpg"
       },
       {
-        "title": "世界模型：西班牙 Sperid Labs 开源 3D 世界模型 Mundus，单张消费级 GPU 本地可跑",
-        "why": "2026-12-30 01:03（UTC+8，@speridlabs 2026-12-29T17:03:12Z ♥1,743；联创 @chema_garabito 2026-12-29T17:11:28Z ♥105）。西班牙 3 人团队 Sperid Labs 开源 3D 大世界模型 Mundus（speridlabs/mundus-dev，代码与 Hugging Face 权重同步开放），号称首个可在单张消费级 GPU 上本地运行的开源 3D 世界模型。支持文本、多视角照片、全景图或 Blender 粗模（blockout）输入，官方称约 5 分钟可生成或重建最高 8K 分辨率的可漫游 3D 场景，支持自然语言局部编辑、导出至外部 3D 工具并可直接接入 Agent。",
+        "title": "世界模型：西班牙 Sperid Labs 开源 Mundus Dev，需 Linux 与 24GB NVIDIA GPU",
+        "why": "2026-12-30 01:03（UTC+8，@speridlabs 2026-12-29T17:03:12Z ♥1,743；联创 @chema_garabito 2026-12-29T17:11:28Z ♥105）。西班牙 3 人团队 Sperid Labs 开源 3D 世界模型 Mundus Dev（speridlabs/mundus-dev，代码与 Hugging Face 权重同步开放）。开源版需要 Linux 和 24GB 显存的 NVIDIA GPU。在 RTX 4090 上，仅供起始位置观看的 fast 版约 1 分钟，可漫游的 dev 版需 11–15 分钟。支持文本、照片、全景图或 3D 布局输入，可导出至外部 3D 工具。Mundus Pro 是另一套架构。使用自定义许可证：研究免费，年收入低于 500 万美元的公司也可出售生成内容。",
         "sources": [
           {
             "label": "Sperid Labs Research",
@@ -79,8 +79,8 @@ export const briefings: Briefing[] = [
         "image": "/assets/flow/2026-12-30-openai-codex-3d-world-soundscapes.jpg"
       },
       {
-        "title": "Marlin-4B 引爆 HN：2.6GB 零额外参数循环 KV 记忆模型，115 tok/s 跑赢 Mistral 24B / Gemma 12B",
-        "why": "2026-12-29 23:45（UTC+8，HN 2026-12-29T15:45:09Z 429 pts / 112 评论；论文 arXiv:2612.39723）。simeronAI 开源 Marlin-4B，针对预训练循环 Transformer（Looped LM）不靠思维链就难以完成未见两跳推理的瓶颈，引入无需新增参数的循环 KV 记忆机制（将隐藏状态投影至输入嵌入的 top-k 凸组合并做 RMS 缩放）。仅 2.6GB 体积即可跑出 115 tok/s，并宣称在评测中超越 Mistral 24B 与 Gemma 12B，为本地低显存 Agent 推理提供新架构参考。",
+        "title": "Marlin-4B 引爆 HN：2.6GB 零额外参数循环 KV 记忆，M4 Max 上 114.9 tok/s，六项均分略高于 Devstral Small 2 24B",
+        "why": "论文 arXiv:2612.39723 首次提交于 2026-12-24 02:46（UTC+8）；Hacker News 于 2026-12-29 23:45（UTC+8，HN 2026-12-29T15:45:09Z，429 pts / 112 评论）发布。simeronAI 开源 Marlin-4B，针对预训练循环 Transformer（Looped LM）不靠思维链就难以完成未见两跳推理的瓶颈，引入无需新增参数的循环 KV 记忆机制（将隐藏状态投影至输入嵌入的 top-k 凸组合并做 RMS 缩放）。官方 README 写明：2.6GB 4-bit 量化版在 Apple M4 Max 上为 114.9 tok/s；六项测试平均 66.0%，略高于 Devstral Small 2 24B 的 65.1%，但低于 Gemma 4 12B 的 78.0%，且六项全部落后于后者。为本地低显存推理提供新架构参考。",
         "sources": [
           {
             "label": "GitHub (simeronAI/marlin)",
@@ -173,8 +173,8 @@ export const briefings: Briefing[] = [
     "interviews": [],
     "todos": [
       {
-        "title": "实测 Viktor Oddy 免费 Claude Design Skill 与 Sperid Labs Mundus",
-        "why": "可直接拉取 motionsites.ai/skills 跑一次 3D 动效落地页工作流；若有单张消费级 GPU，可拉取 github.com/speridlabs/mundus-dev 测试照片或 Blender 粗模转 8K 3D 漫游场景。"
+        "title": "实测 Viktor Oddy 免费 Claude Design Skill 与 Sperid Labs Mundus Dev",
+        "why": "可直接拉取 motionsites.ai/skills 跑一次 3D 动效落地页工作流；若有 Linux 与 24GB 显存的 NVIDIA GPU（如 RTX 4090），可拉取 github.com/speridlabs/mundus-dev：fast 版约 1 分钟、仅供起始位置观看，可漫游的 dev 版需 11–15 分钟。"
       },
       {
         "title": "按 Alex Groberman 拆解补齐 GEO 跨站提及与长尾复杂问句页面",
