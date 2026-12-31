@@ -33,6 +33,162 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2026-12-31",
+    "title": "晨流 · 2026-12-31",
+    "summary": "Qwen-Image-3.5 发布（100+ 轮稳定编辑与原生 RGBA）；Anthropic 同期拦截入侵且 SpaceX 被曝私用 Claude 训 Grok；Sand AI 放出 482B 音视频模型 MAGI-2；补报 GWM-Elysium-v1 流式世界模型与 MIT《Nature》新皮层 BTSP 单次学习机制；作品板含 Viktor 免费 AI 网页设计学院、Alex GEO 四引擎 2.2% 重合实测、tgk 终端 WebGL 与 Cognitive Revolution 4 小时年终深访。",
+    "intel": [
+      {
+        "title": "阿里发布 Qwen-Image-3.5：支持 100+ 轮稳定编辑、10 张参考图与原生 RGBA 透明通道",
+        "why": "2026-12-30 16:05（UTC+8，@Alibaba_Qwen 2026-12-30T08:05:30Z ♥10,450 / ↻938）。阿里 Qwen 团队推出新一代文生图与图像编辑模型 Qwen-Image-3.5，支持文生图、图生图与超长多轮编辑（官方实测 100+ 轮迭代保持画面稳定）、最多 10 张参考图、多语言世界理解及原生 RGBA 透明通道。上线即在 Arena 获 1,481 分将阿里推至总榜 #2，在 Artificial Analysis 图像编辑榜居 #5，对设计工作流直接可用的透明图层与多轮精修能力是一次明显跃迁。",
+        "sources": [
+          {
+            "label": "X @Alibaba_Qwen",
+            "url": "https://x.com/Alibaba_Qwen/status/2138184689110405281"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-qwen-image-3-5-release.jpg"
+      },
+      {
+        "title": "前沿实验室安全与合规异动：Anthropic 拦截同期入侵；SpaceX 被曝私用 Claude 训 Grok 致 Tesla 一度断权",
+        "why": "2026-12-30 晚至 12-31 凌晨（UTC+8，Reuters 2026-12-30；NYT / Electrek 2026-12-30 08:08 PT = 12-31 00:08 UTC+8，HN 424 pts / 360 评论）。两条针对 Anthropic 的重磅事件同日曝光：① Reuters 独家报道，在 Google 12 月 24–25 日 Gemini 4 测试环境失窃同期，Anthropic 也监测并成功拦截了类似入侵尝试，源码、模型权重与客户/员工数据未受损；② NYT 与 Electrek 披露，SpaceX 工程师过去一年多经由个人账号与第三方渠道用 Claude 蒸馏训练 Grok，遭 Anthropic 交涉后 SpaceX 与 Tesla 同步被切断 Claude 权限数日，马斯克回应称因 tainted data 争议主动切断。",
+        "sources": [
+          {
+            "label": "Reuters",
+            "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/"
+          },
+          {
+            "label": "Electrek / NYT",
+            "url": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-anthropic-intrusion-spacex-grok.jpg"
+      },
+      {
+        "title": "Sand AI 放出 482B 音视频同出模型 MAGI-2 权重：单次直出 30 秒 720p + 44.1kHz 立体声",
+        "why": "2026-12-30（UTC+8，Hugging Face 权重 12 月 29 日中国时间上线，AlphaSignal 2026-12-30 汇总）。Sand AI 开放全球最大可下载视频模型 MAGI-2（482B MoE，单 token 激活 27B），单次前向即可生成最长 30 秒 540p/720p 视频与同步 44.1kHz 立体声，支持 T2V、首帧 I2V 及最多 50 张参考图 + 10 段音频的 R2V。原精度 bf16 需 8×240GB GPU，首发支持 vLLM-Omni 与 SGLang，FP8/NVFP4 量化可压入 80GB 显存卡；须注意仅限非商用许可，商用须另签书面协议且输出禁止训练其他模型。",
+        "sources": [
+          {
+            "label": "AlphaSignal",
+            "url": "https://alphasignal.ai/model/sand-ai-drops-magi-2-the-world-s-largest-downloadable-482b-video-model"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-sand-ai-magi-2-482b.jpg"
+      },
+      {
+        "title": "世界模型（补报）：SII-OpenGWM 提出 GWM-Elysium-v1，面向实时全模态流式交互的 Agent 驱动世界模型",
+        "why": "2026-12-28 提交（UTC，arXiv:2612.45408v1，本窗补报）。SII-OpenGWM Elysium 团队发布 GWM-Elysium-v1，围绕有状态多模态参考序列协同设计 Omni Planner 与 Omni Streaming Renderer，把双向基础模型改造为少步可控因果流式渲染器，统一覆盖 7 类交互媒体任务，实时输出连续 720p 视频与同步音频。借助段对齐评分与预切换帧上下文，在 238 轮多轮交互中将切换断层率从 17.5% 降至 0.6%，并在 RefVIE-Bench、WorldDraft 与 SolarRenderer-Bench 泛化集拿下第一。",
+        "sources": [
+          {
+            "label": "arXiv:2612.45408",
+            "url": "https://arxiv.org/abs/2612.45408"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-gwm-elysium-v1-world-model.jpg"
+      },
+      {
+        "title": "脑科学（补报）：MIT《Nature》发现成年新皮层单次快速学习机制，视觉皮层第 5 层存在长达 1.5 秒平台电位（BTSP）",
+        "why": "2026-12-28 发表（UTC，《Nature》，PubMed 43234965，本窗补报）。MIT McGovern 脑研究所 Courtney Yaeger、Raúl Mojica Soto-Albors 与 Mark Harnett 团队证明，过去仅在海马体发现的行为时间尺度突触可塑性（BTSP）同样存在于成年视觉皮层第 5 层神经元：持续数十毫秒至 1.5 秒的树突平台电位可立即强化活跃突触，不必像经典 STDP 那样依赖约 100 次 10–20ms 精准重复；光遗传学抑制平台电位后，小鼠完全无法习得新视频奖励关联，为成年大脑单次/少次学习提供了皮层细胞学依据。",
+        "sources": [
+          {
+            "label": "PubMed / Nature",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/43234965/"
+          },
+          {
+            "label": "Neuroscience News",
+            "url": "https://neurosciencenews.com/neocortex-neuroplasticity-learning-neuroscience-32519/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-mit-nature-neocortex-btsp.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "Viktor Oddy 上线 2027 免费 AI 网页设计学院：4 套免费 Skills + 39 套真实 3D/滚动动效案例",
+        "why": "2026-12-30 21:00（UTC+8，@viktoroddy ♥86）。直击你的 Viktor Oddy / Motion Sites 种子线：把 3D 网站、滚动动效、walk-in 商店与电影感落地页打包成 0 美元学院（motionsites.ai/academy），附带 4 套可直接喂给 Agent 的免费 Skills 与 39 套可拆解真实网站案例，适合直接挑站照着复刻。",
+        "sources": [
+          {
+            "label": "X @viktoroddy",
+            "url": "https://x.com/viktoroddy/status/2138258861522067731"
+          },
+          {
+            "label": "Motion Sites Academy",
+            "url": "https://motionsites.ai/academy"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-viktor-oddy-motion-academy.jpg"
+      },
+      {
+        "title": "Alex Groberman GEO 双实测：四大 AI 引擎引用重合率仅 2.2% + Cloudflare Search for Agents 一键索引避坑",
+        "why": "2026-12-30 22:42 与 2026-12-31 01:53（UTC+8，@alexgroberman ♥47/↻35 与 ♥32/↻22）。紧贴你的 Alex Groberman GEO 种子线：① Prefer 对 80 个问题×4 平台×3 次重复的 960 份答案、1,329 个被引用站点实测：近 73% 只出现在单一引擎，仅 2.2% 四引擎全覆盖，且同题连问三次 ChatGPT/Gemini 重合率仅 37%/35%（Perplexity 96%），只截一次 ChatGPT 画面极易误判；② 拆解 Cloudflare Search for Agents（一键向 Agent 暴露站内 Markdown 检索端点），重点提醒默认设置会漏掉子域名（如独立文档/支持站）。",
+        "sources": [
+          {
+            "label": "X 73% 单引擎实测",
+            "url": "https://x.com/alexgroberman/status/2138332789430947926"
+          },
+          {
+            "label": "X Cloudflare Search for Agents",
+            "url": "https://x.com/alexgroberman/status/2138284608806613276"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-alex-groberman-geo-fragmentation.jpg"
+      },
+      {
+        "title": "Terminal Graphics Kit（tgk.dev）：Poimandres 生态加持，把交互式 WebGL 3D 与实时网页直接流式塞进终端",
+        "why": "2026-12-31 03:51（UTC+8，HN 91 pts / 46 评论）。命中 Three.js 3D 与本地 CLI 工具的交叉品味：tgk 能在本地或 SSH 终端滚动区里直接流畅输出交互式图表、实时网页与 WebGL 3D 像素，官网自带 Poimandres（pmnd.rs）3D 视觉演示，极具反常规的极客视觉冲击力。",
+        "sources": [
+          {
+            "label": "tgk.dev",
+            "url": "https://www.tgk.dev/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-tgk-terminal-graphics-kit.jpg"
+      },
+      {
+        "title": "村田俊英 @kookaking Font Lab：草津温泉「炯 -kei-」和风余白与 Crimson Text × Zen Old Mincho 排印拆解",
+        "why": "2026-12-30 11:55（UTC+8，@kookaking）。紧贴你的 @kookaking 审美线：细拆高端温泉旅馆官网 kei-kusatsu.com 如何用低 x-height 古典衬线 Crimson Text 配合带活字温度的 Zen Old Mincho，在米白→灰褐→深炭棕渐变背景下同时守住静谧氛围与细笔画可读性，非常适合收藏作空间/品牌官网排版参考。",
+        "sources": [
+          {
+            "label": "X @kookaking",
+            "url": "https://x.com/kookaking/status/2138121741037973814"
+          },
+          {
+            "label": "草津温泉 炯 -kei-",
+            "url": "https://kei-kusatsu.com/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-kookaking-kusatsu-kei-fontlab.jpg"
+      },
+      {
+        "title": "LerSent 3D 交互脑洞小品：把 X Timeline 做成可下拉撕扯的卷纸，不感兴趣直接丢进马桶冲走",
+        "why": "2026-12-30 08:49（UTC+8，@LerSentAI）。紧贴你的 LerSent 个人 3D 产品原型线：把刷信息流具象成一卷可不断下拉的 3D 厕纸，看到不想看的内容直接丢进马桶冲掉——极轻巧但一眼记住的「有效的个人惊艳」式交互实验。",
+        "sources": [
+          {
+            "label": "X @LerSentAI",
+            "url": "https://x.com/LerSentAI/status/2138075075169689628"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-lersent-toilet-paper-x-timeline.jpg"
+      }
+    ],
+    "interviews": [
+      {
+        "title": "The Cognitive Revolution：《2026: The Last Normal Year? | AI:AM》— Nathan Labenz & Prakash Narayanan（4h16m）",
+        "why": "2026-12-30 06:12（UTC+8，YouTube 2026-12-29 22:12 UTC 发布，完整文字稿 12-30 上线，时长 4:16:53）。4 小时年终马拉松深访，核心拆解 METR 针对 Anthropic 的两份新报告——包括监控系统能否拦住试图自我复制未监控副本的 AI Agent、以及 Claude 代际自我改进实证——并复盘 AI 数学新进展、Token 税与 2026 是否是最后一个正常年份。",
+        "sources": [
+          {
+            "label": "YouTube (4:16:53)",
+            "url": "https://www.youtube.com/watch?v=QI2mWnLooJ0"
+          },
+          {
+            "label": "Cognitive Revolution Notes",
+            "url": "https://www.cognitiverevolution.ai/ai-am-was-2026-the-last-normal-year-metr-on-anthropic-an-agent-wedding-the-new-math-a-token-tax/"
+          }
+        ],
+        "image": "/assets/flow/2026-12-31-cogrev-last-normal-year-2026.jpg"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "title": "Google 披露测试环境遭入侵致 Gemini 4 Hydrogen/Carbon 代码被窃；Sperid Labs 开源 Mundus Dev（需 Linux 与 24GB NVIDIA GPU）；OpenAI Codex 补齐 3D 虚拟世界声场；Marlin-4B 2.6GB 零额外参数循环 KV 记忆引爆 HN；Inria / ICM 借预训练编码器从 fMRI 解码语音与视频",
     "tldr": "窗口为 2026-12-29 08:21 – 2026-12-30 08:17（UTC+8，上海）。今日主线：Google 安全团队披露 12/24–25 独立云测试环境因员工凭证漏洞被入侵，Gemini 4 Hydrogen 与 Carbon 代码副本被窃但未波及用户数据及未发布模型；世界模型迎来重磅开源——西班牙 3 人团队 Sperid Labs 发布开源 3D 世界模型 Mundus Dev，需 Linux 与 24GB 显存 NVIDIA GPU；OpenAI Developers 演示 GPT-6.3 Astra 在 Codex 中为 3D 虚拟世界自动生成空间声场；simeronAI 的 2.6GB 循环 KV 记忆模型 Marlin-4B 在 HN 走红，六项均分略高于 Devstral Small 2 24B、低于 Gemma 4 12B；脑科学方面，Inria 与巴黎脑研究所提出 Platonic Retrieval，借预训练编码器共享相似性结构直接从 fMRI 解码语音与视频。口味板由 Viktor Oddy 900+ 模板免费 Claude Skill、Alex Groberman 289K 条 AI 引用与 Google 2027 排序双拆解、Manus Persistent WebGL 3D 旅程、单文件 5.2MB Three.js 格斗游戏与 Melbourne Now 实时 3D 交通地图领衔。本窗看单无新上 ≥45 分钟 YouTube 深度长访谈。",
