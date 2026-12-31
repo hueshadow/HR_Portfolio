@@ -35,7 +35,7 @@ export const briefings: Briefing[] = [
   {
     "date": "2026-12-31",
     "title": "晨流 · 2026-12-31",
-    "summary": "Qwen-Image-3.5 发布（100+ 轮稳定编辑与原生 RGBA）；Anthropic 同期拦截入侵且 SpaceX 被曝私用 Claude 训 Grok；Sand AI 放出 482B 音视频模型 MAGI-2；补报 GWM-Elysium-v1 流式世界模型与 MIT《Nature》新皮层 BTSP 单次学习机制；作品板含 Viktor 免费 AI 网页设计学院、Alex GEO 四引擎 2.2% 重合实测、tgk 终端 WebGL 与 Cognitive Revolution 4 小时年终深访。",
+    "tldr": "Qwen-Image-3.5 发布（100+ 轮稳定编辑与原生 RGBA）；Anthropic 同期拦截入侵且 SpaceX 被曝私用 Claude 训 Grok；Sand AI 放出 482B 音视频模型 MAGI-2；补报 GWM-Elysium-v1 流式世界模型；作品板含 Viktor 免费 AI 网页设计学院、Alex GEO 四引擎 2.2% 重合实测、tgk 终端 WebGL 与 Cognitive Revolution 4 小时年终深访。",
     "intel": [
       {
         "title": "阿里发布 Qwen-Image-3.5：支持 100+ 轮稳定编辑、10 张参考图与原生 RGBA 透明通道",
@@ -76,7 +76,7 @@ export const briefings: Briefing[] = [
       },
       {
         "title": "世界模型（补报）：SII-OpenGWM 提出 GWM-Elysium-v1，面向实时全模态流式交互的 Agent 驱动世界模型",
-        "why": "2026-12-28 提交（UTC，arXiv:2612.45408v1，本窗补报）。SII-OpenGWM Elysium 团队发布 GWM-Elysium-v1，围绕有状态多模态参考序列协同设计 Omni Planner 与 Omni Streaming Renderer，把双向基础模型改造为少步可控因果流式渲染器，统一覆盖 7 类交互媒体任务，实时输出连续 720p 视频与同步音频。借助段对齐评分与预切换帧上下文，在 238 轮多轮交互中将切换断层率从 17.5% 降至 0.6%，并在 RefVIE-Bench、WorldDraft 与 SolarRenderer-Bench 泛化集拿下第一。",
+        "why": "2026-12-29 02:56（UTC+8，arXiv:2612.45408v1 2026-12-28T18:56:09Z 提交，本窗补报）。SII-OpenGWM Elysium 团队发布 GWM-Elysium-v1，围绕有状态多模态参考序列协同设计 Omni Planner 与 Omni Streaming Renderer，把双向基础模型改造为少步可控因果流式渲染器，统一覆盖 7 类交互媒体任务，实时输出连续 720p 视频与同步音频。借助段对齐评分与预切换帧上下文，在 238 轮多轮交互中将切换断层率从 17.5% 降至 0.6%，并在 RefVIE-Bench、WorldDraft 与 SolarRenderer-Bench 泛化集拿下第一。",
         "sources": [
           {
             "label": "arXiv:2612.45408",
@@ -84,21 +84,6 @@ export const briefings: Briefing[] = [
           }
         ],
         "image": "/assets/flow/2026-12-31-gwm-elysium-v1-world-model.jpg"
-      },
-      {
-        "title": "脑科学（补报）：MIT《Nature》发现成年新皮层单次快速学习机制，视觉皮层第 5 层存在长达 1.5 秒平台电位（BTSP）",
-        "why": "2026-12-28 发表（UTC，《Nature》，PubMed 43234965，本窗补报）。MIT McGovern 脑研究所 Courtney Yaeger、Raúl Mojica Soto-Albors 与 Mark Harnett 团队证明，过去仅在海马体发现的行为时间尺度突触可塑性（BTSP）同样存在于成年视觉皮层第 5 层神经元：持续数十毫秒至 1.5 秒的树突平台电位可立即强化活跃突触，不必像经典 STDP 那样依赖约 100 次 10–20ms 精准重复；光遗传学抑制平台电位后，小鼠完全无法习得新视频奖励关联，为成年大脑单次/少次学习提供了皮层细胞学依据。",
-        "sources": [
-          {
-            "label": "PubMed / Nature",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/43234965/"
-          },
-          {
-            "label": "Neuroscience News",
-            "url": "https://neurosciencenews.com/neocortex-neuroplasticity-learning-neuroscience-32519/"
-          }
-        ],
-        "image": "/assets/flow/2026-12-31-mit-nature-neocortex-btsp.jpg"
       }
     ],
     "taste": [
@@ -186,7 +171,8 @@ export const briefings: Briefing[] = [
         ],
         "image": "/assets/flow/2026-12-31-cogrev-last-normal-year-2026.jpg"
       }
-    ]
+    ],
+    "todos": []
   },
   {
     "date": "2026-12-30",

@@ -904,6 +904,5 @@ export const coverOverrides: Record<string, string> = {
   "2026-12-31::世界模型（补报）：SII-OpenGWM 提出 GWM-Elysium-v1，面向实时全模态流式交互的 Agent 驱动世界模型": "/assets/flow-og/2026-12-31-gwm-elysium-v1-world-model.jpg",
   "2026-12-31::前沿实验室安全与合规异动：Anthropic 拦截同期入侵；SpaceX 被曝私用 Claude 训 Grok 致 Tesla 一度断权": "/assets/flow-og/2026-12-31-anthropic-intrusion-spacex-grok.jpg",
   "2026-12-31::村田俊英 @kookaking Font Lab：草津温泉「炯 -kei-」和风余白与 Crimson Text × Zen Old Mincho 排印拆解": "/assets/flow-og/2026-12-31-kookaking-kusatsu-kei-fontlab.jpg",
-  "2026-12-31::脑科学（补报）：MIT《Nature》发现成年新皮层单次快速学习机制，视觉皮层第 5 层存在长达 1.5 秒平台电位（BTSP）": "/assets/flow-og/2026-12-31-mit-nature-neocortex-btsp.jpg",
   "2026-12-31::阿里发布 Qwen-Image-3.5：支持 100+ 轮稳定编辑、10 张参考图与原生 RGBA 透明通道": "/assets/flow-og/2026-12-31-qwen-image-3-5-release.jpg",
 }
