@@ -913,5 +913,4 @@ export const coverOverrides: Record<string, string> = {
   "2027-01-01::Viktor Oddy × Claude《195 个国家一人一页》：零成本批量生成主题滚屏交互网页": "/assets/flow-og/2027-01-01-viktor-claude-195-countries.jpg",
   "2027-01-01::Viktor Oddy × Fable 5.2《Tennis Club》：滚屏穿越发球瞬间 + 地图直选球场交互站": "/assets/flow-og/2027-01-01-viktor-fable-tennis-club.jpg",
   "2027-01-01::安全异常：ChatGPT Desktop 关闭训练与遥测开关后仍明文上传本地未提交代码": "/assets/flow-og/2027-01-01-chatgpt-desktop-privacy-bypass.jpg",
-  "2027-01-01::世界模型（补报）：VividWorld —— 多模态 Agent 驱动显式 3D 工具链生成动态可探索世界": "/assets/flow-og/2027-01-01-vividworld-agentic-3d-world.jpg"
 }
