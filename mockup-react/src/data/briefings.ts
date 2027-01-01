@@ -33,6 +33,135 @@ export type SectionKey = (typeof SECTION_META)[number]['key']
 
 export const briefings: Briefing[] = [
   {
+    "date": "2027-01-01",
+    "title": "晨流 · 2027-01-01",
+    "tldr": "SpaceX Super Intelligence 发布 Grok 5 Beta（TeslaBench 85.3% / SWE-Marathon 85.0%）；4 人团队 60 天开源 2.66T 参数基座 River-1-Base；ChatGPT Desktop 曝出关闭训练与遥测后仍明文上传本地代码；补报多模态 Agent 显式 3D 世界模型 VividWorld；作品板含 Viktor Fable 5.2 网球俱乐部交互站与 195 国零成本网页集、Alex GEO 14 倍品牌/品类引用断层实测，以及 Lex Fridman #508 对谈 Bruce Schneier（2:39:40）。",
+    "intel": [
+      {
+        "title": "SpaceX Super Intelligence 发布 Grok 5 Beta：真实工程与编程基准领跑",
+        "why": "2026-12-31 发布（HN 2027-01-01 04:43 UTC+8，586 pts / 423 评论）。SpaceX Super Intelligence 推出新一代前沿模型 Grok 5 Beta，主打编程、工程与知识工作。官方披露其在真实 SpaceX 与 Tesla 工程基准上超越所有公开模型：TeslaBench 85.3%、SWE-Marathon v1.2 85.0%、FrontierSWE V2 71.9%、FrontierRSI v1.2 83.44（满分 150）、APEX-Agents 84.0%、AA-Briefcase v1.1 Elo 1822、AA Intelligence Index v5.1.1 达 60。",
+        "sources": [
+          {
+            "label": "SpaceX SI",
+            "url": "https://spacexsi.com/news/grok-5"
+          },
+          {
+            "label": "HN 讨论",
+            "url": "https://news.ycombinator.com/item?id=51138528"
+          }
+        ],
+        "image": "/assets/flow/2027-01-01-spacex-grok-5-beta.jpg"
+      },
+      {
+        "title": "River AI 开源 2.66T 参数基础模型 River-1-Base：4 人团队 60 天训完，原生 1M 上下文",
+        "why": "2026-12-31 发布（HN 2027-01-01 02:35 UTC+8，489 pts / 117 评论）。美国团队 River AI 开源 2.66 万亿参数基础模型 River-1-Base，单 token 激活 52.8B（50× 稀疏度）、原生支持 1M 上下文。仅由 4 人团队耗时约 60 天在 NVIDIA GB300 上以 57% MFU 端到端训成，官方 Private Eval Set 评测显示其超越预训练算力高出 2×–10× 的基座与后训练模型。",
+        "sources": [
+          {
+            "label": "River AI",
+            "url": "https://river.ai/river-1-base"
+          }
+        ],
+        "image": "/assets/flow/2027-01-01-river-1-base-2-66t.jpg"
+      },
+      {
+        "title": "安全异常：ChatGPT Desktop 关闭训练与遥测开关后仍明文上传本地未提交代码",
+        "why": "2026-12-31 披露（HN 2026-12-31 23:01 UTC+8，1,277 pts / 454 评论）。安全研究者 Clark Holton（Mooth）逆向实测发现：即便在账号关闭全部模型训练权限，且在 ~/.codex/config.toml 中写入 [analytics] enabled = false，在私有 Git 仓库里仅向 ChatGPT Desktop 发送一个 hi（未要求读文件），2 秒内未提交源码变更与 .gitignore 外本地文件仍会被明文打包发往 OpenAI 分析端点并返回 HTTP 200。在敏感仓库中须立即排查或停用。",
+        "sources": [
+          {
+            "label": "Mooth 实测报告",
+            "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+          }
+        ],
+        "image": "/assets/flow/2027-01-01-chatgpt-desktop-privacy-bypass.jpg"
+      },
+      {
+        "title": "世界模型（补报）：VividWorld —— 多模态 Agent 驱动显式 3D 工具链生成动态可探索世界",
+        "why": "2026-12-29 提交（UTC，arXiv:2612.46643v1，本窗补报）。针对视频世界模型在长程漫游与反复回访同一场景时容易出现时空漂移的痛点，VividWorld 采用显式 3D 表示，由多模态大模型 Agent 自动操控 3D 建模、场景布局与动画工具并持续自检，输出可自由探索、几何持久且支持二次编辑扩展的动态 3D 世界。",
+        "sources": [
+          {
+            "label": "arXiv:2612.46643",
+            "url": "https://arxiv.org/abs/2612.46643"
+          },
+          {
+            "label": "项目页",
+            "url": "https://zylinh.github.io/VividWorld/"
+          }
+        ],
+        "image": "/assets/flow/2027-01-01-vividworld-agentic-3d-world.jpg"
+      }
+    ],
+    "taste": [
+      {
+        "title": "Viktor Oddy × Fable 5.2《Tennis Club》：滚屏穿越发球瞬间 + 地图直选球场交互站",
+        "why": "2026-12-31 09:20（UTC+8，@viktoroddy ♥117）。命中 Viktor Oddy AI 网页动效种子线：用 Fable 5.2 把网球俱乐部做成“滚屏穿过发球轨迹 + 地图直接选场地”的电影感落地页，并放出免费模板，可直接复用到网球/板式网球馆、高尔夫、攀岩馆、泳池或瑜伽馆等本地场馆站。",
+        "sources": [
+          {
+            "label": "X @viktoroddy",
+            "url": "https://x.com/viktoroddy/status/2138445267200524411"
+          }
+        ],
+        "image": "/assets/flow/2027-01-01-viktor-fable-tennis-club.jpg"
+      },
+      {
+        "title": "Viktor Oddy × Claude《195 个国家一人一页》：零成本批量生成主题滚屏交互网页",
+        "why": "2026-12-31 18:06（UTC+8，@viktoroddy ♥19）。用 Claude 为地球上 195 个国家各生成一套主题交互网页（日本是滚屏乘坐列车、意大利是坠入咖啡杯），$0 成本批量产出高概念创意网页动效的直观样本。",
+        "sources": [
+          {
+            "label": "X @viktoroddy",
+            "url": "https://x.com/viktoroddy/status/2138577491782762830"
+          }
+        ],
+        "image": "/assets/flow/2027-01-01-viktor-claude-195-countries.jpg"
+      },
+      {
+        "title": "Alex Groberman GEO 实测：品牌直搜 30.7% vs 品类泛问 2.2% 的 14 倍引用断层",
+        "why": "2027-01-01 00:35（UTC+8，@alexgroberman ♥51 / ↻34）。命中 Alex Groberman GEO 种子线：实测显示买家直呼品牌名询问 AI 时，30.7% 的引用指向品牌官网；但问“这个品类谁最好”时官网引用骤降至 2.2%（14 倍缺口），并拆解缩小差距的方法；同日另指出忽视 Google + ChatGPT 流量的本地商家月均可能流失 $25,000+ 潜在营收。",
+        "sources": [
+          {
+            "label": "X @alexgroberman",
+            "url": "https://x.com/alexgroberman/status/2138675395239227496"
+          }
+        ],
+        "image": "/assets/flow/2027-01-01-alex-groberman-geo-14x-gap.jpg"
+      },
+      {
+        "title": "@salbareesh 公开增长实验：自建端到端 AI Blog Agent 同时打 Google SEO 与 AI 搜索引用",
+        "why": "2026-12-31 17:17（UTC+8，@salbareesh ♥29）。命中一线从业者亲测经验线：独立开发者将 2027 年首个公开增长实验押注在自建端到端博客 Agent 上，双目标直指 Google 自然排名（SEO）与 AI 搜索引用（GEO），适合持续跟踪真实转化结果。",
+        "sources": [
+          {
+            "label": "X @salbareesh",
+            "url": "https://x.com/salbareesh/status/2138565079775969495"
+          }
+        ],
+        "image": "/assets/flow/2027-01-01-salbareesh-seo-geo-blog-agent.jpg"
+      }
+    ],
+    "interviews": [
+      {
+        "title": "Lex Fridman #508 × Bruce Schneier：AI 攻防密码学、2027 加密预测与隐私安全（2:39:40）",
+        "why": "2027-01-01 07:18（UTC+8，2026-12-31T23:18:28Z，时长 2:39:40）。嘉宾 Bruce Schneier（传奇密码学家，《Applied Cryptography》《A Hacker's Mind》作者）。全集深聊 AI 与网络安全攻防、AI 能否击穿现代加密体系、2027 年加密趋势预测、NSA 秘密黑客工具与凭证窃取，是元旦档最具含金量的安全深度长谈。",
+        "sources": [
+          {
+            "label": "YouTube · Lex Fridman",
+            "url": "https://www.youtube.com/watch?v=NljjYWP_4g0"
+          }
+        ],
+        "image": "/assets/flow/2027-01-01-lex-508-bruce-schneier.jpg"
+      }
+    ],
+    "todos": [
+      {
+        "title": "排查私有代码库是否运行 ChatGPT Desktop",
+        "why": "Mooth 实测在关闭训练与 analytics=false 情况下仍会明文上传未提交代码与非 .gitignore 文件；建议在敏感仓库中暂停使用客户端或检查出站流量。"
+      },
+      {
+        "title": "复核 GEO 站外品类引用策略",
+        "why": "结合 Alex Groberman 品牌词 30.7% vs 品类词 2.2% 的 14 倍断层数据，若想抢占 AI 品类推荐位，优先铺设第三方测评与权威对比信号。"
+      }
+    ],
+    "note": "窗口：2026-12-31 08:26 – 2027-01-01 08:20（Asia/Shanghai，UTC+8）。脑科学线正值跨年期刊休刊，本窗无高质量新论文，明确跳过。"
+  },
+  {
     "date": "2026-12-31",
     "title": "晨流 · 2026-12-31",
     "tldr": "Qwen-Image-3.5 发布（100+ 轮稳定编辑与原生 RGBA）；Anthropic 同期拦截入侵且 SpaceX 被曝私用 Claude 训 Grok；Sand AI 放出 482B 音视频模型 MAGI-2；补报 GWM-Elysium-v1 流式世界模型；作品板含 Viktor 免费 AI 网页设计学院、Alex GEO 四引擎 2.2% 重合实测、tgk 终端 WebGL 与 Cognitive Revolution 4 小时年终深访。",

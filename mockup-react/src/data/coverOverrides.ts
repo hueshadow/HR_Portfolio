@@ -905,4 +905,13 @@ export const coverOverrides: Record<string, string> = {
   "2026-12-31::前沿实验室安全与合规异动：Anthropic 拦截同期入侵；SpaceX 被曝私用 Claude 训 Grok 致 Tesla 一度断权": "/assets/flow-og/2026-12-31-anthropic-intrusion-spacex-grok.jpg",
   "2026-12-31::村田俊英 @kookaking Font Lab：草津温泉「炯 -kei-」和风余白与 Crimson Text × Zen Old Mincho 排印拆解": "/assets/flow-og/2026-12-31-kookaking-kusatsu-kei-fontlab.jpg",
   "2026-12-31::阿里发布 Qwen-Image-3.5：支持 100+ 轮稳定编辑、10 张参考图与原生 RGBA 透明通道": "/assets/flow-og/2026-12-31-qwen-image-3-5-release.jpg",
+  "2027-01-01::@salbareesh 公开增长实验：自建端到端 AI Blog Agent 同时打 Google SEO 与 AI 搜索引用": "/assets/flow-og/2027-01-01-salbareesh-seo-geo-blog-agent.jpg",
+  "2027-01-01::Alex Groberman GEO 实测：品牌直搜 30.7% vs 品类泛问 2.2% 的 14 倍引用断层": "/assets/flow-og/2027-01-01-alex-groberman-geo-14x-gap.jpg",
+  "2027-01-01::Lex Fridman #508 × Bruce Schneier：AI 攻防密码学、2027 加密预测与隐私安全（2:39:40）": "/assets/flow-og/2027-01-01-lex-508-bruce-schneier.jpg",
+  "2027-01-01::River AI 开源 2.66T 参数基础模型 River-1-Base：4 人团队 60 天训完，原生 1M 上下文": "/assets/flow-og/2027-01-01-river-1-base-2-66t.jpg",
+  "2027-01-01::SpaceX Super Intelligence 发布 Grok 5 Beta：真实工程与编程基准领跑": "/assets/flow-og/2027-01-01-spacex-grok-5-beta.jpg",
+  "2027-01-01::Viktor Oddy × Claude《195 个国家一人一页》：零成本批量生成主题滚屏交互网页": "/assets/flow-og/2027-01-01-viktor-claude-195-countries.jpg",
+  "2027-01-01::Viktor Oddy × Fable 5.2《Tennis Club》：滚屏穿越发球瞬间 + 地图直选球场交互站": "/assets/flow-og/2027-01-01-viktor-fable-tennis-club.jpg",
+  "2027-01-01::安全异常：ChatGPT Desktop 关闭训练与遥测开关后仍明文上传本地未提交代码": "/assets/flow-og/2027-01-01-chatgpt-desktop-privacy-bypass.jpg",
+  "2027-01-01::世界模型（补报）：VividWorld —— 多模态 Agent 驱动显式 3D 工具链生成动态可探索世界": "/assets/flow-og/2027-01-01-vividworld-agentic-3d-world.jpg"
 }
